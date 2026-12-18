@@ -1,0 +1,859 @@
+index	hash_lc	hash_cs	name	source
+0	2417f471	36b345a1	UNDEFINED_INPUT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+1	7f8d09b8	d15de145	INPUT_NEXT_CAMERA	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+2	098c0832	04ee4cd5	INPUT_PREV_CAMERA	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+3	9efb5650	d16498ec	INPUT_SWITCH_CAMERA	I-consumers:parts2
+4	b354ed77	105c9e43	INPUT_ENABLE_CAMERA_SWITCH	jcrack:hits_lc_b3.tsv
+5	9e9c0ee4	6fe282f2	INPUT_OPEN_PHOTO_MODE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+6	a987235f	84acc8c7	INPUT_LOOK_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+7	d2047988	b42c1d35	INPUT_LOOK_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+8	c0651d40	a77f9773	INPUT_LOOK_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+9	8ed92e16	a5f3a46e	INPUT_LOOK_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+10	08f8bc6d	bc0d35f8	INPUT_LOOK_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+11	a1eb1353	7ca1871d	INPUT_LOOK_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+12	7a9093de	bc37bd4b	INPUT_CINEMATIC_SLOWMO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+13	ba60039f	cc1a0f7c		
+14	390948dc	1ad16aed		
+15	e71f89b8	47c9b54b		
+16	93d6723f	89d9e8c6		
+17	9e6a9358	2a48885a		
+18	d33b28be	68463fc5		
+19	1508b2ac	63feb5c8		
+20	832d9210	b11c7005		
+21	4fa794df	a1162e59		
+22	b2869d28	012e18d1		
+23	6333af34	32d65ae0	INPUT_RADIAL_MENU_SPECIAL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+24	77e56fb3	7948cd10	INPUT_SELECT_NEXT_WHEEL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+25	1f6d95e5	7727d92a	INPUT_SELECT_ITEM_WHEEL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+26	f09866f3	0c9f8769	INPUT_QUICK_SELECT_INSPECT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+27	d45ec04f	d6e636e6		
+28	9cc7a1a4	5283c422		
+29	f1421cf5	0251d28b		
+30	d9f9f017	501ea306		
+31	fa0b29cd	57d6e9a4		
+32	253fec09	131b85c6		
+33	a835261b	61359023		
+34	7e75f4dc	58657502		
+35	cbb12f87	99547dc8		
+36	d0842edf	fe73b562	INPUT_SELECT_NEXT_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+37	f78d7337	5451efcd	INPUT_SELECT_PREV_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+38	1257e930	4291c002	INPUT_SKIP_SEQUENCE	I-consumers:parts2
+39	cdc4e4e9	a7651488	INPUT_SKIP_CUTSCENE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+40	972f8d1e	799a5b50	INPUT_CHARACTER_WHEEL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+41	970eed9e	a081cced	INPUT_SWITCH_CHARACTER	I-consumers:parts2
+42	f72f6de8	31191c49	INPUT_SHOW_SWITCH_CHARACTER	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+43	4cb3bbdf	6a5be888	INPUT_SWITCH_CHARACTER_ALT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+44	9fb6cb2d	68266afb		
+45	e8342ff2	52e9fd59	INPUT_MULTIPLAYER_INFO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+46	5e2d66cd	c4b7c5e7		
+47	1f65ae1c	5cc6e615		
+48	8ffc75d6	053fd77b	INPUT_SPRINT	I-consumers:dict:ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+metanames.tsv;dict:ident.txt;dict:metanames.tsv
+49	d9d0e1c0	500ced29	INPUT_JUMP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+50	cefd9220	bb0d948d	INPUT_ENTER	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+51	07ce1e61	619a9482	INPUT_ATTACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+52	f84fa74f	7a43fd8a	INPUT_AIM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+53	9469be68	d5f18b03	INPUT_DRAW_WEAPON	I-consumers:parts2
+54	36423803	113be3f6		
+55	9959a6f0	54095694	INPUT_LOOK_BEHIND	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+56	4cf871d0	25418315	INPUT_PHONE	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+57	59e9dc49	b215e802		
+58	360f061b	f0ec37ee	INPUT_PHONE_CAMERA_TAP	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+59	cee12b50	6ed1217c	INPUT_SPECIAL_ABILITY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+60	1eca87d4	6481af93	INPUT_SPECIAL_ABILITY_ACTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+61	465e9946	65de0e6a	INPUT_AMBIENT_INSPECT	jcrack:hits_lc_b3.tsv
+62	16639d00	051b8844	INPUT_PING	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+63	094a0d55	de9f33a4	INPUT_PING_SP	jcrack:hits_lc_b3.tsv
+64	6340fada	fb046f77		
+65	4d8fb4c1	bed1209c	INPUT_MOVE_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+66	fda83190	44bf3682	INPUT_MOVE_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+67	8fd015d8	13a178ba	INPUT_MOVE_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+68	d27782e3	1dcebcc0	INPUT_MOVE_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+69	7065027d	4a9ad56d	INPUT_MOVE_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+70	b4e465b4	e5a34d74	INPUT_MOVE_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+71	db096b85	18314dd7	INPUT_DUCK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+72	b238fe0b	37044494	INPUT_TOGGLE_HOLSTER	I-consumers:parts2
+73	09add391	5754a5d7	INPUT_VEH_TOGGLE_HOLSTER	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+74	ac4bd4f1	584ccc0e	INPUT_OPEN_WHEEL_MENU	I-consumers:parts3
+75	16b3b441	1fe815e0		
+76	55b98c7d	f8b2963f	INPUT_QUICK_SWAP_WEAPON	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+77	e6360a8e	82c94b0c	INPUT_PICKUP	I-consumers:dict:ident.txt;dict:INPUT_+ident.txt;dict:ident.txt;dict:metanames.tsv
+78	c75c27b0	fcb98eb3		
+79	7abc6a66	316d6d3b	INPUT_SNIPER_ZOOM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+80	a5bdcd3c	423edf7f	INPUT_SNIPER_ZOOM_IN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+81	430593aa	d3b2c54d	INPUT_SNIPER_ZOOM_OUT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+82	6be9c207	8912502d	INPUT_SNIPER_ZOOM_IN_SECONDARY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+83	8a7b8833	b838b414	INPUT_SNIPER_ZOOM_OUT_SECONDARY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+84	3076e97c	c24b711e	INPUT_TOGGLE_WEAPON_SCOPE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+85	953b1c10	5196f8ba	INPUT_TAG_TARGET	I-consumers:parts2
+86	de794e3e	95ad3548	INPUT_COVER	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+87	16f0c00f	cb4ebd27	INPUT_COVER_AIM	I-consumers:parts2
+88	750c8010	4eacffa2	INPUT_COVER_TRANSITION	I-consumers:parts2
+89	e30cd707	34bdcf1f	INPUT_RELOAD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+90	7dca9c75	c0ee5f9e	INPUT_TALK	I-consumers:dict:ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+ident_exe.txt;dict:ident.txt;dict:metanames.tsv
+91	73846677	ad6654ad	INPUT_DETONATE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+92	580c4473	2c471341	INPUT_HUD_SPECIAL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+93	a4f1006b	25c4eb6e	INPUT_ARREST	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+94	a7df1d3f	4c2884fd		
+95	406adfae	474b1512	INPUT_ACCURATE_AIM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+96	827e9ee8	4a302773		
+97	3a87b2d8	f11e5439	INPUT_ITEM_HAND_SWAP	jcrack:hits_lc_b3.tsv
+98	841240a9	37885f06		
+99	d8f73058	6d33c7d7	INPUT_AIM_IN_AIR	jcrack:hits_lc_b3.tsv
+100	eed15f18	bb3ee43a	INPUT_SWITCH_FIRING_MODE	jcrack:hits_lc_b3.tsv
+101	b73bca77	a9e6b03f	INPUT_CONTEXT	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+metanames.tsv;dict:ident.txt;dict:metanames.tsv
+102	f19be385	fd4be5a4	INPUT_CONTEXT_SECONDARY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+103	733901f3	ae031eb5	INPUT_WEAPON_SPECIAL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+104	50ba1a77	ff17074b	INPUT_WEAPON_SPECIAL_TWO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+105	06052d11	3fe02468	INPUT_DIVE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+106	7dbcd016	686333f0	INPUT_DROP_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+107	4e42696e	6cd33810	INPUT_DROP_AMMO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+108	2b3cb3d5	0f7a7519	INPUT_WEAPON_SUB_ACTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+109	6f59b6c1	c26c7341	INPUT_QUICK_THROW	I-consumers:parts2
+110	2becbdec	c1e11bde	INPUT_QUICK_THROW_AIM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+111	83809060	3f49e3fc	INPUT_THROW_CANCEL	I-consumers:parts2
+112	e72b43f4	6c8f9c57	INPUT_FOCUS_CAM	I-consumers:parts2
+113	0b7bf12d	dcb85a6e	INPUT_FOCUS_CAM_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+114	53296b75	f20f6e1d	INPUT_INSPECT_ZOOM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+115	779197fd	aead0ae1	INPUT_ITEM_INSPECT_ZOOM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+116	1788c283	4757e5dd	INPUT_INSPECT_LR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+117	f9781997	bb3c5a90	INPUT_INSPECT_UD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+118	cfd5fc77	5e1ab415		
+119	3f6367b0	2d52fb85		
+120	6b4b1347	d10a003f		
+121	0ae69619	fb9d4f0a		
+122	2eab0795	8e7f9eab	INPUT_DYNAMIC_SCENARIO	I-consumers:parts2
+123	f1142fe4	fda036a5	INPUT_DYNAMIC_REST_SCENARIO	jcrack:hits_lc_b3.tsv
+124	80f28e95	30e79a61	INPUT_PLAYER_MENU	I-consumers:parts2
+125	8a4f8936	9f4c2605		
+126	e2b557a3	883807d6	INPUT_OPEN_EMOTE_WHEEL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+127	1c826362	a4e69e3e	INPUT_EMOTE_GROUP_LINK	jcrack:hits_lc_b3.tsv
+128	4fd1c57b	0a8e5f76		
+129	cf8a4eca	80804290		
+130	0f39b3d4	2cfce3f4	INPUT_SELECT_RADAR_MODE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+131	548b5c3f	00d8f8ab		
+132	5fef1b6d	403bcd45	INPUT_SIMPLE_RADAR	I-consumers:parts2
+133	cf0b11de	a0129522	INPUT_EXPAND_RADAR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+134	51aa7a35	3647f503		
+135	462cdb2c	d17f02ac	INPUT_TOGGLE_HAND_HOLD	jcrack:hits_lc_b3.tsv
+136	db8d69b8	a2ca4697	INPUT_SURRENDER	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+137	7914a3dd	211131cb	INPUT_STOP_LEADING_ANIMAL	jcrack:hits_lc_b3.tsv
+138	620a6c5e	afcb30c2	INPUT_CINEMATIC_CAM	I-consumers:parts2
+139	293bf09c	9337fd77	INPUT_CINEMATIC_CAM_EXIT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+140	d7e7b375	8993f442	INPUT_CINEMATIC_CAM_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+141	a6c67243	42ab771e		
+142	84574ae8	88b5b0f0	INPUT_CINEMATIC_CAM_UD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+143	efcfe6b7	e8a56328	INPUT_CINEMATIC_CAM_UP_ONLY	jcrack:hits_lc_s4.tsv
+144	23ae34a2	38af78ac	INPUT_CINEMATIC_CAM_DOWN_ONLY	jcrack:hits_lc_s4.tsv
+145	6bc904fc	30c6e860	INPUT_CINEMATIC_CAM_LR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+146	81639bee	5b79b132	INPUT_ANIMAL_PLAY_DEAD	jcrack:hits_lc_b3.tsv
+147	5181713d	52fbdc96	INPUT_CONTEXT_A	I-consumers:archive-token
+148	3b24c470	60c6782b		
+149	e3bf959b	d3425d21	INPUT_CONTEXT_X	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+150	d51b784f	e29efbda	INPUT_CONTEXT_Y	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+151	c13a6564	9e904270	INPUT_CONTEXT_LT	I-consumers:parts2
+152	07b8beaf	9f545861	INPUT_CONTEXT_RT	I-consumers:parts2
+153	b28318c0	98d605f8	INPUT_CONTEXT_ACTION	I-consumers:parts2
+154	f1e2852c	daf95689	INPUT_VEH_MOVE_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+155	8a81c00c	b0d8f621	INPUT_VEH_MOVE_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+156	debd7ef6	bfd21a04	INPUT_VEH_MOVE_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+157	16d73e1d	53128e46	INPUT_VEH_MOVE_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+158	9df54706	6fcd55c5	INPUT_VEH_MOVE_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+159	97a8fd98	2599e3fb	INPUT_VEH_MOVE_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+160	b6f3e4fe	e5de24fc	INPUT_VEH_GUN_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+161	482560ee	9c9f7b0c	INPUT_VEH_GUN_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+162	d7cafcef	038e014d	INPUT_VEH_AIM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+163	f4330038	bb42f4f3	INPUT_VEH_ATTACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+164	e3b41dae	5e8d4512	INPUT_VEH_RELOAD	I-consumers:parts2
+165	5b9fd4e2	02dc27ec	INPUT_VEH_ACCELERATE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+166	6e1f639b	3217e4bd	INPUT_VEH_BRAKE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+167	5b3690f2	ccc1e6b0	INPUT_VEH_DUCK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+168	f1301666	f3465611	INPUT_VEH_HEADLIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+169	fefab9b4	a7d54ebc	INPUT_VEH_EXIT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+170	65d24c98	0c1c2a6c	INPUT_VEH_HANDBRAKE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+171	ce668fed	ac4b1d5c	INPUT_VEH_HANDBRAKE_ALT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+172	3d028483	19936674		
+173	22e0f7e7	bcd964d1	INPUT_VEH_NEXT_RADIO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+174	9785ce13	7a538f44	INPUT_VEH_PREV_RADIO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+175	f7fa2ddc	db48a429	INPUT_VEH_NEXT_RADIO_TRACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+176	0a94c4ff	7d40a0d3	INPUT_VEH_PREV_RADIO_TRACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+177	63a0d258	7a6fc52a	INPUT_VEH_HORN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+178	7232bab3	ce160df3	INPUT_VEH_FLY_THROTTLE_UP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+179	084dff95	07bfd1b1	INPUT_VEH_FLY_THROTTLE_DOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+180	0a51c67e	65e3ba73	INPUT_VEH_PLANE_THROTTLE_UP	jcrack:hits_lc_s4.tsv
+181	658c5d4e	c133ef82	INPUT_VEH_PLANE_THROTTLE_DOWN	jcrack:hits_lc_s4.tsv
+182	31589ad1	303dd789	INPUT_VEH_FLY_YAW_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+183	bd143fc6	3e5eab6f	INPUT_VEH_FLY_YAW_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+184	a8d423c5	b4902293	INPUT_VEH_PLANE_YAW_LEFT	jcrack:hits_lc_s4.tsv
+185	74906321	cac733cc	INPUT_VEH_PLANE_YAW_RIGHT	jcrack:hits_lc_s4.tsv
+186	ee2804d0	fa25879e	INPUT_VEH_PASSENGER_AIM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+187	27ad4433	cf479906	INPUT_VEH_PASSENGER_ATTACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+188	4aa1560e	86242677	INPUT_VEH_STUNT_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+189	889a626f	69fffb64	INPUT_VEH_SELECT_NEXT_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+190	0c97bac7	4d248f3a	INPUT_VEH_SELECT_PREV_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+191	3e7cf9a4	b3f46c6a	INPUT_VEH_ROOF	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+192	aa56b926	646b85a8	INPUT_VEH_JUMP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+193	b985aa5e	9c473da9	INPUT_VEH_GRAPPLING_HOOK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+194	c7083798	99b377b8	INPUT_VEH_SHUFFLE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+195	739d6261	b214a557		
+196	c2b9058a	f276ae25	INPUT_VEH_TRANSITION	I-consumers:parts2
+197	7d7cf35a	99325642	INPUT_VEH_TOGGLE_EXTERIOR	jcrack:hits_lc_b3.tsv
+198	c61611e6	7b909e6d	INPUT_VEH_DROP_PROJECTILE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+199	39ccabd5	5b700ddb	INPUT_VEH_MOUSE_CONTROL_OVERRIDE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+200	3e6aacf1	550d4665	INPUT_VEH_QUICK_ABILITY_TAP	jcrack:hits_lc_s4.tsv
+201	5e46365b	0928c5c5	INPUT_VEH_QUICK_ABILITY_HOLD	jcrack:hits_lc_s4.tsv
+202	e288acc5	434ff11e		
+203	419eb3f7	663f7e8c		
+204	107eb417	c0595aa0	INPUT_VEHICLE_MENU_RUP	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+205	043aa3b7	88c50553	INPUT_VEHICLE_MENU_RDOWN	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+206	83bf2f8d	6bb27e05	INPUT_VEHICLE_MENU_RLEFT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+207	da1c059e	f77785f6	INPUT_VEHICLE_MENU_RRIGHT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+208	3e99917e	d09a3bc3	INPUT_VEHICLE_MELEE	I-consumers:parts2
+209	b006f331	3cb43c2b	INPUT_VEH_DETACH	I-consumers:parts2
+210	5d1bfa76	7cc73646		
+211	7b247722	0461adcc	INPUT_VEH_SMASH_WINDOW	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+212	b872a5b8	6f213d7d		
+213	f3c8c00a	8714721b	INPUT_VEH_RAPPEL	I-consumers:parts2
+214	9f64627b	8131c5ab	INPUT_VEH_ABORT	I-consumers:parts2
+215	41e80497	457c8969		
+216	bd4d8186	82bbf809		
+217	1fea780a	0844599f		
+218	3c8ab570	6d5945f2	INPUT_VEH_FLY_ROLL_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+219	56f84ea0	0491f21e	INPUT_VEH_FLY_ROLL_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+220	876b3361	ab365f9d	INPUT_VEH_FLY_ROLL_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+221	f8e0f3be	7953fd65	INPUT_VEH_PLANE_ROLL_LR	jcrack:hits_lc_s4.tsv
+222	b18d5f69	e9d720d4		
+223	09225611	71ffa862		
+224	e67e1e57	53a4bc3d	INPUT_VEH_FLY_PITCH_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+225	6280ba1a	d92a1726	INPUT_VEH_FLY_PITCH_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+226	0f4e369f	a514122d	INPUT_VEH_FLY_PITCH_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+227	236f4a70	17231f4e	INPUT_VEH_PLANE_PITCH_UD	jcrack:hits_lc_s4.tsv
+228	6a924faf	f79c59f4		
+229	2b48ac23	53540ac4		
+230	1d71d7aa	f2baa246	INPUT_VEH_FLY_ATTACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+231	14543465	fbc1a798	INPUT_VEH_PLANE_AIM	I-consumers:parts3
+232	e61edb7c	36bb7364	INPUT_VEH_PLANE_ATTACK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+233	24e94299	11688409	INPUT_VEH_FLY_SELECT_NEXT_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+234	c0d874e5	be5c3737	INPUT_VEH_FLY_SELECT_PREV_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+235	307fc4c1	1856545c	INPUT_VEH_FLY_SELECT_TARGET_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+236	52f25c96	35857dfe	INPUT_VEH_FLY_SELECT_TARGET_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+237	e3238029	cec6ea42	INPUT_VEH_FLY_VERTICAL_FLIGHT_MODE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+238	2fba3f0b	bf5f4f07	INPUT_VEH_FLY_ATTACK_CAMERA	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+239	6c9810a5	16c1b222	INPUT_VEH_FLY_MOUSE_CONTROL_OVERRIDE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+240	2caf327e	420e90d4	INPUT_VEH_SUB_MOUSE_CONTROL_OVERRIDE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+241	5dba410b	d5bf01ae	INPUT_VEH_HELI_AIM	I-consumers:parts3
+242	4e6dcd13	634cd832	INPUT_VEH_HELI_STRAFE	jcrack:hits_lc_b3.tsv
+243	627c4619	094345c2	INPUT_VEH_SUB_TURN_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+244	44e7e093	4dc7647a	INPUT_VEH_SUB_TURN_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+245	e78a5a3c	aeb8c55c	INPUT_VEH_SUB_TURN_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+246	469ce271	5c634145	INPUT_VEH_SUB_PITCH_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+247	f9ef072a	23359cd8	INPUT_VEH_SUB_PITCH_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+248	ba2d22aa	6b4c33f2	INPUT_VEH_SUB_PITCH_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+249	d28c446f	b354d918	INPUT_VEH_SUB_THROTTLE_UP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+250	f5b2cefb	75bb1860	INPUT_VEH_SUB_THROTTLE_DOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+251	d7991f74	ad0a3f8d	INPUT_VEH_SUB_ASCEND	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+252	7d51de24	5c2a95f7	INPUT_VEH_SUB_DESCEND	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+253	64214d49	ffd53270	INPUT_VEH_SUB_TURN_HARD_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+254	a44c0f83	58d206b9	INPUT_VEH_SUB_TURN_HARD_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+255	fd8d64a7	ec08277b	INPUT_VEH_PUSHBIKE_PEDAL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+256	54a852aa	3e3ffa14	INPUT_VEH_PUSHBIKE_PEDAL_ALT	jcrack:hits_lc_s4.tsv
+257	f03ee151	d89997c6	INPUT_VEH_PUSHBIKE_SPRINT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+258	37cdd50f	5317aca1	INPUT_VEH_PUSHBIKE_SPRINT_ALT	jcrack:hits_lc_s4.tsv
+259	585e942d	1d6daaf0	INPUT_VEH_PUSHBIKE_FRONT_BRAKE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+260	f8cbafb5	81404ca6	INPUT_VEH_PUSHBIKE_REAR_BRAKE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+261	a77008c5	af6c7a14		
+262	904922cb	8f301115	INPUT_VEH_PUSHBIKE_JUMP	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+263	23595cea	380de55a		
+264	a7dfae8a	8f0869cf		
+265	29a5e51e	00d92e21		
+266	25493eb3	c97a44bc		
+267	198afc64	9ab1c8db		
+268	5e371ea7	a74bcafc		
+269	e99d2b05	c785067c	INPUT_VEH_DRAFT_ACCELERATE	jcrack:hits_lc_b3.tsv
+270	d648e48d	3b09f9c0	INPUT_VEH_DRAFT_BRAKE	jcrack:hits_lc_b3.tsv
+271	bdd5830d	eaca87ae	INPUT_VEH_DRAFT_AIM	jcrack:hits_lc_b3.tsv
+272	f40ab198	4aa5b711	INPUT_VEH_DRAFT_ATTACK	jcrack:hits_lc_b3.tsv
+273	70b87844	64d3b92e		
+274	d8dfcab3	1fe453ad	INPUT_VEH_BOAT_TURN_LR	jcrack:hits_lc_s4.tsv
+275	5bed7c91	19f5db25		
+276	f9780dfb	3b802397		
+277	b341e812	42e13e42	INPUT_VEH_BOAT_ACCELERATE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+278	abe6ca70	3f238dc2		
+279	4989fc43	dc02d2c7		
+280	428d5f39	dad0a6b3	INPUT_VEH_BOAT_BRAKE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+281	92f5f01e	b00b7b2b	INPUT_VEH_BOAT_AIM	I-consumers:parts3
+282	6866fa3a	63e71c84	INPUT_VEH_BOAT_ATTACK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+283	5e38baeb	6231b73f		
+284	18d32fbe	b3ae2c23		
+285	16c4fd80	431e19af		
+286	377fa74f	29a2f73c		
+287	74e9074b	f3573c6d	INPUT_VEH_BOAT_STRAFE	jcrack:hits_lc_b3.tsv
+288	8a97c7ef	3a97aac8		
+289	12aff52c	efc2bcf9		
+290	3bd38d43	f1b31fd6	INPUT_VEH_CAR_TURN_LR	jcrack:hits_lc_s4.tsv
+291	07d1654c	31a60304		
+292	6e3c3649	0b000cda		
+293	b9f544b0	42ce067b	INPUT_VEH_CAR_ACCELERATE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+294	d1887b3f	370a6a72	INPUT_VEH_CAR_BRAKE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+295	6777b840	76c81a86	INPUT_VEH_CAR_AIM	I-consumers:parts3
+296	5572f386	20a879d8	INPUT_VEH_CAR_ATTACK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+297	31cbd5fd	1f75908b	INPUT_VEH_CAR_BOOST	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+298	9046260a	adf1a488	INPUT_VEH_DRIVE_ASSIST	jcrack:hits_lc_b3.tsv
+299	ab8c1145	3f3cc1d0	INPUT_VEH_COUNTER_JACKING	jcrack:hits_lc_b3.tsv
+300	ff3626fc	7871305a		
+301	2d79d80a	9f86e3a6		
+302	413686d7	e9ce3974		
+303	ea6052c6	3e8fd7c6		
+304	eadf6a33	fd80fc83		
+305	da3b1676	782ee21d		
+306	231477f0	06a861b3		
+307	c2159568	31eee779	INPUT_MELEE_STRAFE	I-consumers:parts2
+308	c70bfbb8	4eea9a6a	INPUT_MELEE_ATTACK_HOLD_ON	jcrack:hits_lc_s4.tsv
+309	b2f377e8	87c93409	INPUT_MELEE_ATTACK	I-consumers:parts2
+310	215bd5f2	9e7621f2	INPUT_MELEE_ATTACK_LIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+311	72c288e6	9c211c10	INPUT_MELEE_ATTACK_HEAVY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+312	d5d78128	ed71cdf7		
+313	80c76958	96c692fd	INPUT_MELEE_FIRE	I-consumers:parts2
+314	c64f875d	fef8af96	INPUT_MELEE_FIRE_HOLD_ON	jcrack:hits_lc_s4.tsv
+315	b5eeefb7	0e34dd4a	INPUT_MELEE_BLOCK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+316	ef3a81b7	6f30995e	INPUT_MELEE_COUNTER	I-consumers:parts2
+317	2277fae9	318826cc	INPUT_MELEE_GRAPPLE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+318	dc348a49	d71454df	INPUT_MELEE_GRAPPLE_RELEASE	jcrack:hits_lc_b3.tsv
+319	931f4d4d	8af4d345	INPUT_MELEE_GRAPPLE_AUTO_GRAB	jcrack:hits_lc_s4.tsv
+320	8440eeed	64840596	INPUT_MELEE_GRAPPLE_HOLD_ON	jcrack:hits_lc_s4.tsv
+321	adeaf48c	a3c7a7b7	INPUT_MELEE_GRAPPLE_ATTACK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+322	4d437b2c	4e729e8e		
+323	98f5e04c	d8352c32	INPUT_MELEE_GRAPPLE_ATTACK_LIGHT	jcrack:hits_lc_s4.tsv
+324	e7172434	c1e4a87c	INPUT_MELEE_GRAPPLE_ATTACK_HEAVY	jcrack:hits_lc_s4.tsv
+325	74dbafdd	f3415d18	INPUT_MELEE_GRAPPLE_TURN	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+326	aff26b4e	9b017b9a	INPUT_MELEE_GRAPPLE_MOVE_UP	jcrack:hits_lc_s4.tsv
+327	0527d704	2cce7503	INPUT_MELEE_GRAPPLE_MOVE_DOWN	jcrack:hits_lc_s4.tsv
+328	29069856	7ca53b95	INPUT_MELEE_GRAPPLE_MOVE_LEFT	jcrack:hits_lc_s4.tsv
+329	eec350bb	a7d1110c	INPUT_MELEE_GRAPPLE_MOVE_RIGHT	jcrack:hits_lc_s4.tsv
+330	f6ffa20a	ad450e25		
+331	5a0d179f	69a0d7ae		
+332	d085019c	5b73bd06		
+333	aaa3b5de	ebdaddbe		
+334	e45628f2	7ab8ed9b		
+335	ebf53058	a32a8527	INPUT_PARACHUTE_DEPLOY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+336	ffbff139	2653e8d5	INPUT_PARACHUTE_DETACH	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+337	8ec920bf	65ebcdc7	INPUT_PARACHUTE_TURN_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+338	c4cf3322	2c4a4180	INPUT_PARACHUTE_TURN_LEFT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+339	2bdba378	328b86c5	INPUT_PARACHUTE_TURN_RIGHT_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+340	f0526228	783753ff	INPUT_PARACHUTE_PITCH_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+341	08bfea69	45e20d48	INPUT_PARACHUTE_PITCH_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+342	7c3a4352	973e86af	INPUT_PARACHUTE_PITCH_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+343	272bd8ba	9b74a5ec	INPUT_PARACHUTE_BRAKE_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+344	948b3ea7	757d5cb5	INPUT_PARACHUTE_BRAKE_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+345	2574fab0	d40c0517	INPUT_PARACHUTE_SMOKE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+346	c675b8bd	45127e89	INPUT_PARACHUTE_PRECISION_LANDING	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+347	03dd9998	f0d61cbf	INPUT_PARACHUTE_TOGGLE_HOLSTER	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+348	66ab9127	306ece1b	INPUT_PARACHUTE_ATTACK	I-consumers:parts2
+349	f13835fb	7108ff6d	INPUT_WINGSUIT_THROTTLE_UP	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+350	24f7989f	7a018da2	INPUT_WINGSUIT_THROTTLE_DOWN	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+351	f742c141	2d25896d	INPUT_LOCKPICK_LEFT_LR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+352	d155cccb	de5620b9	INPUT_LOCKPICK_LEFT_UD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+353	bd2044f6	a86a1415	INPUT_LOCKPICK_RIGHT_LR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+354	1aaae62a	3b1db1a6	INPUT_LOCKPICK_RIGHT_UD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+355	7e30d44e	94e0775a		
+356	88a0eb6e	a30facb0		
+357	91b52a34	38af6983		
+358	2732ade4	878d1139		
+359	6c1d0dca	9fb102b8		
+360	0dfbe25b	d4278768	INPUT_STUNT_JUMP_AUTO_START	jcrack:hits_lc_s4.tsv
+361	a5b72e59	fbd28303		
+362	e31c6a41	37c136ab	INPUT_MAP	I-consumers:dict:ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+ident_exe.txt;dict:ident.txt;dict:metanames.tsv
+363	744aedd7	547804b4	INPUT_NEXT_CAMERA_ALT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+364	1f6eeb0f	6d1d0f38	INPUT_SELECT_WEAPON_UNARMED	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+365	109e6852	231d5b89	INPUT_SELECT_WEAPON_MELEE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+366	184960e3	0a158d64	INPUT_SELECT_WEAPON_HANDGUN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+367	76d3ea05	bc40209b	INPUT_SELECT_WEAPON_SHOTGUN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+368	cef1bb48	ff048f1c	INPUT_SELECT_WEAPON_SMG	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+369	05eea9d0	3033384e	INPUT_SELECT_WEAPON_AUTO_RIFLE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+370	96c61fdf	8bc33db0	INPUT_SELECT_WEAPON_SNIPER	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+371	3d1675c3	ffcfe3ba	INPUT_SELECT_WEAPON_HEAVY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+372	c41ecef8	447af0bc	INPUT_SELECT_WEAPON_SPECIAL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+373	5b3af9e3	a1297d59	INPUT_SAVE_REPLAY_CLIP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+374	52e60a8b	ddb90cf0	INPUT_SPECIAL_ABILITY_PC	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+375	dd833287	43d3b373	INPUT_CELLPHONE_CANCEL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+376	cbbcb0cb	2e22a3f8	INPUT_SHOP_MENU_LEFT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+377	69723d06	a6547922	INPUT_SHOP_MENU_RIGHT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+378	31dd5833	fc4e4f79	INPUT_SHOP_MENU_STICK_LEFT	jcrack:hits_lc_s4.tsv
+379	3f8d1351	f431023a	INPUT_SHOP_MENU_STICK_RIGHT	jcrack:hits_lc_s4.tsv
+380	05ca7c52	80a6c1b3	INPUT_FRONTEND_DOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+381	6319db71	e38afc21	INPUT_FRONTEND_UP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+382	a65ebab4	3178e7fd	INPUT_FRONTEND_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+383	deb34313	6879971c	INPUT_FRONTEND_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+384	5734a944	eaef1cb9	INPUT_FRONTEND_RDOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+385	d7de6b1e	13a2467f	INPUT_FRONTEND_RUP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+386	39336a4f	f78c4e9d	INPUT_FRONTEND_RLEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+387	5b48f938	8e0eaff9	INPUT_FRONTEND_RRIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+388	fb56dd5b	971ee225	INPUT_FRONTEND_AXIS_X	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+389	091178d0	4bca4b79	INPUT_FRONTEND_AXIS_Y	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+390	3224bc55	0f2a48a6	INPUT_FRONTEND_SCROLL_AXIS_X	I-consumers:archive-token
+391	21651ad6	c0762b43	INPUT_FRONTEND_SCROLL_AXIS_Y	I-consumers:archive-token
+392	3d23549a	a8ba16e0	INPUT_FRONTEND_RIGHT_AXIS_X	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+393	eb4130df	c1fb4962	INPUT_FRONTEND_RIGHT_AXIS_Y	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+394	d82e0bd2	60c2a664	INPUT_FRONTEND_PAUSE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+395	4a903c11	040b2702	INPUT_FRONTEND_PAUSE_ALTERNATE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+396	c7b5340a	7fcf6103	INPUT_FRONTEND_ACCEPT	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+397	156f7119	fd731565	INPUT_FRONTEND_CANCEL	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+398	6db8c62f	18eb1c1f	INPUT_FRONTEND_X	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+399	7c0162c0	46ddf804	INPUT_FRONTEND_Y	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+400	e885ef16	c7f64f50	INPUT_FRONTEND_LB	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+401	17bec168	aa9288fd	INPUT_FRONTEND_RB	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+402	51104035	373dadf5	INPUT_FRONTEND_LT	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+403	6fed71bc	a1e5f7a4	INPUT_FRONTEND_RT	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+404	43cda5b0	b50a297c	INPUT_FRONTEND_LS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+405	7da48d2a	57aae32f	INPUT_FRONTEND_RS	I-consumers:archive-token;dict:ident.txt;dict:metanames.tsv
+406	9edc8d65	92784cda	INPUT_FRONTEND_LEADERBOARD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+407	064d1698	d0d591f0	INPUT_FRONTEND_SOCIAL_CLUB	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+408	bdb8d6f3	7ced7347	INPUT_FRONTEND_SOCIAL_CLUB_SECONDARY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+409	4af4d473	5cba1c99	INPUT_FRONTEND_DELETE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+410	3e32fcee	0afb57c3	INPUT_FRONTEND_ENDSCREEN_ACCEPT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+411	c79bde9f	6f59d6f7	INPUT_FRONTEND_ENDSCREEN_EXPAND	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+412	171910dc	506a03c6	INPUT_FRONTEND_SELECT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+413	44cd301b	2c5f169b	INPUT_FRONTEND_PHOTO_MODE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+414	8cffe0a1	5d251849	INPUT_FRONTEND_NAV_UP	I-consumers:archive-token
+415	78114ab3	6ceb5c5d	INPUT_FRONTEND_NAV_DOWN	I-consumers:archive-token
+416	877f1027	e010c74a	INPUT_FRONTEND_NAV_LEFT	I-consumers:archive-token
+417	08bd758c	8f4cfb27	INPUT_FRONTEND_NAV_RIGHT	I-consumers:archive-token
+418	125a70e5	1bbaf467		
+419	f8480eed	8b086f66		
+420	e0d75b00	b26bdde3		
+421	28725e5d	6fc4a0df		
+422	6b359a27	561322aa	INPUT_FRONTEND_MAP_ZOOM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+423	45302126	02511076		
+424	91b043f1	d1b8b55e		
+425	43dbf61f	d4f9fd94	INPUT_GAME_MENU_ACCEPT	I-consumers:archive-token
+426	308588e6	e536e036	INPUT_GAME_MENU_CANCEL	I-consumers:archive-token
+427	fbd7b3e6	b1e2a493	INPUT_GAME_MENU_OPTION	I-consumers:archive-token
+428	d596cfb0	1db4a334	INPUT_GAME_MENU_EXTRA_OPTION	I-consumers:archive-token
+429	911cb09e	ee5dbaec	INPUT_GAME_MENU_UP	I-consumers:archive-token
+430	4403f97f	be7d90bf	INPUT_GAME_MENU_DOWN	I-consumers:archive-token
+431	ad7fcc5b	9fb881b8	INPUT_GAME_MENU_LEFT	I-consumers:archive-token
+432	65f9ec5b	855cdf7d	INPUT_GAME_MENU_RIGHT	I-consumers:archive-token
+433	cbd5b26e	c7a2e8f1	INPUT_GAME_MENU_TAB_LEFT	I-consumers:archive-token
+434	110ad1d2	effbe4b8	INPUT_GAME_MENU_TAB_RIGHT	I-consumers:archive-token
+435	26e9dc00	f39bfa23	INPUT_GAME_MENU_TAB_LEFT_SECONDARY	I-consumers:archive-token
+436	8cc9cd42	e8e06586	INPUT_GAME_MENU_TAB_RIGHT_SECONDARY	I-consumers:archive-token
+437	81457a1a	66a48417	INPUT_GAME_MENU_SCROLL_FORWARD	jcrack:hits_lc_s4.tsv
+438	9da42644	c29741d5	INPUT_GAME_MENU_SCROLL_BACKWARD	jcrack:hits_lc_s4.tsv
+439	9ca97399	e6768103	INPUT_GAME_MENU_STICK_UP	I-consumers:archive-token
+440	63898d36	a8ec2a74	INPUT_GAME_MENU_STICK_DOWN	I-consumers:archive-token
+441	06c089d4	5a387c38	INPUT_GAME_MENU_STICK_LEFT	I-consumers:archive-token
+442	5bdbe841	4c11708e	INPUT_GAME_MENU_STICK_RIGHT	I-consumers:archive-token
+443	f0232a03	acf13146		
+444	adb78673	1c2050f1		
+445	71e38966	d23d5949		
+446	e1cece4b	2fb58d01		
+447	a8f6de66	eb0b3c7f	INPUT_GAME_MENU_LS	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+448	89ea3fa5	c0566de2	INPUT_GAME_MENU_RS	I-consumers:archive-token
+449	4685aa33	87ceb1c2		
+450	60c65eb4	798d153f	INPUT_GAME_MENU_RIGHT_AXIS_Y	I-consumers:archive-token
+451	f431d57a	ea18575d	INPUT_GAME_MENU_LEFT_AXIS_X	I-consumers:archive-token
+452	226eb1ef	f6daf0e2	INPUT_GAME_MENU_LEFT_AXIS_Y	I-consumers:archive-token
+453	56b16645	4625d699		
+454	e4530f9e	5c5ec23c		
+455	85397eb5	314e921d	INPUT_GAME_MENU_SELECT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+456	5909b64b	ec4b8879		
+457	b67162ed	cac61da8		
+458	cd8e8a8e	f1708244	INPUT_GAME_MENU_INCREASE_SLIDER	jcrack:hits_lc_s4.tsv
+459	1560354b	e5ce251f	INPUT_GAME_MENU_DECREASE_SLIDER	jcrack:hits_lc_s4.tsv
+460	8e90c7bb	ddeaf024		
+461	c97792b7	ab2e216b		
+462	20190ab4	204ac704		
+463	ac70f311	5571406e		
+464	3d0c19ec	f2f544d4		
+465	d72f3e29	04220f8a		
+466	cc1075a7	b40cd1db	INPUT_PREV_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+467	fd0f0c2c	66fbe868	INPUT_NEXT_WEAPON	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+468	e4568aa1	2fa17cc3	INPUT_SNIPER_ZOOM_IN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+469	e40ce39e	47c39b18	INPUT_SNIPER_ZOOM_OUT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+470	3a9897c1	9d83806f	INPUT_SNIPER_ZOOM_IN_ALTERNATE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+471	bc820489	5836819d	INPUT_SNIPER_ZOOM_OUT_ALTERNATE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+472	dca6978e	f0b1f908	INPUT_REPLAY_START_STOP_RECORDING	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+473	8991a70b	ba560f35	INPUT_REPLAY_START_STOP_RECORDING_SECONDARY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+474	c7d2c51b	ff2550e4	INPUT_REPLAY_MARKER_DELETE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+475	f6734e42	c7fc8e0f	INPUT_REPLAY_CLIP_DELETE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+476	083137b2	86d780b3	INPUT_REPLAY_PAUSE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+477	c1339a31	6326334f	INPUT_REPLAY_REWIND	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+478	609a27e8	0ac2dd29	INPUT_REPLAY_FFWD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+479	f7c6da28	37263f75	INPUT_REPLAY_NEWMARKER	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+480	ad9a9c7c	256e5845	INPUT_REPLAY_RECORD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+481	567faf34	efa59fb0	INPUT_REPLAY_SCREENSHOT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+482	7e479c7b	20a757a4	INPUT_REPLAY_HIDEHUD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+483	5dafaccf	cbb7523a	INPUT_REPLAY_STARTPOINT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+484	4ef75bbd	a0140a19	INPUT_REPLAY_ENDPOINT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+485	323aa450	e06209e5	INPUT_REPLAY_ADVANCE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+486	088c7cd4	b9f5bbaa	INPUT_REPLAY_BACK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+487	561a3387	a6c17ce4	INPUT_REPLAY_TOOLS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+488	81b8bc9d	1e448ea9	INPUT_REPLAY_RESTART	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+489	eba2a41e	b8957677	INPUT_REPLAY_SHOWHOTKEY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+490	5c220959	84b3dac5	INPUT_REPLAY_CYCLEMARKERLEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+491	c69ae799	25a6637f	INPUT_REPLAY_CYCLEMARKERRIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+492	5925a10d	7d5b077b	INPUT_REPLAY_FOVINCREASE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+493	2b88d701	523db78e	INPUT_REPLAY_FOVDECREASE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+494	749eff0c	aa32bd93	INPUT_REPLAY_CAMERAUP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+495	a1fe9e2a	2e4bf9aa	INPUT_REPLAY_CAMERADOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+496	ebc60685	0495549e	INPUT_REPLAY_SAVE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+497	e3fb91b3	7c3d6c3e	INPUT_REPLAY_TOGGLETIME	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+498	c8a1de20	e5c793e0	INPUT_REPLAY_TOGGLETIPS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+499	58ac1355	19bf6fe3	INPUT_REPLAY_PREVIEW	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+500	f8629909	2acb6bbe	INPUT_REPLAY_TOGGLE_TIMELINE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+501	d2454f90	bc820bc9	INPUT_REPLAY_TIMELINE_PICKUP_CLIP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+502	4146a033	72ca5c34	INPUT_REPLAY_TIMELINE_DUPLICATE_CLIP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+503	60726f50	befd8217	INPUT_REPLAY_TIMELINE_PLACE_CLIP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+504	d88b47e7	84bf06e1	INPUT_REPLAY_CTRL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+505	65d70e9d	b429d3fc	INPUT_REPLAY_TIMELINE_SAVE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+506	79022218	adf24642	INPUT_REPLAY_PREVIEW_AUDIO	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+507	d9961107	31d411b5	INPUT_REPLAY_ACTION_REPLAY_START	jcrack:hits_lc_s4.tsv
+508	93776cae	d250955a	INPUT_REPLAY_ACTION_REPLAY_CANCEL	jcrack:hits_lc_s4.tsv
+509	fd28d0f4	1281a99c	INPUT_REPLAY_RECORDING_START	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+510	db16e702	76a58cdc	INPUT_REPLAY_RECORDING_STOP	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+511	efec8fde	e57dc9e3		
+512	a2117c9a	9ef47b1d	INPUT_VEH_DRIVE_LOOK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+513	55ac04e5	d875cbee	INPUT_VEH_DRIVE_LOOK2	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+514	f1f9cd26	73d3f239	INPUT_VEH_SLOWMO_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+515	2b981f4f	90acf149	INPUT_VEH_SLOWMO_UP_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+516	642de054	a18f630e	INPUT_VEH_SLOWMO_DOWN_ONLY	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+517	8dddc16e	440fc6d8	INPUT_MAP_MENU_ACCEPT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+518	b28245d7	b224fbae	INPUT_MAP_MENU_CANCEL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+519	65678015	ed4b589e	INPUT_MAP_MENU_OPTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+520	f88f25be	ce35323f	INPUT_MAP_MENU_EXTRA_OPTION	jcrack:hits_lc_s4.tsv
+521	d0910414	d6957a06	INPUT_MAP_MENU_LEFT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+522	4ce9b3cb	5b11c4c2	INPUT_MAP_MENU_RIGHT	I-consumers:archive-token
+523	e4fbd04e	680a4c8d	INPUT_MAP_MENU_LS	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+524	11e590f1	756ef91f	INPUT_MAP_MENU_RS	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+525	701de7c4	1cadc9c3	INPUT_MAP_MENU_SELECT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+526	9bee9213	9c62f08c	INPUT_MAP_POI	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+527	ea083a83	55f0d59f		
+528	f8982f00	f3cbfb17	INPUT_INTERACT_LOCKON	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+ident_exe.txt
+529	2c94f83e	f0fa7bd6	INPUT_INTERACT_LOCKON_TOGGLE	jcrack:hits_lc_b3.tsv
+530	c8a381c5	2ad9351a		
+531	468911ee	d7bcd12b	INPUT_INTERACT_LOCKON_VEH	jcrack:hits_lc_b3.tsv
+532	26a18f47	fb9fb228	INPUT_INTERACT_LOCKON_NEG	jcrack:hits_lc_b3.tsv
+533	f63a17f9	51a1b4dc	INPUT_INTERACT_LOCKON_POS	jcrack:hits_lc_b3.tsv
+534	cc849f51	6082fd74		
+535	1b52e5fd	741b3404		
+536	9fa5ad07	8aea02ce	INPUT_INTERACT_LOCKON_ROB	jcrack:hits_lc_b3.tsv
+537	09a92b8b	871f6d9c	INPUT_INTERACT_LOCKON_Y	jcrack:hits_lc_b3.tsv
+538	d10a3a36	2bc436df		
+539	1ab89562	6035023b		
+540	e0c80020	cc3472a6		
+541	424bd2d2	2c3633a2	INPUT_INTERACT_NEG	jcrack:hits_lc_b3.tsv
+542	f6bb7378	b75201e9	INPUT_INTERACT_POS	jcrack:hits_lc_b3.tsv
+543	760a9c6f	c9ce56db		
+544	84543902	d78bf256		
+545	e2473bf0	de844b23		
+546	31219490	c5692b1e		
+547	b3f388bc	07b36f4a		
+548	89f3d2e0	a4b60fb2		
+549	0ea7f792	90356051		
+550	13c42bb2	3f7dc9af	INPUT_EMOTE_ACTION	I-consumers:parts2
+551	470dc190	10e53671	INPUT_EMOTE_TAUNT	I-consumers:parts2
+552	72bad5aa	e9274840	INPUT_EMOTE_GREET	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+553	661857b3	e30b8d9f		
+554	f311100c	89a8d2ec	INPUT_EMOTE_DANCE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+555	04fb8191	a63a4d92		
+556	6990bddf	92d1ab73		
+557	52d29063	85140ff8		
+558	bc2ae312	ee66e29c		
+559	ae69478f	dda24113		
+560	6070d032	fb91fbcf	INPUT_QUICK_EQUIP_ITEM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+561	3da2ec10	ef55314c		
+562	37e37fb3	fe49ea9f		
+563	1c559f2e	9170907b		
+564	e474f150	788da3c3	INPUT_CURSOR_ACCEPT_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+565	9d2aea88	f1466cb7	INPUT_CURSOR_ACCEPT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+566	27568539	4c82a839	INPUT_CURSOR_CANCEL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+567	9cb4ecce	83691390		
+568	d7f70f36	6a4782d6	INPUT_CURSOR_CANCEL_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+569	d6c4ecdc	6b28ddf2	INPUT_CURSOR_X	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+570	e4130778	54e2b166	INPUT_CURSOR_Y	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+571	62800c92	a0066ce8	INPUT_CURSOR_SCROLL_UP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+572	8bde7443	42938595	INPUT_CURSOR_SCROLL_DOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+573	6aa8a71b	f01427bf	INPUT_CURSOR_SCROLL_CLICK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+574	e1b6ed6d	439f8adc		
+575	5484dbdd	9fe90315	INPUT_CURSOR_SCROLL_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+576	11dbbab9	b2510027	INPUT_CURSOR_FORWARD_CLICK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+577	9805d715	661ea8d5		
+578	7630c9a1	6a7a4ae5	INPUT_CURSOR_FORWARD_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+579	9af38793	76711c34	INPUT_CURSOR_BACKWARD_CLICK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+580	a14ba1fc	3f298e4b		
+581	01aa9fa1	fb62ff22	INPUT_CURSOR_BACKWARD_HOLD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+582	7bf65ac8	2ea84805	INPUT_ENTER_CHEAT_CODE	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+583	9720fcee	1858e774	INPUT_MP_TEXT_CHAT_ALL	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+584	9098ad9d	ae8e89a1	INPUT_MP_TEXT_CHAT_TEAM	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+585	7098ac73	26c66b40	INPUT_MP_TEXT_CHAT_FRIENDS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+586	8142fa92	7f41246a	INPUT_MP_TEXT_CHAT_CREW	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+587	4bc9dabb	751ebad0	INPUT_PUSH_TO_TALK	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+588	d2928083	d3862f5d	INPUT_DROP	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+metanames.tsv
+589	eb2ac491	c8106e05	INPUT_PICKUP_CARRIABLE	I-consumers:parts2
+590	be8593af	b78e118e		
+591	7d326951	75e8e064		
+592	a1202c7b	9597c446		
+593	956c2a0e	0e14c7ca		
+594	43f2959c	97416da8		
+595	d9c50532	37533a0d	INPUT_HOGTIE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+596	6e9734e8	cdef58dc		
+597	295175bf	9105be74	INPUT_CARRIABLE_BREAK_FREE	jcrack:hits_lc_b3.tsv
+598	0522b243	9871c8cf	INPUT_INTERACT_HIT_CARRIABLE	jcrack:hits_lc_b3.tsv
+599	41ac83d1	72043ae5	INPUT_LOOT	I-consumers:parts1
+600	399c6619	07711f85		
+601	27d1c284	a701dea4		
+602	c23d7b9e	d11003f5	INPUT_LOOT_AMMO	I-consumers:parts2
+603	ff8109d8	30b8296d	INPUT_LOOT_ALIVE_COMPONENT	jcrack:hits_lc_b3.tsv
+604	a8e3f467	0a83b87c	INPUT_FEED_INTERACT	I-consumers:archive-token
+605	dff812f9	0cab748a	INPUT_SHOP_BUY	I-consumers:parts2
+606	6d1319be	b02096f6	INPUT_SHOP_SELL	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+607	ea150e72	abd03f49	INPUT_SHOP_SPECIAL	I-consumers:parts2
+608	d3ecf82f	e7bace32	INPUT_SHOP_BOUNTY	I-consumers:parts2
+609	5e723d8c	eca2be1b	INPUT_SHOP_INSPECT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+610	90fa19ab	edef339f		
+611	c1989f95	f9b3afe5	INPUT_QUICK_USE_ITEM	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+612	540b2c5c	24d0cc8f	INPUT_QUICK_USE_ITEM_ALT	jcrack:hits_lc_s4.tsv
+613	8cf90a9d	8b704419	INPUT_PROMPT_PAGE_NEXT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+614	f45318fb	c429f275		
+615	e7f89c38	e1a5cfc1		
+616	16661ad0	b5e3f9b1		
+617	253db87f	832c9443		
+618	ec93548e	b625f96c		
+619	9ac130eb	5bf5450c		
+620	c10e180a	16a88e9e		
+621	cf4b3484	00f6633a		
+622	1661fab0	8f5d1a5e		
+623	96e87bbf	c11bfddb		
+624	0ff17f1d	5cf17c57		
+625	398ed257	2dd79e24		
+626	0b71d439	36e5124e		
+627	19ca70ea	4908b695		
+628	e3b30955	350f27d2		
+629	bdff3dea	71149fdc		
+630	2545b0de	c4ae114c		
+631	d43d0ece	7e580441		
+632	eab68397	728670fe		
+633	675b7ce3	4444947b		
+634	9c68ce34	46edd099	INPUT_MULTIPLAYER_INFO_PLAYERS	jcrack:hits_lc_b3.tsv
+635	18987353	ff1c3bb9	INPUT_MULTIPLAYER_DEAD_RESPAWN	jcrack:hits_lc_b3.tsv
+636	b4f298ba	8e941148		
+637	014ca044	34012900	INPUT_MULTIPLAYER_RACE_RESPAWN	jcrack:hits_lc_b3.tsv
+638	5184d4de	b5862b98		
+639	a917d24b	40a01a2b	INPUT_MULTIPLAYER_LEADERBOARD_SCROLL_UD	jcrack:hits_lc_s4.tsv
+640	84b63514	b4b42a10		
+641	f3b879f1	1772aa75		
+642	53391c87	ae098f53		
+643	efd855c7	bc372bae		
+644	00c27653	696865b2		
+645	cf0b92e6	3aa20826		
+646	52be9169	1496c410		
+647	7851fb31	7c5d6e7c		
+648	1007c9c5	05d516a5	INPUT_CATCH	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+ident_exe.txt
+649	0a59034e	e9515558	INPUT_CATCH_HOLD	I-consumers:parts2
+650	e9094ba0	c95bcd80		
+651	cc3e622d	0e93e4f6		
+652	b40a9bdb	32170acb	INPUT_MINIGAME_FISHING_RESET_CAST	jcrack:hits_lc_s4.tsv
+653	f14fd435	ecbcd6ce		
+654	52c5c34a	c609d130		
+655	a1cd103a	aa999e3a	INPUT_MINIGAME_FISHING_HOOK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+656	69b10623	b82f3a96		
+657	09bf4645	06dcd7f0		
+658	4fd4e558	7eff64dd		
+659	95f2f193	6d8fc1fe		
+660	64d04418	b5217f70		
+661	0d4c3aba	a7a0c141		
+662	05074a9b	4222a797		
+663	25f525cd	5273f949	INPUT_MINIGAME_FISHING_QUICK_EQUIP	jcrack:hits_lc_s4.tsv
+664	2fa915f5	2386761b		
+665	d7af56a0	a6b0aed0		
+666	49c73cb2	fd2ab6b7		
+667	a303f462	68ac3560		
+668	33b2a8cc	fb191c9d		
+669	e66974e6	c4682071		
+670	79767699	8faaf931	INPUT_FEED_MESSAGE_ACCEPT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+671	e7d49e21	b9419294	INPUT_FEED_MESSAGE_BACK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+672	ffd753fb	124e2708	INPUT_FEED_MESSAGE_X	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+673	15147e75	6c7adb60	INPUT_FEED_MESSAGE_Y	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+674	fa29aeaf	7f344576	INPUT_FEED_MESSAGE_START	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+675	8aaa0ad4	4f9a7e29	INPUT_PC_FREE_LOOK	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+676	3e89055a	f8a142a9		
+677	f2bb78bb	850ff359		
+678	4dadd5c3	999a6096		
+679	71d60860	d0d1395d		
+680	f4d1b1f8	6b8ef482		
+681	841ef93b	4666efce		
+682	11263883	fd3e90fb		
+683	a9f2f468	b0d8b4a3		
+684	37d1e1cc	8ad9ca2a		
+685	2d184891	c79ce6d8		
+686	dd4d5a04	e370224b		
+687	b2336a91	41d0e94b		
+688	60d39471	ffee8b17		
+689	0d1cac3e	e3237dee		
+690	ce432e49	3719f8ef		
+691	d2c95f49	dc86fe69		
+692	7e29e406	186e7b56		
+693	b3faec5a	8a89b5a0		
+694	47496305	3cc779ec		
+695	28ca46bf	fbc0410d		
+696	c231bb0f	279261f5		
+697	1f8eef84	769f5c6f	INPUT_SCRIPT_LEFT_AXIS_X	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+698	5418d8ab	8485f83c	INPUT_SCRIPT_LEFT_AXIS_Y	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+699	a6b769e9	3368f112	INPUT_SCRIPT_RIGHT_AXIS_X	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+700	27a5ebc0	26b157bf	INPUT_SCRIPT_RIGHT_AXIS_Y	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+701	771d6e13	181702e1	INPUT_SCRIPT_RUP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+702	37933367	380868ff	INPUT_SCRIPT_RDOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+703	a4db0458	f2ab307c	INPUT_SCRIPT_RLEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+704	22a3b800	143094ce	INPUT_SCRIPT_RRIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+705	e624c062	dea1f41d	INPUT_SCRIPT_LB	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+706	91e9231c	9fae7cf3	INPUT_SCRIPT_RB	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+707	2b314a1e	e18a79da	INPUT_SCRIPT_LT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+708	26e9cd17	c642ca27	INPUT_SCRIPT_RT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+709	aaddc975	cec85456	INPUT_SCRIPT_LS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+710	d04e9fe2	fd0837b1	INPUT_SCRIPT_RS	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+711	0dc15add	97d2628c	INPUT_SCRIPT_PAD_UP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+712	b1da5574	990ce3d9	INPUT_SCRIPT_PAD_DOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+713	1af81d9e	eca6a565	INPUT_SCRIPT_PAD_LEFT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+714	82a9b758	68a953eb	INPUT_SCRIPT_PAD_RIGHT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+715	c8722109	e3074129	INPUT_SCRIPT_SELECT	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+716	aeb4b1de	668e82c0	INPUT_SCRIPTED_FLY_UD	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+717	f1111e4a	e462f487	INPUT_SCRIPTED_FLY_LR	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+718	639b9fc9	bad74936	INPUT_SCRIPTED_FLY_ZUP	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+719	9c5e030c	1596ffca	INPUT_SCRIPTED_FLY_ZDOWN	I-consumers:dict:ident.txt;dict:ident.txt;dict:metanames.tsv
+720	35fe20e3	266acfed		
+721	6951805b	f43476bc		
+722	3c99ca5c	34073afc		
+723	23b3bdba	df01d475		
+724	1a0d4342	a709f935	INPUT_DIVE_ASCEND	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+725	2f342465	1a3c6263	INPUT_DANCE	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+metanames.tsv
+726	1533935d	c81e393e	INPUT_DANCE_STRAFE	jcrack:hits_lc_b3.tsv
+727	c1b5a276	9db0c3b8	INPUT_DANCE_LOCK_STATE	jcrack:hits_lc_b3.tsv
+728	d4506299	d7a64c32		
+729	207c4592	47105da8		
+730	b4e49505	4dcd9f6e		
+731	c708394c	1e474062		
+732	cbcf42da	5e04bfe4		
+733	e98d7e56	2e1c6014		
+734	702c0b91	787274bf		
+735	fec1f0c6	d904cd59		
+736	760be640	3cd20e52		
+737	5422a26e	ca0ca875		
+738	e0d4b4ec	41741e2a		
+739	4a0a61b0	c6b09fe1	INPUT_HUD_SHOW_CONTROLS	jcrack:hits_lc_b3.tsv
+740	64e3d093	06aff6c6		
+741	685697d7	31df71c7		
+742	208e9128	3cbf361c		
+743	16746b2c	16efa1cd		
+744	296afcea	21051979	INPUT_MINIGAME_LEFT_ACTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+745	d08eaf2e	2c3f947a	INPUT_MINIGAME_RIGHT_ACTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+746	39112e5d	4773d447		
+747	13f461bb	8c0d2e95		
+748	61490738	f1d30f94		
+749	1cec45da	3d83fc5f		
+750	17da4117	3a60d71e		
+751	8eae0b66	ffa224cc		
+752	d0d80fbd	ed678057		
+753	1ab24365	787eaa7f		
+754	096672b2	be5e33fa		
+755	0722e90e	010d9920		
+756	c02d8eb5	b097f7bf		
+757	0541fa94	09304dfb		
+758	b2915fe0	d223be2b	INPUT_MINIGAME_MOVE_LR	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+759	597c337f	07361f3e	INPUT_MINIGAME_MOVE_UD	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+760	83a3cd53	401620c1		
+761	72e56985	0e1c47e2		
+762	378d778f	e011317a		
+763	b3781bbe	6eee502d		
+764	1bc42a84	6cf4f711		
+765	a1fdbcc0	941e4c92	INPUT_VEHICLE_RESET	I-consumers:parts2
+766	4f754720	b1a0a60e		
+767	b2f45b72	b0fc1304		
+768	0a44dca3	0b21041d	INPUT_MINIGAME_POOL_SHOOT_UD	jcrack:hits_lc_s4.tsv
+769	5737d14a	ba99fd51		
+770	eafad9ba	c09f9a3f		
+771	bc588e2d	2379e350		
+772	4ae7569e	4d793a1f		
+773	c3f35f77	f1d511a2		
+774	d234fbfa	ff222c3c		
+775	7bf44e8b	91bd5bbd	INPUT_HUD_QUICK_SELECT_NEXT_WHEEL	I-consumers:archive-token
+776	1dfc62af	748cf234	INPUT_HUD_QUICK_SELECT_NEXT_ITEM	I-consumers:archive-token
+777	038ac8cf	73a15619	INPUT_HUD_QUICK_SELECT_PREV_ITEM	I-consumers:archive-token
+778	2401939b	f575e67a	INPUT_HUD_QUICK_SELECT_QUICK_USE_PRIMARY	I-consumers:archive-token
+779	e356f3e4	fe199f35	INPUT_HUD_QUICK_SELECT_QUICK_USE_SECONDARY	I-consumers:archive-token
+780	ca856cec	ca6604e4	INPUT_HUD_QUICK_SELECT_QUICK_USE_RDOWN	I-consumers:archive-token
+781	0907dc75	7307ff00	INPUT_HUD_QUICK_SELECT_QUICK_USE_RRIGHT	I-consumers:archive-token
+782	9b995ae2	8363a542		
+783	a5ec10d8	d9ef5992		
+784	ea422238	73c198f7		
+785	2c66ca1f	11cbca75		
+786	3e3510f9	76068df0		
+787	9352939d	e0597a60		
+788	ff9d2e42	2eaa67c6		
+789	148f6fd6	54f1a36f		
+790	a3c6d24e	c6ca62f3		
+791	532dc05e	12ea2276		
+792	619669d1	6cee176d		
+793	7043ca3e	3a4fa3c0		
+794	2ceb131b	e6c4d64c		
+795	69cf4b1f	5f7166eb		
+796	7e8db55c	442c73ce		
+797	aabdb7de	c4ce956e	INPUT_MINIGAME_ACTION	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+798	e5840c9c	c26fb9ce		
+799	cb73efb9	efef9fab		
+800	57260f88	b5d27dc4		
+801	bc0ca4da	a8d49560		
+802	b0141808	ab75476d		
+803	1c698089	b7fcfb7f	INPUT_GAME_MENU_LEFT_ALT	jcrack:hits_lc_s4.tsv
+804	8e0362ed	7175643a	INPUT_GAME_MENU_RIGHT_ALT	jcrack:hits_lc_s4.tsv
+805	5641487b	bf7da932	INPUT_GAME_MENU_UP_ALT	jcrack:hits_lc_s4.tsv
+806	29502fe5	93eebb0e	INPUT_GAME_MENU_DOWN_ALT	jcrack:hits_lc_s4.tsv
+807	81d9d978	205108cf		
+808	9d7e7661	43bf65bd		
+809	1cfae93b	96bf7d46		
+810	09f2184e	fa3b05f5	INPUT_MINIGAME_ARCADE_PAUSE	I-consumers:archive-token
+811	cd5e4ff4	17643229	INPUT_VEH_RADIO_ON_OFF	jcrack:hits_lc_s4.tsv
+812	a5904329	603f9b0c		
+813	5b52aeaf	91f77e7b		
+814	39ce21f8	8b77f257		
+815	4b91c57f	5dad16c2		
+816	3117b2c4	45d277b7		
+817	51b5b887	41c36e41		
+818	a09d7e9b	bcdfd6fc	INPUT_AMBIENT_INFO_INSPECT	jcrack:hits_lc_b3.tsv
+819	cba22a8f	bd041670		
+820	914437c7	11f39a49		
+821	d1acdf77	8289f110		
+822	aea8cf77	cda0b5cf	INPUT_FRONTEND_MAP_MOVE_UD	jcrack:hits_lc_s4.tsv
+823	6140af6c	85b089e0	INPUT_FRONTEND_MAP_MOVE_LR	jcrack:hits_lc_s4.tsv
+824	2a0d44d3	58103898	INPUT_HUD_QUICK_SELECT_TOGGLE_STATS_ALT	I-consumers:archive-token
+825	04f86f46	41d7beea		
+826	034f3142	d6eb4f18		
+827	663c539b	49f2a0f9	INPUT_HUD_QUICK_SELECT_AUDIO_VOLUME_CYCLE	I-consumers:archive-token
+828	b8cf12de	5dee2381	INPUT_HUD_QUICK_SELECT_AUDIO_SELECTION_PREV	I-consumers:archive-token
+829	46493f28	d9089642	INPUT_HUD_QUICK_SELECT_AUDIO_SELECTION_NEXT	I-consumers:archive-token
+830	a5fd8ec5	85f33c08	INPUT_RACE_RESPAWN	jcrack:hits_lc_b3.tsv
+831	d6d48982	fc0ddb40		
+832	5482c195	6b196754	INPUT_CONTEXT_ACTION_ALT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+833	20a15217	f6f42888	INPUT_LADDER_SLIDE	I-consumers:parts2
+834	1c69712e	4e7245b0		
+835	73ae2036	94e47a0a		
+836	fedbb790	5bb51f11	INPUT_SHOVE	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+837	f2b5002a	b7f1c7f2		
+838	085e9ac1	b193a98d		
+839	ed3bb0ff	b73d655d		
+840	8ca2e22a	2f6a42b0		
+841	bba2a415	0025eb1c		
+842	69e6224a	a5b95e33		
+843	b81a7688	e026c84e		
+844	654e0f5e	9e38453e		
+845	23a58864	acedf83b	INPUT_ROBBERY_INSPECT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+846	514cdf47	0bc900dd	INPUT_ROBBERY_INSPECT_EXIT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+847	2589efaa	049e4bf4	INPUT_HUD_QUICK_SELECT_AUDIO_TRACK_SKIP	I-consumers:archive-token
+848	c0ef1871	797a600a	INPUT_HUD_QUICK_SELECT_AUDIO_TRACK_REVERSE	I-consumers:archive-token
+849	1036a436	95ef2ab4	INPUT_VEH_INDICATOR_LEFT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+850	c870b7ed	a9deb12c	INPUT_VEH_INDICATOR_RIGHT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+851	de54e22b	c72f5a3b	INPUT_VEH_HEADLIGHT_NEXT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+852	b727b129	ffd9b56e		
+853	e4fba92e	e21b95d2		
+854	7358e790	8b67dee7	INPUT_POI_CYCLE_NEXT	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+855	088cf0eb	87be8ea0	INPUT_POI_CYCLE_PREV	jcrack:hits_lc_b3.tsv;jcrack:hits_lc_s4.tsv
+856	c1d24f92	0da25995		
+857	8edffb30	84a0d8ee	INPUT_COUNT	I-consumers:dict:INPUT_+ident.txt;dict:INPUT_+ident.txt;dict:INPUT_+ident_exe.txt
