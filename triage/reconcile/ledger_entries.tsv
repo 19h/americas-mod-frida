@@ -1,0 +1,303 @@
+id	author	levels	superseded_by	title
+F-001	2026-12-09, Claude	high:1		The database is large and mostly unnamed
+F-002	2026-12-09, Claude	high:1 medium:1		Only the Xbox Live services library has RTTI
+F-003	2026-12-09, Claude	high:1		The title is a RAGE build
+F-004	2026-12-09, Claude	high:1		Scaleform GFx with the AS3 VM is linked
+F-005	2026-12-09, Claude	high:1	F-010	Many strings have "text" replaced by "prime"
+F-006	2026-12-09, Claude	medium:1		Unreal Engine names in the IDB are unreliable
+F-007	2026-12-09, Claude	high:1		The asset-store constructor and the 28 registered stores
+F-008	2026-12-09, Claude	medium:1		Two asset loaders: gameconfig and garages
+F-009	2026-12-09, Claude	medium:1		No `imul` 0x401 / 0x8001 joaat signature in code
+F-010	2026-12-09, Claude (coordinator)	high:1		Supersedes F-005: the "text"→"prime" rewrite was a user-side artefact and has been reverted
+F-011	2026-12-09, Claude (coordinator)	high:1		Refines F-010: the IDB and the offline dump were never altered; only tool output delivered to the analyst was rewritten
+F-012	2026-12-09, Claude (coordinator). This verifies a lead from 	medium:1		Three very high fan-in helpers that look like a lazy type/reflection registry (referenced by S-006)
+F-013	2026-12-09, Claude (coordinator). This independently re-deco	high:1		Independent check of E-008/E-011: handle → entity decode in `fwEntity_GetFromHandle` (0x1450FB340)
+F-014	2026-12-09, Claude (coordinator)	high:1		Independent check of G-004/G-005: skeleton name = lowercase joaat, anchored on CGarageManager → garages.meta
+F-015	2026-12-09, Claude (coordinator)	high:1		Independent check of the R workstream: rendered-camera position decode and FOV offset
+F-016	2026-12-09, Claude (coordinator)	high:1 plausible:1		Spot check of the H workstream: camManager registration verified; letter case of lowercase-joaat cracks is not evidence
+F-017	2026-12-09, Claude (coordinator)	high:1 medium:2		Spot check of the L workstream: main-side render handshake `RenderThread_SyncMain` (0x1423CF6A0)
+F-018	2026-12-09, Claude (coordinator)	high:2		Spot check of the V workstream: reflection stub layout and case-preserved hashing confirmed on fwPoolSizeEntry, plus an IDB rename conflict
+F-019	2026-12-09, Claude (coordinator)	high:1		Spot check of the P workstream: the present/submit thread loop `sub_142481E90` and the D3D12.X queue vtable slots
+F-020	2026-12-09, Claude (coordinator)	high:1		Spot check of the T workstream: streaming request sharding confirmed; the T caveat about the offline dump is wrong
+F-021	2026-12-09, Claude (coordinator). This independently checks 	high:1		Supersedes S-006: a bytecode interpreter exists (`scrVM_Interpret` 0x143DE2550); V-005's "ahead-of-time compiled" reading is wrong
+F-022	2026-12-09, Claude (coordinator)	high:1		Spot check of the D workstream: local player global and the health read path
+F-023	2026-12-09, Claude (coordinator)	high:1		Spot check of Q-012..Q-014: synchronous line probe wrapper and physics-handle → entity resolver
+F-024	2026-12-09, Claude (coordinator)	high:1		Spot check of the L gap pass: `sub_141C864B0` takes no edge arguments, so it does not add an edge
+F-025	2026-12-09, Claude (coordinator)	high:1 medium:1		Spot check of P-009: stage-id stamp and caller count
+F-026	2026-12-09, Claude (coordinator)	high:1		Spot check of D-010: ped↔vehicle accessors; correction to D-016's header-compile claim
+F-027	2026-12-09, Claude (coordinator)	high:1		Spot check of T-011: per-definition entity construction
+F-028	2026-12-09, Claude (coordinator)	high:1 medium:2		Check of K-008: only the TOC head decrypts to structure; the body after it is still high-entropy
+F-029	2026-12-09, Claude (coordinator)	high:2		Coordinator check of K-010: the full TOC decrypt is confirmed; K-009's "key not in binary" stop is retracted
+F-030	2026-12-09, Claude (coordinator)	high:1 medium:1		Coordinator check of K-013: the RPF9 name hash is MurmurHash3-x64-128 (low qword, seed 0); the agent's name hits recompute exactly
+F-031	2026-12-09, Claude (coordinator)	high:1		Ledger ID collision: two K-012 entries exist; K-015's verify totals recount exactly
+F-032	2026-12-09, Claude (coordinator)	high:1		Coordinator check of Z-001/Z-002 and an append-only note on Z-004
+F-033	2026-12-09, Claude (coordinator)	high:1		Coordinator spot-check of M-006 (waypoint)
+F-034	2026-12-09, Claude (coordinator)	high:1 medium:1		Coordinator check of C-002: vehicle health = (1 − damage fraction) × 1000, with max health depending on entity type
+F-035	2026-12-09, Claude (coordinator)	high:2 medium:1		Coordinator check of W-003/W-001: the per-pellet loop count at `fireCtx+220` and Speed at `CWeaponTypeData+300` are confirmed
+F-036	2026-12-09, Claude (coordinator)	high:1		Coordinator check of N-007: the script route API has 8 slots of 32,000 B, and returns −1 when all are busy
+F-037	2026-12-09, Claude (coordinator)	high:2 medium:1		Coordinator check of the A-workstream health read path: three paths by entity type; peds go through `DamageComponent+0x20`
+F-038	2026-12-09, Claude (coordinator)	high:1 medium:1		Coordinator check of O-007: the snapshot store creates a 224-B record with a fresh random id and appends it to a growable array
+F-039	2026-12-09, Claude (coordinator)	high:2		Coordinator check of Y-003/Y-004: time scale is the min (or max) of 7 slot floats; eight functions recompute it, with a guard that can reset
+F-040	2026-12-09, Claude (coordinator)	high:2 medium:1		Coordinator check of X-002: gravity is stored as a magnitude plus a unit direction, not as one vector
+F-041	2026-12-09, Claude (coordinator)	high:3		Coordinator check of J (wanted level): the star level is at wanted-component `+0x5F2C`, derived from points at `+0x5F28` through six thresho
+S-001	2026-12-09, fork agent script/natives	high:1		An offline Hex-Rays dump of this same binary exists and can be grepped
+S-002	2026-12-09, fork agent script/natives	medium:1		Two hash-keyed function-registration helpers with 529 and 312 call sites (gameSkeleton-like; this is not the native table)
+S-003	2026-12-09, fork agent script/natives	high:1 medium:1		The ScriptStore name-hash index and the find-by-hash helpers
+S-004	2026-12-09, fork agent script/natives	high:1 medium:1		The script thread array, thread id/state offsets, and the create-thread function
+S-005	2026-12-09, fork agent script/natives	high:1 medium:1		The thread class: vtable, size, Reset and Update, and the program lookup
+S-006	2026-12-09, fork agent script/natives	medium:1	F-021,Q-001	No classic bytecode interpreter or native hash table was found; threads run native-code task graphs
+E-001	2026-12-09, fork agent entities/pools	high:1		Name hashes are joaat (lowercased), stored as 32-bit immediates in code
+E-002	2026-12-09, fork agent entities/pools	high:1 medium:1		Pool size lookup: `sub_1450CEF40` on the global config `qword_14ABBEEF0`
+E-003	2026-12-09, fork agent entities/pools	low:1 medium:1	E-008	fwBasePool constructor `sub_1416CBE00(pool, size, elemSize)` and its layout
+E-004	2026-12-09, fork agent entities/pools	high:1		`sub_145AD76B0` is the master pool-init routine
+E-005	2026-12-09, fork agent entities/pools	high:1	E-006	RAGE-style IsClassId virtuals encode the entity hierarchy
+E-006	2026-12-09, fork agent entities/pools	high:1		Correction to E-005: hash constants and resolved hierarchy (supersedes E-005's hash values)
+E-007	2026-12-09, fork agent entities/pools	high:1 medium:1		Entity class hierarchy from IsClassId virtuals (with vtable slot addresses)
+E-008	2026-12-09, fork agent entities/pools	high:1		Pool alloc and handle decode (refines E-003; supersedes E-003's guesses about the +0x10/+0x20 roles)
+E-009	2026-12-09, fork agent entities/pools	high:1		Global entity-type pool table `qword_14ABBE7C0[15]`; type id = fwEntity+0x30 byte
+E-010	2026-12-09, fork agent entities/pools	medium:1	D-002	Base entity field layout (fwEntity / CEntity / CDynamicEntity constructors)
+E-011	2026-12-09, fork agent entities/pools	high:1		Handle → entity resolvers
+E-012	2026-12-09, fork agent entities/pools	medium:1		Archetype (model info) registry
+E-013	2026-12-09, fork agent entities/pools	medium:1		CPlayerInfo is a factory-registered object with a runtime-decoded name; component pools exist
+E-014	2026-12-09, fork agent entities/pools	low:1		World queries and shape tests not located (negative result)
+E-015	2026-12-09, Claude (coordinator), on user request	high:2 low:1 medium:1 plausible:1		Entity type 10 (pool `qword_14A9EC960`) is a per-parent light-emitter-model entity (hash 0x6461D6D0)
+G-001	2026-12-09, fork agent gameloop/systems	high:1		Entry chain: start → WinMain → sub_141D109B0 (init / frame loop / shutdown)
+G-002	2026-12-09, fork agent gameloop/systems	high:1 medium:1		Per-frame update is the CApp/CGame state machine at `qword_1471273A0`
+G-003	2026-12-09, fork agent gameloop/systems	high:1 medium:1	R-001	RunGame state and the CGame::Update frame sequence
+G-004	2026-12-09, fork agent gameloop/systems	high:1		gameSkeleton at `qword_147127458`: API, layout and registration orchestrator
+G-005	2026-12-09, fork agent gameloop/systems	high:1 low:1		120 of 512 skeleton hashes cracked with lowercase joaat
+G-006	2026-12-09, fork agent gameloop/systems	high:1		Name-to-function check: 0x923C98A5 = CGarageManager (supports G-005)
+G-007	2026-12-09, fork agent gameloop/systems	high:1 medium:1		Thread creation, thread-type flags, and the task-scheduler pools
+G-008	2026-12-09, fork agent gameloop/systems	high:1 medium:1		Streaming module registry `qword_14ABCD210` and strIndex encoding
+G-009	2026-12-09, fork agent gameloop/systems	medium:2		Frequently referenced global singletons (gEnv-like anchors)
+L-001		high:1		Frame entry → CApp fsmMachine → per-state handler
+L-002		high:1 medium:1		CApp states 1/2/4/5/6 and the session exit
+L-003		high:1 medium:1		Session init levels and session shutdown order (gameSkeleton masks)
+L-004		high:1	Y-001	CApp_RunGame_Update 0x140812620: per-frame order
+L-005		high:1 low:1		CGame_Update 0x1421B6CA0: per-frame order
+L-006		high:1		Update type 1 elements (verified order)
+L-007		high:1		Update type 2 elements (verified order) and correction of a G-report typo
+L-008		high:1 medium:1	F-024	The world update is a prebuilt task graph in qword_14A02DFB8
+L-009		high:1		Render-thread control block 0x14A210CB8 and the per-frame semaphore handshake
+L-010		high:1 medium:1		Render command queue qword_149C3B740 and the flush depth of 4
+L-011		high:1 medium:1		fwTimer instance layout, update, clipping, time scale and pause
+L-012		medium:1		Profiler/frame-stats object qword_149AB39D8 and the 5-slot QPC rings
+L-013	2026-12-09, fork agent main-loop	high:1		IDB renames applied (main-loop pass)
+L-014	2026-12-09, fork agent gap-pass-2 (world task graph)	high:1 medium:1		Task-graph object model: node creation, access declarations, explicit dependencies, finalize, run
+L-015	2026-12-09, fork agent gap-pass-2	high:2 medium:2		World task graph contents: 199 static creation calls + 23 data-driven descriptor nodes; camera placement
+L-016	2026-12-09, fork agent gap-pass-2		C-007	Static limits, hash cracking negatives, and runtime probe recipe for the exact DAG
+L-017	2026-12-09, fork agent gap-pass-2	high:1 medium:1		Second and third task graphs; the post-world handoff
+L-018	2026-12-09, fork agent gap-pass-2	low:1 medium:1		Remaining L open items (partial)
+D-001	2026-12-09, fork agent deep/entity-model	high:1 medium:1		Entity vtable slot maps (fwEntity 53 slots, CEntity 95, CDynamicEntity 124, CPed 125, CVehicle 145, CObject 127, CBuilding 95)
+D-002	2026-12-09, fork agent deep/entity-model	high:2 low:1 medium:1	D-006	`fwEntity+0x20` is the archetype pointer; model id lives in the archetype
+D-003	2026-12-09, fork agent deep/entity-model	high:2 low:1 medium:1	D-015	Entity transform at `+0x40..+0x7F`; the position is sector-encoded exactly like the camera (F-015)
+D-004	2026-12-09, fork agent deep/entity-model	high:1 medium:1 plausible:1	D-009	Per-entity-type shared component table `ymmword_14ABBF3B0[type]` (568-byte records) and the shared component-id namespace 0..67
+D-005	2026-12-09, fork agent deep/entity-model	high:1 medium:1 plausible:1		Type-specific component maps: ped `0x14ABBEEB8` (77 slots), vehicle `0x14ABBDFD0` (51), object `0x14ABBE010` (31)
+D-006	2026-12-09, fork agent deep/entity-model	medium:1	D-013	Archetype lookup: modelId → archetype table; model hash → modelId through a streaming store
+D-007	2026-12-09, fork agent deep/entity-model	high:1		Local player ped = `qword_14AB56E38` (registered entity reference)
+D-008	2026-12-09, fork agent deep/entity-model	high:1 medium:1		Health read path: health block `{+0x38 max, +0x40 current}`, reached per entity type
+D-009	2026-12-09, fork agent deep/entity-model	plausible:1		IDB renames applied (no byte patches, IDB not saved)
+D-010	2026-12-09, fork agent gap-pass-5	high:1 medium:1		Ped ↔ vehicle link: CPedTransportUserComponent `+0x898` is the vehicle; the vehicle's seat table lives in shared component 63 (CTransportCom
+D-011	2026-12-09, fork agent gap-pass-5	high:1 medium:1		Velocity read path: shared component 46 → `Comp46_GetVelocity` (physics instance at entity `+0x38`)
+D-012	2026-12-09, fork agent gap-pass-5	high:2 medium:1	J-001	Player identity: CPedPlayerComponent (ped slot 51) is the per-player runtime record; `0x14A9AD760` "Player Info" is a tuning object, not a G
+D-013	2026-12-09, fork agent gap-pass-5	high:1 medium:1		Model key → archetype: 64-bit keys, 88-byte hash buckets, `fwArchetypeManager_GetArchetypeFromKey` (corrects D-006)
+D-014	2026-12-09, fork agent gap-pass-5	medium:1		Shared/typed component names recovered by pool-size hash (alphabetical-order corroborated)
+D-015	2026-12-09, fork agent gap-pass-5	high:1 low:1		CVehicle vtable slots 124–144 (beyond CDynamicEntity's 124)
+D-016	2026-12-09, fork agent gap-pass-5		F-026	IDB renames applied in gap pass 5 (no byte patches, IDB not saved)
+V-001	2026-12-09, fork agent V (events/reflection)	high:1 medium:1		Type registry: the runtime descriptor (128 B), the lazy-create pattern and the global hash map `qword_14ABCD240`
+V-002	2026-12-09, fork agent V	high:1		Stub, signature blob and member-record format (parStructure/parMember analogue), proven on `fwConfigManager::fwPoolSizeEntry`
+V-003	2026-12-09, fork agent V	high:1		Static extraction: 19,178 stubs, 16,434 parsed types, 77,044 member records (`triage/deep/refl_types.tsv`, `refl_members.tsv`)
+V-004	2026-12-09, fork agent V	high:1 medium:2		Sig flag bit1 = the polymorphic type's C++ vtable (`desc+16`); flag bit2 = per-member type references
+V-005	2026-12-09, fork agent V. This follows the coordinator's lea	high:1 low:1 medium:1		Script class/method binding: 32-byte method entries, the lookup `sub_1412879E0`, native thunk registration `sub_14165D4B0`, and the dispatch
+V-006	2026-12-09, fork agent V	high:1 medium:1		Event pools and the CEvent object: type hash at +16 (lowercase joaat of `EVENT_*`), vtable protocol
+V-007	2026-12-09, fork agent V	high:1 low:1 medium:2		Event groups: 10 global singletons, a 32-slot queue, a per-type listener hash, deferred mode, and `GetEventInGroup`
+V-008	2026-12-09, fork agent V	high:1 medium:1		Worked example: the `CGameConfig` reflected layout (the type behind `g_GameConfig`), plus a rename-collision note
+Q-001	2026-12-09, fork agent Q (deep pass script/queries)	high:1		Supersedes S-006: a bytecode interpreter exists — `scrVM_Interpret` (0x143DE2550), 530-case obfuscated-opcode dispatch
+Q-002	2026-12-09, fork agent Q	high:1	Q-001	Script call path, method-table entry encoding, and the VM context
+Q-003	2026-12-09, fork agent Q	high:1 medium:1	Q-009	Native ("extern method") binding layer: 2,130 registrations, `void native(u64 **ctx)` ABI
+Q-004	2026-12-09, fork agent Q	medium:1		natives.tsv coverage after the regex fix: 1,830 of 2,130 bindings, 20 type hashes, 291 named
+Q-005	2026-12-09, fork agent Q	high:1		Script ped reference → CPed: a 32-bit pool handle at `this+16`, resolved against `g_PedPool`; GetGuid builds a 16-byte GUID
+Q-006	2026-12-09, fork agent Q	high:1 medium:1		Entity world position from the packed `+0x70` (112) vector; `IsEntityInVolume` decodes through `sub_144DC3790`
+Q-007	2026-12-09, fork agent Q	low:2 medium:1	Q-012	Physics: in-house (no Havok/PhysX/Jolt/Bullet strings); CPhysics skeleton system 0x782937BA init `sub_14390D390`, shutdown `sub_14390D420`; 
+Q-008	2026-12-09, fork agent Q	medium:1		Frame placement of scripts, AI and physics (cross-ref L-005/L-007/L-008)
+Q-009	2026-12-09, fork agent Q. Builds on V-005; the IDB names fol	high:1		Script core-library bind sequence (CTheScripts init 0x20): program 0xB407AF85 → module `qword_147BDD7A8` → 3 binder fan-outs; extraction now
+Q-010		medium:1		The bound engine API is animation/behaviour, data-store and game-flow glue — no spawn, camera, raycast or spatial-query classes
+Q-011	2026-12-09, gap-pass-1 fork (Q workstream).	high:1 medium:1		`qword_14AB6C900` is NOT the physics world: it is a deferred object-impulse queue drained post-update (refutes the Q-007/Q-008 "candidate" r
+Q-012	2026-12-09, gap-pass-1 fork.	high:2 medium:1		The physics level is `qword_14ABBF348`: 82,360-B object (ctor `sub_145C0C480`, vtbl 0x1466228F0) created by CPhysics init; instance handle =
+Q-013	2026-12-09, gap-pass-1 fork.	high:1 medium:1		Shape-test (WorldProbe-like) API located: descriptor ~0x5D0 B, shape block at desc+1184, 13 shape kinds, sync/async submit `sub_1400D0610`
+Q-014	2026-12-09, gap-pass-1 fork.	high:1 medium:1	Q-013	Ready-made synchronous line-probe wrappers: `sub_1446D14A0(_, &start, &end, &result64, flags)` and `sub_1440E1080(ignoreEnt, &start, &end, &
+Q-015	2026-12-09, gap-pass-1 fork.	high:1 medium:1		No script native reaches the shape-test API (direct-call graph, depth ≤ 8); probes are C++-only
+Q-016	2026-12-09, gap-pass-1 fork.	medium:1		Spatial "entities in radius" via the engine = kind-2 sphere shape test with N results (wrapper `sub_14445ABC0`); CPostScan holds two 992-B-r
+P-001	2026-12-09, fork agent render-pipeline (deep pass)	high:1		Render command queue `qword_149C3B740` is a draw-list manager: 128-slot ring of draw-list nodes, each with a linked command list
+P-002	2026-12-09, fork agent render-pipeline (deep pass)	medium:1		Draw-list type IDs and their builder functions (`sub_144FF02E0` wrapper, 79 call sites)
+P-003	2026-12-09, fork agent render-pipeline (deep pass)	high:1 low:1		Render-phase objects: base ctor, vtable layout (23 slots) and the creation list `sub_141D87EF0`
+P-004	2026-12-09, fork agent render-pipeline (deep pass)	high:1 medium:1		Per-frame draw-list build sequence `sub_140804940` (runs as a task node with thread type 0x10)
+P-005	2026-12-09, fork agent render-pipeline (deep pass)	medium:1		Render thread per-frame loop: execute draw lists (inline or on 5 Subrender threads), BeginFrame/EndFrame, buffer flip, device-change callbac
+P-006	2026-12-09, fork agent render-pipeline (deep pass)	high:1 medium:1		GPU submission / present thread `sub_142481E90`: ExecuteCommandLists2X, WaitFrameEventX, PresentX on direct queue; device and queue globals
+P-007	2026-12-09, fork agent render-pipeline (deep pass)	high:2 low:1 medium:1	P-015	grcViewport layout (0x730 bytes at `CViewport+0x10`) and the 4-deep snapshot ring at `0x14A94BBB0`
+P-008	2026-12-09, fork agent render-pipeline (deep pass)	low:1 medium:1	P-017	HUD/debug-draw anchors and overlay hook points (partial)
+P-009	2026-12-09, fork agent gap-pass-4 (render)	high:1 medium:1		Render-stage enum: `sub_140369A50(ctx, stageId)` sets the current GPU stage; 64 setter functions give a monotonic per-frame pass order 0…192
+P-010	2026-12-09, fork agent gap-pass-4 (render)	low:2 medium:1		Pass content per stage (technique-handle tagging): culling → depth/meshlets → shadows → sky/water → G-buffer/scene → lighting+GI (DL1) → tra
+P-011	2026-12-09, fork agent gap-pass-4 (render)	medium:1		Post-processing body `sub_1417BD7F0` (22,344 bytes, absent from the offline dump), stages 137–174: TAA/FSR, hair, bloom, distortion, final c
+P-012	2026-12-09, fork agent gap-pass-4 (render)	high:1 low:1 medium:1		Queues: main DIRECT queue + 4 async-compute `CreateCommandQueueX` queues, all submitted by the single submit thread; each packet carries its
+P-013	2026-12-09, fork agent gap-pass-4 (render)	high:1 low:1 medium:1		HUD/script-draw path: double-buffered 400×80-byte HUD command buffers at `0x1492C76F0` (stride 32008), filled on the main thread by script n
+P-014	2026-12-09, fork agent gap-pass-4 (render)	medium:1		Debug draw is compiled out of master (string-level absence); `im` (immediate) technique is the only generic primitive path
+P-015	2026-12-09, fork agent gap-pass-4 (render)	high:2 medium:1		Viewport unknowns resolved: `+0x720/+0x724` = viewport width/height in pixels (float); view matrix is absolute-world (sector-decoded, ×32 m)
+P-016	2026-12-09, fork agent gap-pass-4 (render)	high:1 medium:1		PresentX packet layout (80-byte entry) and PresentX parameter build in `sub_142481E90`
+P-017	2026-12-09, fork agent gap-pass-4 (render)	medium:1		Overlay hook recommendation (final, supersedes P-008 list order)
+T-001	2026-12-09, fork agent streaming/mapdata (deep pass)	high:1 medium:1		strStreamingModule base layout (constructor `0x1419CA0B0`)
+T-002	2026-12-09, fork agent streaming/mapdata	high:1		Resource file-type → extension table; platform prefix 'z' and 'i'; RPF9 magic
+T-003	2026-12-09, fork agent streaming/mapdata	high:1 low:1 medium:1		strStreamingModule / fwAssetStore vtable slot map; diff of six vtables
+T-004	2026-12-09, fork agent streaming/mapdata	high:1		fwAssetStore slot pool and name-hash map layout (refines T-001)
+T-005	2026-12-09, fork agent streaming/mapdata	high:1 medium:1		Streaming engine `qword_14764B240`: 503 shards × 160 B; 28-byte request/info entries (supersedes the "info array" assumption)
+T-006	2026-12-09, fork agent streaming/mapdata	high:1 medium:1		Streaming request/remove/flag API
+T-007	2026-12-09, fork agent streaming/mapdata	high:1 low:1 medium:1		MapDataStore `0x14A024230`: per-slot def (48 B), manifest setup, the parent/LOD/dependency graph, and streaming extents
+T-008	2026-12-09, fork agent streaming/mapdata	high:1 low:2 medium:2	K-001	RPF9 open path and TOC layout; no decryption step on the TOC read path
+T-009	2026-12-09, fork agent streaming/mapdata	high:1 low:1 medium:1		CStreaming system functions, "platformcrc:/data/streaming", and where streaming runs in the frame
+T-010	2026-12-09, fork agent streaming/mapdata	high:1 medium:1		Archetypes: ModelInfo store ↔ `g_ArchetypePool`; ytyp → archetype → drawable binding; entity link
+T-011	2026-12-09, fork agent GAP PASS 3 (streaming/mapdata)	high:1 low:1 medium:2	F-027	Map data → entity instantiation chain (closes the T-007/T-010 gap)
+T-012	2026-12-09, fork agent GAP PASS 3	high:1 low:1 medium:1		`fwArchetypeManager_GetArchetypeFromHashKey` `0x1400BF810` (model name → archetype), and ytyp → archetype construction
+T-013	2026-12-09, fork agent GAP PASS 3	high:2 medium:1		Pending-contents pipeline in the MapDataStore and the streaming-engine update `0x1409D9030`
+T-014	2026-12-09, fork agent GAP PASS 3	high:2 medium:2		Per-frame streaming position: world group 10b kicks the "scene" task graph `qword_147455E68`, element 13 joins it; map entities are construc
+T-015	2026-12-09, fork agent GAP PASS 3	high:2 low:1		I/O devices: `fiDeviceLocal` read is plain `ReadFile`+OVERLAPPED (vt+96); `fiDeviceDirectStorage` uses XCRDAPI `DStorageGetFactory`
+T-016	2026-12-09, fork agent GAP PASS 3	high:1 medium:1		Interiors: MLO archetype/instance defs, interior proxy pool, and entity sets
+T-017	2026-12-09, fork agent GAP PASS 3			IDB renames applied in gap pass 3 (unsaved)
+K-001	2026-12-09, fork agent K (gap pass 6+7)	high:1 medium:1	K-008,K-009	RPF9 TOC is a columnar table: section list, column descriptors, row-index table, column data
+K-002	2026-12-09, fork agent K	high:1 medium:2	K-001,K-006	The RPF9 TOC body is encrypted (chained, length-preserving, fixed key/IV). The static file read path is plain; no decryptor was found
+K-003	2026-12-09, fork agent K	high:1		RPF9 payloads are plaintext zlib: 64 KiB-chunked streams on 16-byte boundaries, resources on 4 KiB pages. Archives nest
+K-004	2026-12-09, fork agent K	high:1		`PSIN` resources are binary-serialised reflected (parser) objects. Section tags are reflected type-name hashes, and section sizes are count 
+K-005	2026-12-09, fork agent K	high:2		Vocabulary harvest from decoded archive content yields 2,928 new joaat names (verbatim game-data tokens)
+K-006	2026-12-09, fork agent K	high:2 medium:2 plausible:1		The RPF9 decryptor IS in the title binary: an XXTEA-variant block cipher (fixed key) plus an AES bulk path. Resolves K-002's open "decryptor
+K-007	2026-12-09, fork agent K	high:2 medium:1		TOC decryption: exact region layout recovered; offline reconstruction falsifies stock AES in every mode — key is runtime-derived, cipher not
+K-008	2026-12-09, fork agent K		K-009	RPF9 TOC decryption SOLVED and reproduced offline: RAGE custom T-table AES-256, static baked schedule, CBC-class P=E(C)⊕Cprev. Resolves K-00
+K-009	2026-12-09, fork agent K. Prompted by coordinator check F-02		K-010	Supersedes K-008's overclaim: the TOC is not fully decrypted
+K-010	2026-12-09, Antigravity	high:1		Supersedes K-009 (and fixes K-008): full RPF9 TOC decryption SOLVED across all 22 top-level archives (6,534 rows) and nested RPF9s
+K-011	2026-12-09, Antigravity	high:1	F-030	Recursive expansion of all nested RPF9 archives: 4,373 TOCs (22 top-level + 4,351 nested), 1,255,039 total rows, 21 invariant column keys
+K-012	2026-12-09, Claude (worker K)	high:1 medium:1		Script programs sit behind a second per-entry cipher; VM operand bytes are obfuscated too
+K-013	2026-12-09, Claude (worker K)	high:1		RPF9 `name_hash` is MurmurHash3-x64-128 (low qword, seed 0) of the folded entry path; archive file names are now crackable
+K-014	2026-12-09, Claude (worker K)	high:1 medium:1 plausible:1		Leaf-content vocabulary harvest: 114 new joaat names (plausible, FDR ≈ 0.033); task-graph and render-phase hashes still open
+K-016	2026-12-09, Antigravity	high:1		Complete bit-exact RPF9 specification recorded (fills remaining formula gaps from K-008/K-010/K-011/K-014b)
+K-015		high:1 medium:2		scrVM bytecode fully length-decodable: 746/746 programs disassemble linearly to their exact code end (32.7M instructions)
+H-001	2026-12-09, fork agent hashcrack	high:1 medium:1		Target set: 52,368 unique 32-bit hash immediates harvested from call arguments and compares, in 11 categories
+H-002	2026-12-09, fork agent hashcrack	high:1	H-003	Cracker, dictionaries and the false-positive accounting used for every tier
+H-003	2026-12-09, fork agent hashcrack	high:1 medium:1 plausible:1	H-004	Pass results 1–5: 4,029 hashes named (2,346 confirmed + 1,724 plausible, plus weak); reflect names are case-sensitive joaat
+H-004	2026-12-09, fork agent hashcrack	high:1 medium:1 plausible:1		Supersedes H-003's title and counts. Passes 6–9, a random-target control, and the final tally: 5,380 unique hashes named (1,485 confirmed, 3
+H-005	2026-12-09, fork agent hashcrack	medium:1		What the big hash-keyed APIs are (identified from cracked argument names plus decompilation)
+H-006	2026-12-09, fork agent hashcrack			Confirmed and plausible names applied to the IDB as repeatable comments (no renames, no byte patches, not saved)
+H-007	2026-12-09, fork agent hashcrack (answering the user's quest	medium:1		RPF9 archive table of contents (TOC) is high-entropy (encrypted and/or compressed). Archive names are not readable without the exe's TOC dec
+R-001	2026-12-09, fork agent camera/render (replacement)	high:1		`qword_149AB39D8` is a QPC frame-timer object, not a render interface (corrects the hypothesis in G-003)
+R-002	2026-12-09, fork agent camera/render (replacement)	medium:1		Render thread main loop
+R-003	2026-12-09, fork agent camera/render (replacement)	medium:1		The cammanager skeleton system: init/shutdown and its globals
+R-004	2026-12-09, fork agent camera/render (replacement)	high:1		Per-frame camera blend: `sub_140C6C630` iterates the directors, blends them, and publishes the frame
+R-005	2026-12-09, fork agent camera/render (replacement)	high:1 medium:1	R-006	The global rendered camera frame `ymmword_14A02CF40` and the camFrame layout
+R-006	2026-12-09, fork agent camera/render (replacement)	high:1		Correction to R-005 on row order: row 1 (`+0x10`) is forward
+R-007	2026-12-09, fork agent camera/render (replacement)	high:1		The D3D12.X device is created in `sub_142478440`; device globals
+R-008	2026-12-09, fork agent camera/render (replacement)	high:1 medium:1		Rendered-camera accessors, FOV semantics, and sector-encoded world position
+R-009	2026-12-09, fork agent camera/render (replacement)	high:1 medium:2		Render-thread command ring and per-buffer camera snapshots
+R-010	2026-12-09, fork agent camera/render (replacement)	medium:1		Pass, technique and shader-name string anchors (frame-graph seeds)
+A-001	2026-12-09, agent A	high:1 medium:1	A-002	Ped health is a "health pool": damage component `+0x20` → health object X, X`+0x68` → pool {count, 68-byte obfuscated segments, cached float
+A-002	2026-12-09, agent A	high:1		The generic attribute pool (health and stamina share it): field meanings, recompute, apply-delta/set/refill API (refines and corrects A-001)
+A-003	2026-12-09, agent A	high:1 medium:2		Stamina: CPedStaminaComponent (ped slot 68), inline pool at `+0x18`, `Stamina_Change`, per-tick update, and the script "infinite stamina" fl
+A-004	2026-12-09, agent A	high:1 low:1 medium:2		Survival "needs": no hunger/thirst system found; the HUD "cores" are health, stamina, deadeye and oxygen
+A-020	2026-12-09, agent A (fork: stats)	high:1	A-028	CStatsMgr singleton `qword_14A922F98` (8,272 B): skeleton init/shutdown, constructor, vtable
+A-021	2026-12-09, agent A (fork: stats)	high:1 medium:1		The stat key is a 12-byte triple `{u32 stat, u32 qualifier, u32 context}`; placeholder contexts are resolved per lookup
+A-022	2026-12-09, agent A (fork: stats)	high:1 medium:1		Stat dictionary at `g_StatsMgr+8`: a SwissTable keyed by the hashed triple, with 400-byte groups of 16 × 24-byte slots
+A-023	2026-12-09, agent A (fork: stats)	high:1 medium:1		Stat object (0x20 B): `+0x14` flags, `+0x18` value XOR-obfuscated with its own address; type ids; vtable slot map
+A-024	2026-12-09, agent A (fork: stats)	high:1		Stat read API: typed getters on the map and their `g_StatsMgr` interface thunks
+A-025	2026-12-09, agent A (fork: stats)	high:1 medium:1		Stat write path: `sub_145389480` → `sub_1406FE490` → `sub_1452C9660`; typed setters; increment `sub_141795010`
+A-026	2026-12-09, agent A (fork: stats)	high:1		Save layout: `CBaseStatsSaveStructure` (176 B) holds per-storage arrays of `{StatKey (12 B), Data}`
+A-027	2026-12-09, agent A (fork: stats)	high:1 medium:2		Money: no wallet stat found; player cash rewards are inventory transactions (item hash `0x64C35A35`); NPC carried cash is u16 at CPedGamepla
+A-028	2026-12-09, agent A (fork: stats)	medium:1		IDB renames and comments for the stats pass (no byte patches, IDB not saved)
+A-005	2026-12-09, agent A	medium:1		CPedAttributeComponent (ped slot 8) holds lazily evaluated modifier stacks (multiply/add) consulted by the health HUD and the stamina update
+A-040	2026-12-09, agent A (fork: damage)	high:1 medium:1		CDamageComponent `+0x20` holds a per-class health handler: ped (3,376 B, vtable `0x1466E2430`) or vehicle (32 B, vtable `0x146679E20`)
+A-041	2026-12-09, agent A (fork: damage)	high:1		Health writers: `Ped_SetHealth` `0x14191D9B0`, `Ped_ChangeHealth` `0x142B83BC0`, both clamped by `Ped_ClampHealthToTier` `0x1418F7170`
+A-042	2026-12-09, agent A (fork: damage)	high:1 medium:1		Per-hit health response: `DamageResp_Process` `0x1426D22A0` → loss → fatal / injury decision → `DamageResp_ApplyHealth` `0x14191D850` → `Ped
+A-043	2026-12-09, agent A (fork: damage)	medium:1		Damage stage object and finalize: vtable `0x146335BF0` (slot 2 `DamageStage_Compute`, slot 3 `DamageStage_ApplyHealth`) and `Damage_Finalize
+A-044	2026-12-09, agent A (fork: damage)	medium:1		Damage multipliers: `Damage_ApplyModifierChain` `0x143BA4E60` multiplies `calc+0x70` through about 12 passes (player/NPC, weapon, ped tunabl
+A-045	2026-12-09, agent A (fork: damage)	high:1 medium:1		"Proof" check: per-damage-type multiplier table on the ped extension; `Ped_IsProofAgainstDamageType` `0x140FAFFE0` rejects when |mult| < 1e-
+A-046	2026-12-09, agent A (fork: damage)	medium:1		Invulnerability flags at damage component `+0x2B0` (688) and the acceptance checks
+A-047	2026-12-09, agent A (fork: damage)	medium:1		Scripted/generic damage: `Ped_ApplyScriptedDamage` `0x144696C20` → `DamageEvent_Dispatch` `0x141AC9120`
+A-048	2026-12-09, agent A (fork: damage)	high:1		Segment drain/regen arithmetic and the death threshold
+A-049	2026-12-09, agent A (fork: damage)	high:1 medium:1		Per-frame drain and regen hooks on the ped handler (vtable slots 20 and 23)
+A-050	2026-12-09, agent A (fork: damage)	low:1 medium:1		`player_healthhit` (`0x078DD526`) feedback site and the unresolved armour location
+A-051	2026-12-09, agent A (fork: damage)			IDB renames for the damage pass (no byte patches, IDB not saved)
+C-001	2026-12-09, agent C	high:1 plausible:1	C-009	Vehicle typed component accessors (vehicle map `0x14ABBDFD0`, 51 slots): engine 18, drivetrain 16, handling 23, wheel 50, ...
+C-002	2026-12-09, agent C	high:2 low:1		Vehicle health = `(1 − CDamageComponent+0x70) × 1000`; `+0x70 ≥ 1.0` is the destroyed test
+C-003	2026-12-09, agent C	high:1 medium:1		CVehicleHandlingDataComponent is a hash map from sub-handling parser type → sub-handling object
+C-004	2026-12-09, agent C	high:1 low:1 medium:2		Handling parser types: field layouts from `refl_members.tsv` plus new member cracks
+C-005	2026-12-09, agent C	high:1 medium:1		Explosion impulse on vehicles is scaled by damage sub-handling `+24` (fExplosionForceMult)
+C-006	2026-12-09, agent C	high:1 low:1		Velocity, speed and the player's vehicle (builds on D-010/D-011)
+C-007	2026-12-09, agent C	low:1 medium:1		Frame placement of vehicle systems in the world task graph (from `world_taskgraph_dag.tsv`)
+C-008	2026-12-09, agent C	low:1		CVehicleEngineComponent (slot 18) observed fields
+C-009	2026-12-09, agent C			IDB renames and comments (no byte patches, IDB not saved)
+W-001	2026-12-09, agent W	high:1 medium:1		Weapon info = reflected `CWeaponTypeData` (1,088 B, 113 members); it is the GTA V `CWeaponInfo` lineage, split into named sub-infos
+W-002	2026-12-09, agent W	high:1 medium:3		Runtime weapon objects: `CWeapon` pool `qword_14ABBE940` (4,560 B) → item `+40` → weapon item `+40` holding `CWeaponTypeData*` at `+16` and 
+W-003	2026-12-09, agent W	high:1 medium:2	W-008	Firing creates a `CBullet` from pool `qword_1495871D0` (1,200 B, max 100 live) via `CBullet_Create` `0x1412C9A60`; the shot length and the s
+W-004	2026-12-09, agent W	high:2 low:1 medium:1		CBullet per-frame update: segments of 192 B (`+0 pos`, `+16 prevPos`, `+32 velocity`, `+144 time left`, `+148 penetration budget`), integrat
+W-005	2026-12-09, agent W	high:1 low:1 medium:1		Impact, penetration and the damage hand-off: `CBullet_ProcessImpacts` `0x142516C90` → `sub_141403440` → deferred weapon-damage queue `qword_
+W-006	2026-12-09, agent W	high:1 medium:2		Firing loop `CWeapon_FireBullets` `0x142526430`: weapon state byte `CWeapon+4184`, pellets per shot = byte `fireCtx+220`, shot speed = `fire
+W-007	2026-12-09, agent W	high:2 medium:1		Ammo model: per-weapon ammo-slot records at `CWeapon+808` (clip ammo `rec+12`), clip size `CWeapon+4512` via modifier `ClipSize`, reserve am
+W-008	2026-12-09, agent W	high:1 medium:2	W-010	Ammo/projectile/mod parser types named by hash: `CProjectileTypeData` (0x755DE7DA, 528 B), `CAmmoTypeData` (0x3DB24E84, 48 B), `CWeaponModTy
+W-009	2026-12-09, agent W	medium:2	W-010	Inventory item-info registry `qword_14A922F80` (created `0x145D4E0B0`, 48 B, name-hash 0xA7907185) with lookup `sub_141A1FCE0(mgr, hash)`; p
+W-010	2026-12-09, agent W	high:1		Corrections to W-008 and W-009: owning types of the cracked member hashes, and the projectile manager vtable functions are generic
+M-001	2026-12-09, agent M	high:1 medium:1		Entity heading convention: `atan2(-fwd.x, fwd.y)` from the forward row at entity `+0x50`
+M-002	2026-12-09, agent M	high:1 medium:1		Streaming focus `CFocusEntityMgr` at `qword_14AB56F20`: mode 0 = player, 1 = entity handle, 2 = explicit position + velocity
+M-003	2026-12-09, agent M	high:1 medium:1		Blips are `fwuiBlip` objects: 336-byte pool `qword_147BC6828`, id = `(index << 8) | gen7`, created by `fwuiBlipMgr_CreateBlip` `0x140C1C150`
+M-004	2026-12-09, agent M	high:1 medium:1		Blip position comes from a polymorphic "blip source" at `blip+176`; coordinate source vtable `0x1466E0090` holds heading at `+8` and positio
+M-005	2026-12-09, agent M	high:1 low:1 medium:1		Blip appearance is a stack of style hashes resolved in the sorted style table `qword_14999AA00`
+M-006	2026-12-09, agent M	high:1 low:1 medium:1		Player waypoint: route-slot record 0 of `qword_14999ABD0`'s sibling `qword_1474FC268` (`uiRoot+565168`); set/remove/toggle functions
+M-007	2026-12-09, agent M	high:1 low:1 medium:1		Entity blips: shared component 17 `CBlipComponent` (144 B, pool `qword_1499AAE70`) maps a context key → blip id; update `sub_140C1CAA0`
+M-008	2026-12-09, agent M	high:1 medium:2		3D ground markers: `CGameplayMarkerManager` `qword_149AA53B0` (72 B) — create/update/remove by u32 id, three concentric render elements, wor
+M-009	2026-12-09, agent M	low:1 medium:1		Scenario points: manager singleton `qword_14AB5D000` (10,608 B), sized from pool hash 0x30A617DE ("CScenarioPoint")
+M-010	2026-12-09, agent M	high:1 low:1		Interiors and POI: what this pass links rather than re-derives
+Z-001	2026-12-09, agent Z	high:1 medium:1		CClock state: the date/time block `0x14AB5CDC0` and the clock statics at `0x147F028D0–0x147F028F4`
+Z-002	2026-12-09, agent Z	high:1 medium:1		CClock_Update `sub_1415120B0`: minute stepping, pause/freeze rules and frame position (task node 0xAB14A6BD)
+Z-003	2026-12-09, agent Z	high:1 low:1 medium:1		Clock set/add/rate API, the "fixed/dynamic" time config and the per-hour timecycle samples (`sub_141B3ED70`)
+Z-004	2026-12-09, agent Z	high:1 medium:1		Weather data: `CContentsOfWeatherXmlFile` loader, the weather-type table (56 B) and the visual-settings table (368 B, from the 312-B parser 
+Z-005	2026-12-09, agent Z	high:1 medium:1		Current weather state: prev/next/blend block `xmmword_14AB46190`, transition and override globals, and the weather API
+Z-006	2026-12-09, agent Z	high:1 medium:1		Per-frame weather update: task node 0x3018C2A5 in graph #2 runs `sub_140B0C990` → `sub_142370F50` (day-based weather schedule)
+Z-007	2026-12-09, agent Z	high:1 medium:1		Time cycle: 1407 variables, f16 keyframes per weather × region × 13 sun-angle samples, per-frame blend into `xmmword_14AB48D40` (task 0xDB4A
+Z-008	2026-12-09, agent Z	medium:1		Sun/moon direction `sub_1454FFCD0` → `xmmword_148617FD0` (sun) / `xmmword_148617FF0`, read by the time-cycle and sky
+N-001	2026-12-09, agent N	high:1 low:1 medium:1		Navmesh streaming stores: "NavMeshes" (+ second domain) and "SpatialNav"
+N-002	2026-12-09, agent N	high:1 medium:1		Path server: 18 typed request pools, priority-heap queue and the aiNavThread worker
+N-003	2026-12-09, agent N	high:1 low:2 medium:1		Path server request API: handle = global id, state byte +205, result codes 19/21/22
+N-004	2026-12-09, agent N	high:1 low:1 medium:2		Navmesh sector grid (512×512 × 128 m), loaded-navmesh access and the polygon array
+N-005	2026-12-09, agent N	high:1 low:1 medium:2		Main-thread path-server tasks, the path-request parameter block, and an 8-slot route consumer
+N-006	2026-12-09, agent N	high:1 low:1 medium:1 plausible:1		Road network (vehicle path nodes): 60×80 regions of 512 m, 52-byte nodes, 32-byte links, nearest-node search
+N-007	2026-12-09, agent N	high:1 low:1 medium:1		Script-facing "route" service: 8 slots × 32000 B at `dword_1491F94A0`, request/status/points API built on the path server
+O-001	2026-12-09, agent O	high:1 medium:1		garages.meta parser schema: `CGarageInitDataList` → `CGarageInitData` (48 B) → box (64 B); `GarageType` enum fully named
+O-002	2026-12-09, agent O	high:1 low:1 medium:1	O-010	Runtime garage array (`CGarage`, 96 B) at `0x14A9E90E8`, built by `Garages_AddGarage` `sub_1429437C0` from each init item
+O-003	2026-12-09, agent O	high:1 low:1 medium:1		Garage per-frame update and door state machine; `0x14A9E90F8` = garage the player is in
+O-004	2026-12-09, agent O	high:1 medium:1		Vehicle-in-garage test `sub_1429410A0`: boxes + owner + permitted vehicle-type bitmask at `+64`
+O-005	2026-12-09, agent O	high:1 medium:1		Script-garage vehicle slots: 30 garages × 2 `CStoredVehicle` (224 B) at `0x14A9E9110`; `StoreVehiclesInGarage` `sub_142940D90`
+O-006	2026-12-09, agent O	high:1 low:1 medium:1		`CStoredVehicle` (224 B): `StoreVehicle` `sub_141C729D0(rec, veh, mask)`, apply `sub_1457DFE60`, ctor/reset/dtor
+O-007	2026-12-09, agent O	high:1 low:1 medium:1	O-009	Global vehicle snapshot store `xmmword_14A4B9C28` (atArray<CStoredVehicle*>), id-keyed, with a 50-record "persistent" cap; its script-native
+O-008	2026-12-09, agent O	high:1 low:1 medium:1		Persistence: two save blocks, `CSaveGarages` (garage flags) and `CSavedVehicles` (serialised snapshots); vtables `0x1462FBA50` / `0x1462FBAA
+O-009	2026-12-09, agent O	medium:1		No native "owned/personal vehicle" flag was found; ownership is script-side over the O-007 store. Garage-stored vehicles are exempt from cle
+O-010	2026-12-09, agent O	high:1		Corrections to O-002 and O-005 wording
+Y-001	2026-12-09, agent Y	high:1 medium:1		`byte_147453CC0` selects WHERE the timers update (early vs late in the frame), set from the command-line param `updateTimersInOldLocation`; 
+Y-002	2026-12-09, agent Y	high:1 medium:1		The nine fwTimer instances classified by how `fwTimer_Update` steps them (refines L-011's role column)
+Y-003	2026-12-09, agent Y	high:1 low:1 medium:1		Three pause sources: game pause `byte_14ABBE2E0` (deferred request bytes), "system/user" pause `byte_14ABBE2E1` (deferred), and a pause-toke
+Y-004	2026-12-09, agent Y	high:1		Time scale = min (or max) of seven requester slots `xmmword_146DD88F0[0..3]`, `qword_146DD8900[0..1]`, `dword_146DD8908`, cached in `dword_1
+Y-005	2026-12-09, agent Y	high:1 low:1 medium:2		Script-facing time scale and game pause handlers, a component system that also drives slot 1, and the save-operation pause lock
+Y-006	2026-12-09, agent Y	high:1 medium:1		Script tick is gated by pause and by the game-timer frame counter; the audio thread keeps its own sample-derived clock; QPC conversion const
+Y-007	2026-12-09, agent Y	high:1 medium:1	Y-008	No fixed-step accumulator in the timer layer; what is known about simulation stepping (for X) and render
+Y-008	2026-12-09, agent Y	low:1 medium:1		`fwTimer` gameSkeleton element = session reset; corrections to Y-007; IDB renames and comments (IDB not saved, no byte patches)
+X-001	2026-12-09, agent X	high:1 low:1		Physics is RAGE's own `rage::ph*`/`frag*` engine (GTA V lineage): no Havok/PhysX/Bullet/Jolt/NaturalMotion code, strings or imports; RAGE ph
+X-002	2026-12-09, agent X	high:1		Gravity is a global vector `xmmword_146DD5290` = (0, 0, −9.8): magnitude `dword_146DD5D7C` = 9.8, unit direction `xmmword_146D82770`; setter
+X-003	2026-12-09, agent X	high:1 medium:1		Simulator singleton `qword_1490905C0` (0x22F20 B) is stepped once per frame with the variable game dt from CScene (update type 2, element 6)
+X-004	2026-12-09, agent X	high:1 medium:2		phLevel `qword_14ABBF348` (vtable `0x1466228F0`) layout, phLevel::AddObject `sub_140A858E0`, handle encoding, and the phInst fields consumed
+X-005	2026-12-09, agent X	high:1 medium:1		Answers M-002: SetPosition vfn `+0x178` warps the physics body only in the CDynamicEntity/CPed/CVehicle/CObject overrides, and only when `bU
+X-006	2026-12-09, agent X	high:1 medium:1		phMaterial: 144-B records (vtables `0x14668A2F0` base, `0x14651C7C0` derived) with friction `+36`, elasticity `+40`, spring constant `+48`, 
+X-007	2026-12-09, agent X	high:1 medium:1		No script/native setter for velocity, force or impulse exists: the physics-body script class is read-only (getters Mass/BodyMass/LinearVeloc
+J-001	2026-12-09, agent J	high:1		Resolves D-012 / ARCHITECTURE §11 gap 5: the wanted star level is `CPedWantedComponent+0x5F2C`, derived from wanted points at `+0x5F28`
+J-002	2026-12-09, agent J	high:1 low:1 medium:1		Wanted level thresholds: a 6-level hash table `xmmword_14A020540` (728-byte records, points threshold at value+688); global max points `dwor
+J-003	2026-12-09, agent J	high:1 low:1		Wanted setters: SetPoints `0x145828EB0`, SetLevel `0x142367480`, Clear `0x145828B60`/`0x1423679F0`, full reset `0x142DC1550`, ±1 star `0x142
+J-004	2026-12-09, agent J	high:1 medium:2		Wanted-level-changed handler `0x1456E3A80`: event type 454, reason codes, music/stinger by level, telemetry `"Wanted_Level"`
+J-005	2026-12-09, agent J	high:1 medium:1		Crime pipeline: crime object (vtable `0x1463B7340`) → `Crime_Submit` `0x141DD72B0` → `Wanted_ReportCrime` `0x142DC30C0` → points
+J-006	2026-12-09, agent J	medium:1		`Incidents` pool (`qword_14A02CEB8`, 42 × 45760 B): per-jurisdiction wanted incidents with their own points/level
+J-007	2026-12-09, agent J	high:1 medium:1		Wanted tuning root is a reflected 392-byte object at `xmmword_14A020540` (type `0xD7D55D9C`, first member `WantedLevels`); level definitions
+J-008	2026-12-09, agent J	high:1 medium:1		Per-frame wanted update `0x1409AF380` (via ped-component update), its sub-steps, and the companion/"group heat" scan
+J-009	2026-12-09, agent J	high:1 low:1 medium:2		Witness path: witness component (ped slot 76) → deferred job `sub_142DCA370` → per-crime `sub_145BDC030` → `Crime_Submit`-family `sub_141DD7
+J-010	2026-12-09, agent J	medium:1		HUD and UI side: level change pushes to the UI model (`sub_1409B15A0` → `sub_14263C940`); `sub_1409F1FF0` binds "LightWanted" to `level − 1`
+J-011	2026-12-09, agent J	high:1 low:1 medium:1		Summary of the crime → wanted → police chain, mod hook points, and open items (synthesis; supersedes nothing)

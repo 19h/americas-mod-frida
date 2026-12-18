@@ -1,0 +1,602 @@
+ea	current_name	verdict	new_name	evidence_class	confidence	decisive_ids	reason	source
+0x1400BF810	fwArchetypeManager_GetArchetypeFromHashKey	KEEP		behaviour-verified	high	T-012,D-013,F-027	T-012 (high, latest) names it GetArchetypeFromHashKey from the decompile (u64 key -> 88-B bucket -> archetype, out modelId); D-013's GetArchetypeFromKey is the same role, the D-016/T-011 "supersessions" only touch a header claim and wording, not this lookup.	batch1
+0x1400E9520	strStreaming_RemoveObject	KEEP		behaviour-verified	high	T-006	T-006 (high for Request/Remove) decodes it as the remove path: refuses unless refs==0, calls the module unload slots and swap-removes the entry.	batch2
+0x140136980	strStreaming_RequestObject	KEEP		behaviour-verified	high	T-006,F-020	T-006 (high for Request) shows find-or-append entry, set flag 4 and OR request flags, and F-020 independently re-decompiled and confirmed it.	batch3
+0x1401807D0	StatKey_Init	KEEP		behaviour-verified	high	A-021	A-021 (high for key layout) shows it writes out[0..2]=a,b,c, the 12-byte stat key triple.	batch4
+0x14019BBB0	StatKey_ResolveContext	KEEP		behaviour-verified	high	A-021	A-021 is high for the placeholder substitution of key[2] (five placeholder hashes -> map+100..+116), which is exactly what the name claims.	batch1
+0x1401E0FD0	CDynamicEntity_UpdatePhysicsFromEntity	HEDGE	CDynamicEntity_UpdatePhysicsFromEntity_maybe	behaviour-inferred	medium	X-005	X-005 shows only that this is the CDynamicEntity/CObject override at vfn +0x1C0, and its 'UpdatePhysicsFromEntity' role is a GTA V analogy (the entry calls its argument names behavioural).	batch2
+0x1401E1A20	CVehicle_UpdatePhysicsFromEntity	KEEP		behaviour-verified	high	X-005	X-005 (high) shows SetPosition calls vfn+0x1C0 only when bUpdatePhysics is set; a lookup confirms this override calls the CDynamicEntity base and then a vehicle-specific wheel pass.	batch3
+0x1401F1400	fwuiBlipMgr_RemoveBlip	HEDGE	fwuiBlipMgr_RemoveBlip_maybe			M-003,M-006	mechanical: citing line labelled medium	auto
+0x140255B50	j_PathServer_IsRequestComplete	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x1402561B0	PathServer_IsRequestComplete	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x14025A010	PathServer_CancelRequest	HEDGE	PathServer_CancelRequest_maybe	behaviour-inferred	medium	N-003	N-003 and disassembly show only pool[type]->vt[3](handle,1); the "cancel" meaning of that slot is asserted without a decoded body and N-003 rates purpose labels medium.	batch4
+0x140279FD0	j_j_SunMoon_Update_maybe	KEEP-HEDGED				Z-008	mechanical: entry uniformly medium	auto
+0x140279FE0	j_SunMoon_Update_maybe	KEEP-HEDGED				Z-008	mechanical: entry uniformly medium	auto
+0x1402A8460	CEntity_ctor	KEEP		behaviour-verified	high	E-010,E-007,E-001	Installs vtable 0x1462E68F0, whose IsClassId compares joaat("CEntity") (E-001/E-007 high), and all entity types (E-015, T-016) construct through it; E-010's supersession concerns only the +0x20 archetype field.	batch1
+0x1402BA4E0	Entity_GetHealth	KEEP				F-022,F-037,D-008,D-009,A-001,C-002	mechanical: coordinator-verified: F-037	auto
+0x1402BA570	Entity_GetDefaultMaxHealth	KEEP				F-022,F-034,F-037,D-008,C-002,C-009	mechanical: coordinator-verified: F-034,F-037	auto
+0x1402BAC90	Vehicle_GetHealth	KEEP				F-022,F-034,F-037,C-002,C-009	mechanical: coordinator-verified: F-034,F-037	auto
+0x1402BACD0	j_Entity_GetDefaultMaxHealth	KEEP				F-022,F-034,F-037,D-008,C-002,C-009	mechanical: coordinator-verified: F-034,F-037	auto
+0x140314200	fiDeviceLocal_ReadOverlapped	KEEP		behaviour-verified	high	T-015,K-002	T-015 (high) and K-002 both decompile it as the local device vt+96 plain ReadFile+OVERLAPPED positional read and the sole ReadFile user; K-002's later correction concerns only the TOC decryptor, not this function.	batch2
+0x140387290	AttrPool_DecodeTotals	KEEP		behaviour-verified	high	A-001,A-002	A-001's layout was corrected by A-002 (high), but both show the function sums segment totals (effective max, ΣA current), so the generic name still holds.	batch3
+0x1403E1990	phMaterial_LookupById_guess	KEEP-HEDGED		behaviour-inferred	medium	X-006	X-006 rates the material-manager/u16-material-id reading medium (shown by this one lookup), matching the _guess suffix.	batch4
+0x1403E7DE0	Ped_IsInVehicle	KEEP		behaviour-verified	high	F-026,D-010	Coordinator spot check F-026 (high) confirms it returns (tu flags bit5) && tu+0x898 == veh.	batch1
+0x14040EC50	j_fwEntity_GetFromHandle	KEEP				F-013,E-011,Q-005	mechanical: citing line labelled high	auto
+0x140427C50	BlipCoordSource_GetPosition	KEEP		behaviour-verified	high	M-004	M-004 (high for the coordinate-source layout and GetPosition slot): vfn +0x28 does *out=*(vec4*)(this+16); return 1.	batch2
+0x140470A10	CStreaming_SceneGraphJoin	RENAME-TO	SceneTaskGraph_Join	behaviour-verified	high	T-014,L-007	T-014 (high) shows element 13 joins the "scene" task graph qword_147455E68 if graph+1152 is set; nothing ties the function to the CStreaming class, so the prefix over-claims.	batch3
+0x1404AB570	WorldTaskGraph_Kick	KEEP		behaviour-verified	high	L-007,L-014	L-007 (high) and L-014 decompile show it sets graph+1996/+1992 and submits the roots; L-008's supersession (by F-024) concerns only the edge reading, not the kick.	batch4
+0x140540620	Entity_CanAcceptDamageEvent	HEDGE	Entity_CanAcceptDamageEvent_maybe			A-046,A-051	mechanical: entry uniformly medium	auto
+0x140541530	Ped_CanAcceptDamageEvent	HEDGE	Ped_CanAcceptDamageEvent_maybe			A-046,A-047,A-051	mechanical: entry uniformly medium	auto
+0x1405DCC40	TimeCycle_Update	KEEP		behaviour-verified	high	Z-007	Z-007 is high for the per-frame chain: graph #2 task 0xDB4ADDD8 runs it to blend the time-cycle keyframes into the frame block 0x14AB48D40.	batch1
+0x1405DDDA0	TimeCycle_BlendKeyframes	KEEP		behaviour-verified	high	Z-007	Z-007 (high for the per-frame chain) shows it called as (out,h,m,s,&types[prev],&types[next],blend) to produce the blended frame.	batch2
+0x1405F2EF0	fwTimer_GetGameTimeMs	KEEP		behaviour-verified	high	Y-006,Z-002	Y-006 (high) shows it returns g_fwTimer_Game.ms (39 callers).	batch3
+0x1405FDA70	CWeapon_GetRange	HEDGE	CWeapon_GetRange_maybe	behaviour-inferred	medium	W-002	W-002 rates the range block (+16 on foot/+28 in vehicle) medium and the function takes the weapon item (item2), whose class is unnamed, not a CWeapon.	batch4
+0x14062DBA0	Ped_GetHealthPool	KEEP		behaviour-verified	high	A-001,A-002,A-041	Returns *(*(DamageComp+0x20)+0x68) (A-001 decompile); A-002 corrects only segment field meanings and A-041 independently uses X+0x68 as the health pool.	batch1
+0x140698EE0	StatMap_GetU64	KEEP		behaviour-verified	high	A-024	A-024 (high) lists it as the typed map getter that reads the u64 at +0xA0; A-028's medium caveat applies to the setter names only.	batch2
+0x1406AE8C0	Game_IsRunnable_NotPaused	KEEP		behaviour-verified	high	Y-006	Y-006 decompile shows it returns (byte_1498F84AA | !byte_149DF77C0) & !paused, where paused ORs game, token and system pause.	batch3
+0x1406CB9D0	phSimulator_UpdateInternal	KEEP		behaviour-verified	high	X-003	X-003 (high) shows it is the per-frame simulator step on singleton qword_1490905C0 called from phSimulator::Update sub_140AC6A20; only the inner phase labels are medium.	batch4
+0x1406CBC70	phSimulator_PushOutLoop_max10	HEDGE	phSimulator_PushOutLoop_max10_maybe	behaviour-inferred	medium	X-003	The bounded 10x repeat of the collide pass is observed, but X-003 says only that it "fits" a push-out iteration and rates phase names medium.	batch1
+0x1406CCCD0	phSimulator_CollidePass	HEDGE	phSimulator_CollidePass_maybe	behaviour-inferred	medium	X-003	X-003 states that the integrate/collide/solve/post phase names are behavioural (medium).	batch2
+0x1406CDFC0	camGetRenderedFarClip	HEDGE	camGetRenderedFarClip_maybe	behaviour-inferred	medium	R-008,R-005	It returns camFrame +0x58, but R-008 rates the near/far clip naming of +0x54/+0x58 as medium (from field order and clamps).	batch3
+0x1406D1EE0	fwTimer_GameSecondsSince	KEEP		behaviour-verified	high	Y-006	Y-006 (high) shows it returns (game_ms - t) * 0.001.	batch4
+0x1406FE3D0	StatMgr_SetFloat	KEEP		behaviour-verified	high	A-025	A-025 (high for the chain) tabulates it as the typed setter for storage class 2 (float), size 4.	batch1
+0x1406FE490	StatMgr_SetDataAt	KEEP		behaviour-verified	high	A-025	A-025 (high for the chain): the generic writer called by sub_145389480 after the lookup writes the obfuscated value and raises change and dirty events.	batch2
+0x1407B6260	CMapData_CreateContents	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high) shows CMapData vtable slot 1 allocates the 304-byte contents object; T-011 is not actually superseded (F-027 retracted its own claimed correction and agrees with T-011).	batch3
+0x1407CE5C0	camGetRenderedRight	KEEP		behaviour-verified	high	R-008,R-006	R-008 shows it returns g_camRenderedFrame+0x00 and R-006 (high) fixes +0x00 as the right vector of the camFrame matrix.	batch4
+0x1407CE5D0	camGetRenderedUp	HEDGE	camGetRenderedUp_maybe	behaviour-inferred	medium	R-008	R-008 observes only "returns g_camRenderedFrame+0x20"; "up" follows from assumed right/forward/up row order, with no consumer showing +0x20 is the up vector.	batch1
+0x1407E32A0	j_fsmMachine_Update	KEEP		behaviour-verified	high	L-001,Y-008	This review's decompile shows a thunk to fsmMachine_Update 0x1453EBEA0, which L-001 (high) shows adding the game dt to the state timer and running the state fn; the Y-007 'supersession' only moved a citation (Y-008).	batch2
+0x140809010	camFrame_ctor	KEEP		behaviour-verified	high	R-005,R-004,P-007	R-005 shows it writes the camFrame defaults (axes, 1s at +0x40, FOV block, +0x70=1.0); R-006 corrects only the row order, not the constructor role.	batch3
+0x140812620	CApp_RunGame_Update	KEEP		behaviour-verified	high	L-001	L-001 (high, not superseded) shows it is the state-3 update handler of the CApp fsm; G-003/L-004/Y-007 supersessions concern the render interface and the timer flag, not this role.	batch4
+0x140830040	scrMethodEntry_Decode	KEEP		behaviour-verified	high	Q-002,F-021	Q-002 (high) gives the full decode of the u64 method-table entry; F-021 confirms Q-002 rather than superseding it (it supersedes S-006/V-005).	batch1
+0x140873550	NavMesh_CheckNeighbourStitch	KEEP		behaviour-verified	high	N-004	N-004 (high for the neighbour layout) decodes the check that compares each neighbour's stamp at sector idx±1/±512, with sub_140C5F120 doing the fix-up.	batch2
+0x140873760	NavMeshStore_ListLoaded	KEEP		behaviour-verified	high	N-004	N-004 describes copying up to 128 loaded sector indices from +200/+208 under lock +248, and a lookup confirms that exact body.	batch3
+0x140886630	CrimeInfo_TypeFromEnum	KEEP		behaviour-verified	high	J-005	J-005 (high for role of each function) shows a binary search over CrimeInfoMgr+40 mapping an enum key to a u32 crime type.	batch4
+0x1408DC3D0	AttrPool_ApplyDelta0	KEEP				A-002	mechanical: entry uniformly high	auto
+0x1408DC3E0	AttrPool_ApplyDelta	KEEP		behaviour-verified	high	A-002,A-041	A-002 (high for mechanics) shows it applies a float delta to the attribute pool (drain top / fill bottom, recompute, callbacks); A-041 confirms the health caller.	batch1
+0x1408DC4A0	AttrPool_Recompute	KEEP				A-002	mechanical: entry uniformly high	auto
+0x1408DC650	AttrPool_DistributeDelta	KEEP				A-002	mechanical: entry uniformly high	auto
+0x1408DC730	HealthSeg_AddCurrent	KEEP				A-002,A-048,A-051	mechanical: entry uniformly high	auto
+0x1408DC880	HealthSeg_SubtractCurrent	KEEP				A-002,A-048,A-051	mechanical: entry uniformly high	auto
+0x1409AF380	PedWanted_Update	KEEP				J-003,J-008,J-011	mechanical: citing line labelled high	auto
+0x1409B1440	Wanted_RecomputeLevel	KEEP				F-041,J-001,J-003,J-004,J-011	mechanical: coordinator-verified: F-041	auto
+0x1409B1490	Wanted_LevelFromPoints	KEEP				F-041,J-001,J-002,J-006	mechanical: coordinator-verified: F-041	auto
+0x1409D42C0	CEventGroup_GetEventData	HEDGE	CEventGroup_GetEventData_maybe	behaviour-inferred	medium	V-007	V-007 only proposes it as a GET_EVENT_DATA-style native (unverified to-do). This review's decompile shows it fetches the event at (group,index) under g_EventGroupLock and calls event vfn+56(buf,size), but the vfn role is unproven and nothing is in the ledger.	batch2
+0x1409D8EC0	strStreamingEngine_UpdateGlobal	HEDGE	strStreamingEngine_UpdateGlobal_maybe			T-006,T-009,T-013,T-017	mechanical: citing line labelled medium	auto
+0x1409D9030	strStreamingEngine_Update	KEEP				T-013,T-014,T-017	mechanical: citing line labelled high	auto
+0x1409D9C30	fwMapDataStore_ProcessPendingContents	KEEP		behaviour-verified	high	T-013	T-013 (high) shows 9 steps over the {slot, CMapData*} pending-contents records at store+0x284/+0x288, called only from strStreamingEngine_Update.	batch3
+0x1409DA140	fwMapDataStore_ConstructPendingEntities	KEEP		behaviour-verified	high	T-013,T-014	T-013 places it as step 5 (contents vt+40) of the pending-contents pipeline and T-014 (high) shows it fans out the T-011 entity-construction jobs.	batch4
+0x1409DA1D0	CMapDataContents_ConstructEntities	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high) decompiles contents vtable slot 5 fanning out per-definition entity construction jobs; F-027 confirms the chain and retracts its own claimed correction.	batch1
+0x1409E2FB0	HudCore_IsActiveByHash	KEEP		behaviour-verified	medium-high	A-004	A-004 decompile: maps the four core hashes (healthCore/staminaCore/deadeyeCore/oxygen, cmp-site cracks corroborated by the reflected Health/stamina members) to UI slots and reports slot+87||vfn+16 (active).	batch2
+0x140A5DAE0	fwEntityDef_CreateEntityForArchetype	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high) shows it resolves the archetype from def+32 and creates the entity, and F-027 (high) re-verified the per-definition create-for-archetype step.	batch3
+0x140A5DB50	CObject_InitEntityFromDefinition	KEEP		behaviour-verified	high	F-027,T-011	F-027 (high coordinator spot check) confirms the devirtualised CObject InitEntityFromDefinition at entity vt+0x30; its retraction was of its own wording, not of T-011.	batch4
+0x140A5DDE0	CEntity_InitEntityFromDefinition	KEEP		behaviour-verified	high	T-011,D-001,F-027	Entity vtable +0x30 base, called by the CObject/CBuilding overrides and reading the entity-def fields (T-011 high, D-001 medium-high, F-027 confirms).	batch1
+0x140A858E0	phLevel_AddObject	KEEP		behaviour-verified	high	X-004	X-004 (high for the AddObject flag copy and handle scheme): inserts a phInst under the level lock and returns a (gen<<16)|idx handle.	batch2
+0x140A8A8E0	CVehicle_ctor	KEEP				E-009	mechanical: entry uniformly high	auto
+0x140AA4F70	StatMap_GetU32	KEEP		behaviour-verified	high	A-024	The A-024 (high) getter table shows a u32 read at +0x98.	batch3
+0x140AC6A10	phSimulator_UpdateGlobal	KEEP		behaviour-verified	high	X-003	X-003 (high) shows it is sub_140AC6A20(qword_1490905C0, dt), the once-per-frame simulator update wrapper.	batch4
+0x140AC6A20	phSimulator_Update	KEEP				X-003	mechanical: citing line labelled high	auto
+0x140AFFA10	StatMap_GetFloat	KEEP				A-024,A-028	mechanical: citing line labelled high	auto
+0x140B0C990	Weather_Update	KEEP		behaviour-verified	high	Z-006	Z-006 (high for the chain) shows graph #2 task 0x3018C2A5 calls it each frame; it runs the weather schedule, change notifiers and ~20 weather-effect updaters.	batch1
+0x140B18E10	WorldTaskGraph_WaitFinish	KEEP		behaviour-verified	high	L-017,L-008	L-017 (high) decodes the join: it runs while +1996 is set, drains the callback ring, clears the flag and fires graph #2's gate; the L-008 correction (L-014) concerns a different call.	batch2
+0x140B1AE00	j_CTheScripts_TickGated	KEEP		cracked-hash	high	L-007,Y-006,H-003	It thunks to CTheScripts_TickGated: joaat 0x249760F7 = CTheScripts is confirmed (H-003) at its skeleton registration, and Y-006 (high) verified the pause and frame gate.	batch3
+0x140B1AE10	CTheScripts_TickGated	KEEP		behaviour-verified	high	Y-006,L-007	Y-006 (high) decompile shows it runs the script scheduler only when not paused and the game frame counter changed.	batch4
+0x140B984A0	fwMapDataStore_SetupSlot	KEEP		behaviour-verified	high	T-007,T-004	T-007 decompile shows it fills a MapDataStore slot from manifest data (parent/link/dep/ytyp hashes resolved through the store maps), matching the high-rated graph interpretation.	batch1
+0x140BBED00	RoadNet_NearestNodeParams_Init	KEEP		behaviour-verified	high	N-006	N-006 (high for the nearest-node call chain) names it as the initialiser of the params block consumed by sub_14513BD30; 'RoadNet' is descriptive, not the plausible CRoadNetwork crack.	batch2
+0x140C1A840	fwuiBlipMgr_Get	HEDGE	fwuiBlipMgr_Get_maybe	behaviour-verified	medium	M-003	The accessor role (returns qword_14999ABD0 = uiRoot+566080) is high, but M-003 rates the fwui blip naming medium (string only supports the family).	batch3
+0x140C1A850	fwuiBlipMgr_GetBlipById	HEDGE	fwuiBlipMgr_GetBlipById_maybe	behaviour-verified	medium	M-003	Lookup-by-id role is high but M-003 explicitly rates the fwuiBlip class name medium (only a style-path string supports the fwui family).	batch4
+0x140C1C150	fwuiBlipMgr_CreateBlip	HEDGE	fwuiBlipMgr_CreateBlip_maybe	behaviour-verified	high	M-003	Create path is high (pops a 336-B fwuiBlip slot, attaches the source, applies the style, returns blip); the fwui prefix is corroborated by the in-binary string fwuiAreaBlipStyle. | consistency: fwui blip class name is medium (M-003)	batch1+family
+0x140C1CAA0	BlipComponent_Update	KEEP		behaviour-verified	high	M-007,D-004	M-007 (high for the pool and lookup) shows it as the per-live-component update that walks key→blip nodes; CBlipComponent (shared id 17) is corroborated by the blip behaviour and the D-004 alphabetical order.	batch2
+0x140C6C630	camManager_Update	KEEP		behaviour-verified	high	R-004,L-015	R-004 (high) shows it iterates the director array, blends and publishes the rendered frame; L-008's supersession does not touch this.	batch3
+0x140C83120	BlipComponent_GetBlip	KEEP				M-007	mechanical: citing line labelled high	auto
+0x140C884B0	parTypeRegistry_CreateDescriptor	KEEP		behaviour-verified	high	V-001,V-003	V-001 (high) shows it builds the 128-B parser descriptor and registers it in qword_14ABCD240; V-003 extracts 16,434 parser types through it.	batch4
+0x140C88520	parTypeDescriptor_ctor	KEEP		behaviour-verified	high	V-001,F-018	V-001 (high) identifies the 128-B object as the parser/reflection descriptor registered in qword_14ABCD240 and sub_140C88520 as its init; F-018 confirms the stub layout.	batch1
+0x140C885D0	parTypeRegistry_Insert	KEEP		behaviour-verified	high	V-001,V-002	V-001 (high) decodes the open-addressing map insert into qword_14ABCD240, which V-002 proves is the joaat-keyed parser type registry.	batch2
+0x140C88700	parTypeDescriptor_InitFromStub	KEEP		behaviour-verified	high	V-001,V-004	V-001 (high: RAGE parser registry, proven in V-002) shows it fills the 128-B descriptor from the stub, including the vtable at desc+16 (V-004).	batch3
+0x140CA3370	CStreaming_SceneGraphKick	KEEP		behaviour-verified	high	T-014	T-014 (high) shows element 10b kicks the streaming/placement task graph qword_147455E68.	batch4
+0x140CA3740	StatMap_GetInt	KEEP		behaviour-verified	high	A-024	A-024 (high) tabulates it as the int getter on the stat map (+0x68 slot).	batch1
+0x140CFE170	TimeCycle_SelectSamplesBySun	KEEP		behaviour-verified	high	Z-007	Z-007 (high) shows it picks the keyframe pair by the sun atan2 bucket table 0x1465E1E10, overriding the hour search.	batch2
+0x140D8A770	Waypoint_IsSet	KEEP				F-033,M-006	mechanical: coordinator-verified: F-033	auto
+0x140DEEE40	parMember_CreateAccessor	KEEP		behaviour-verified	high	V-001,V-002	V-001 shows it builds the per-member accessor object from sig+rec_off[i], which is pushed into desc+32, and V-002 (high) proves the member-record format.	batch3
+0x140DFA360	CWeapon_SetClipAmmo	KEEP		behaviour-verified	high	W-007	W-007 (high) shows it writes clip ammo rec+12 in the per-weapon ammo-slot record at CWeapon+808.	batch4
+0x140E2A370	fwArchetypeManager_FindPendingIdFromKey	HEDGE	fwArchetypeManager_FindPendingIdFromKey_maybe	behaviour-inferred	medium	D-013	The binary search over the second sorted {u64 key,u32 id} list is high, but "pending" is only inferred from a pending counter at b+0x38 beside that list.	batch1
+0x140EDB980	j_PathServer_RequestPath	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x140EDC170	PathRequestParams_Init	KEEP				N-005,N-007	mechanical: citing line labelled high	auto
+0x140EDCAA0	PathServer_RequestPath	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x140F4BCE0	WantedLevelDefs_Find	KEEP		parser-hash	high	J-002,J-007	J-002 and J-007 (high): a SwissTable lookup over the reflected WantedLevels map keyed by level 1..6 that returns the 720-B level definition.	batch2
+0x140F51CB0	camManager_PublishRenderedFrame	KEEP			behaviour-verified	high	R-entries at findings.md:4368-4424	coordinator
+0x140F916B0	PathServer_MainThreadUpdate_Focus	HEDGE	PathServer_MainThreadUpdate_Focus_maybe	behaviour-verified	medium	N-005	The focus-copy and NavMesh request body is high, but N-005 rates "runs on the main/world-update side each frame" medium, which the MainThread part of the name asserts.	batch3
+0x140F91DE0	NavStreaming_UpdateFocusRequests	KEEP		behaviour-verified	high	N-005,N-004	N-005 (high for call structure) shows it builds the focus circles and requests NavMesh/SpatialNav cells around them.	batch4
+0x140FAFFE0	Ped_IsProofAgainstDamageType	KEEP		behaviour-verified	high	A-045	A-045 shows it returns true when the per-ped damage-type multiplier is ~0 (|mult|<1e-6) and Damage_Finalize rejects on that, which is what the name says.	batch1
+0x140FB0030	DamageMultTable_Get	KEEP		behaviour-verified	medium-high	A-045	A-045 (medium-high) shows it returns *(float*)(e+228+12*type) for type<=18 else 1.0, and the proof check consumes it per damage type.	batch2
+0x1410344A0	CClock_GetMsPerGameMinute	KEEP		behaviour-verified	high	Z-001	Z-001 (high for the 5000 ms/min default) shows it returns E4, or E4 scaled by the time multiplier.	batch3
+0x1410CDB50	CPed_GetFromHandle	KEEP				E-011,Q-005	mechanical: citing line labelled high	auto
+0x1410D75F0	StatKey_InitSlot	KEEP		behaviour-verified	high	A-021	A-021 (high) shows it writes the key triple and sets out[3]=-1 (16-byte slot).	batch4
+0x141150450	WeaponDamageQueue_Drain	KEEP		behaviour-verified	high	W-005	W-005 (high) shows it pops each queued weapon-damage record and applies it via sub_141150770.	batch1
+0x14115C8F0	CBullet_Process	KEEP		behaviour-verified	high	W-004,W-003	W-004 (high) decodes the per-frame segment free/integrate/probe; the CBullet pool-name crack (W-003) is corroborated by the bullet behaviour.	batch2
+0x14115D470	CBullet_ProbeSegments	KEEP		behaviour-verified	high	W-004	W-004 (high) shows CBullet_Process calls it per segment to run the swept line probes.	batch3
+0x141169B70	Ped_GetWitnessComponent	KEEP		behaviour-verified	high	J-009	J-009 (high) shows it resolves ped component slot 76, the witness component.	batch4
+0x1411DDA40	j_PathServer_GetPathResult	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x14124C930	Ped_GetBreatheComponent	KEEP				A-004	mechanical: citing line labelled high	auto
+0x1412879E0	scrClass_FindMethodSlot	HEDGE	scrClass_FindMethodSlot_maybe			F-018,V-005,V-008,Q-003,Q-009,H-001,H-005	mechanical: citing line labelled medium	auto
+0x14129D500	scrMethodEntry_Init	KEEP		behaviour-verified	high	V-005,Q-009,F-018	Fills a 32-B method entry (name hash, sig, flags) per V-005/H-005; Q-009 (high, latest) adopts this name and supersedes Q-003's scrMember_Init.	batch1
+0x1412C9A60	CBullet_Create	KEEP			behaviour-verified	high	W-003	coordinator
+0x1412CA540	CBullet_ctor	KEEP		behaviour-verified	high	W-004,W-003	W-004 shows it constructing the CBullet from params and allocating the first 192-B segment; W-008 corrected only W-003's modifier offset, not this.	batch2
+0x1412D05D0	StatMap_GetType	KEEP		behaviour-verified	high	A-024	A-024 (high) lists it as the type-id getter of the stat map.	batch3
+0x1412E1260	CWeapon_CalcClipSize	KEEP		behaviour-verified	high	W-007	W-007 decompile shows it computes CWeapon+4512 from the ClipSize modifier, record +4 or default ammo spec.	batch4
+0x1412E1F80	CWeapon_Reload	KEEP		behaviour-verified	high	W-007	W-007 decompile shows it refills the clip record +12 from reserve and sets the weapon reload/empty state.	batch1
+0x14134FA30	fwuiBlip_SetSource	HEDGE	fwuiBlip_SetSource_maybe	behaviour-verified	high	M-004,M-003	M-004 (high) shows it storing the source at blip+176, deleting the old one and calling attach vfn +0xD8; the 'fwui' prefix is supported by the fwuiAreaBlipStyle string (M-003). | consistency: fwui blip class name is medium (M-003)	batch2+family
+0x1413CAC80	BlipStyleTable_Find	KEEP		behaviour-verified	high	M-005	M-005 (high) shows a binary search of the sorted 40-B style records by hash, called with qword_14999AA00 and its count.	batch3
+0x1413E8BB0	j_camGetRenderedForward	KEEP		behaviour-verified	high	R-008,R-006	Verified jmp to camGetRenderedForward (returns +0x10, forward per R-006 high); inherits its KEEP.	batch4
+0x1414036E0	WeaponDamage_Enqueue	KEEP		behaviour-verified	high	W-005	W-005 (high) shows it copies the damage record into a 752-B slot of the lock-free pool and pushes it on the pending list.	batch1
+0x1415120B0	CClock_Update	KEEP			behaviour-verified	high	Z-002	coordinator
+0x14151A180	DamageComp_CreateHandler	KEEP		behaviour-verified	high	A-040	A-040 (high for structure) shows it switching on the entity type byte, allocating the vehicle (32 B) or ped (3,376 B) handler and storing it at damage component +0x20.	batch2
+0x14151C860	PedHealthHandler_ctor	KEEP		behaviour-verified	high	A-040	A-040 (high for structure) shows DamageComp_CreateHandler type 3 (ped) allocates 3,376 B and calls this, which sets vtable 0x1466E2430.	batch3
+0x141537700	j_fwArchetypeManager_GetArchetype	RENAME-TO	j_fwArchetypeManager_GetArchetype_maybe			E-012,D-002,D-006,D-013,T-010,T-012	mechanical: citing line labelled medium | thunk follows target	auto+thunk
+0x1415E77F0	TimeCycle_Init	KEEP		behaviour-verified	high	Z-007	Z-007 (high) shows this init(mode) function loads the time-cycle XMLs (mode 8) and builds the code-used variable list (mode 2).	batch4
+0x14161DA80	DamageStage_ApplyHealth	HEDGE	DamageStage_ApplyHealth_maybe			A-043,A-046,A-051	mechanical: entry uniformly medium	auto
+0x14165D0B0	RoadNet_ResolveRegionHandles	HEDGE	RoadNet_ResolveRegionHandles_maybe			N-006	mechanical: citing line labelled medium	auto
+0x14165D4B0	scrNative_RegisterThunk	KEEP		behaviour-verified	high	V-005,Q-003,Q-009	It appends/finds a 48-B native record {impl, id} and returns idx|0xC0000000 (Q-003 high for the mechanism); Q-009 adopts this name over Q-003's.	batch1
+0x1416CBE00	fwBasePool_ctor	HEDGE	fwBasePool_ctor_maybe			E-003,W-002,M-007,M-010	mechanical: citing line labelled medium	auto
+0x14172B160	DamageStage_Compute	HEDGE	DamageStage_Compute_maybe			A-043,A-051	mechanical: entry uniformly medium	auto
+0x14172B5C0	Damage_Finalize	HEDGE	Damage_Finalize_maybe	behaviour-inferred	medium	A-043	A-043 (medium) shows only a reset of the record followed by four reject checks after the stage compute; 'Finalize' is an inferred role.	batch2
+0x141795010	Stat_Increment	KEEP		behaviour-verified	high	A-025	A-025 (high for the chain) shows Stat_Increment(key*, amount) is a saturating add per storage class with 114 callers.	batch3
+0x1417CACA0	scrThread_AllocateThreads	KEEP		behaviour-verified	high	S-005,Q-009	S-005 decompile shows it grows sm_Threads with 1400-B GtaThread objects; Q-009 (high) places it first in CTheScripts init.	batch4
+0x1417CAD10	GtaThread_ctor	HEDGE	GtaThread_ctor_maybe	behaviour-inferred	medium	S-005	The ctor role is observed (1400-B thread object, base ctor then vtable 0x146308290), but the GtaThread class name rests on the RAGE scrThread/GtaThread analogy (S-005 medium-high).	batch1
+0x14186A7B0	AttrPool_RefillAll	KEEP		behaviour-verified	high	A-002,A-003	A-002 (high for mechanics) shows it refilling every segment and recomputing, and it is used by the infinite-stamina path (A-003).	batch2
+0x14186A850	AttrPool_SetValue	KEEP				A-002,A-041	mechanical: entry uniformly high	auto
+0x141895E90	fwBasePool24_ctor	KEEP		behaviour-verified	high	E-008,V-006	E-008 (high) shows it is the pool initialiser identical to the 17-bit one except for the 24-bit index mask 0xFFFFFF.	batch3
+0x1418F70E0	Ped_ComputeHealthLoss	KEEP		behaviour-verified	high	A-041,A-042	A-041 (high) reads its xmm arguments from disassembly and A-042 shows the per-hit loss is computed by it.	batch4
+0x1418F7170	Ped_ClampHealthToTier	KEEP				A-041,A-051	mechanical: entry uniformly high	auto
+0x1419124E0	StatMap_GetBool	KEEP		behaviour-verified	high	A-024	A-024 (high) tabulates it as the bool getter on the stat map (+0x80 slot).	batch1
+0x14191D850	DamageResp_ApplyHealth	KEEP		behaviour-verified	medium-high	A-042	A-042 (medium-high) decompile: builds the damage-tracking record and calls Ped_SetHealth(victim, hitRec+16), including on fatal hits.	batch2
+0x14191D9B0	Ped_SetHealth	KEEP			behaviour-verified	high	A-041,A-042	coordinator
+0x14191DA10	PedHealth_SetValueClamped	KEEP		behaviour-verified	high	A-041	A-041 (high) shows it runs Ped_ClampHealthToTier and then the pool SetValue sub_14186A850.	batch3
+0x141943A10	Vehicle_GetHandlingDataComponent_2	KEEP		behaviour-verified	high	C-001,C-003	Second accessor for vehicle slot 23 (C-001, high mechanism); handling identity is corroborated by C-003's sub-handling parser-type map; the C-001 "supersession" by C-009 is only a rename list; the _2 duplicate of 0x144FE37F0 is justified.	batch4
+0x141971180	Stamina_Change	KEEP				A-002,A-003	mechanical: citing line labelled high	auto
+0x141971320	Ped_HasInfiniteStaminaFlag_guess	KEEP-HEDGED		behaviour-inferred	medium	A-003	The flag test is high but A-003 calls the infinite-stamina meaning a guess, which the existing _guess suffix already reflects.	batch1
+0x1419C2430	strStreamingModuleMgr_AddModule	KEEP				G-008,D-013,T-001,N-001	mechanical: citing line labelled high	auto
+0x1419CA0B0	strStreamingModule_ctor	KEEP				F-007,G-008,T-001	mechanical: citing line labelled high	auto
+0x141A1FCE0	ItemInfoRegistry_Find	HEDGE	ItemInfoRegistry_Find_maybe	behaviour-inferred	medium	W-009,W-010	W-009 rates the item-info registry identity medium (whether weapons are in it is unverified); W-010 supersedes only W-009's projectile-manager part, so the hash lookup itself stands.	batch2
+0x141A36C70	StoredVehicle_Ctor	KEEP			behaviour-verified	high	O-006,F-038	coordinator
+0x141A36D50	StoredVehicle_Reset	KEEP		behaviour-verified	high	O-006,O-005	O-006 (high for size and layout) shows it is the 224-B CStoredVehicle reset, clearing counts and filling the part/mod arrays.	batch3
+0x141A3A870	CPed_UpdatePhysicsFromEntity	KEEP		behaviour-verified	high	X-005	X-005 (high) reads it as the CPed override at vtable +0x1C0, called from SetPosition only when bUpdatePhysics is set to push the entity pose to the physics body.	batch4
+0x141A57430	CVehicle_SetPosition	KEEP		behaviour-verified	high	X-005	X-005 (high) shows it is the CVehicle override of SetPosition vfn +0x178, wrapping the CDynamicEntity version and also fixing the trailer, wheels and driving component.	batch1
+0x141A95C70	RoadNet_ClosestRoadEdgePoint	KEEP				N-006	mechanical: citing line labelled high	auto
+0x141AB9B20	CClock_SetTime	KEEP				F-032,Z-001,Z-003	mechanical: coordinator-verified: F-032	auto
+0x141AC9120	DamageEvent_Dispatch	HEDGE	DamageEvent_Dispatch_maybe	behaviour-inferred	medium	A-047	A-047 (medium) infers that it is the single damage funnel; fall and explosion routing are not separated, and its 'falsify by' is still open.	batch2
+0x141AD0D60	sysTaskPool_Init	KEEP		behaviour-verified	high	G-007	G-007 shows it creates a 64-B scheduler pool from cfg{queues, threads, prio, affinity}, which is what the name says; only the RAGE class identity is medium-high.	batch3
+0x141AD0EF0	sysIpcCreateThread_Simple	KEEP		behaviour-verified	high	G-007,L-009	G-007 decompile shows it is a short wrapper over the CreateThread helper sub_141AD0FD0; L-009 and P-006 show it starting the render and GPU-submit threads.	batch4
+0x141AD0FD0	sysIpcCreateThread	KEEP				G-007,P-005,H-001,R-002	mechanical: citing line labelled high	auto
+0x141B3ED70	TimeCycleConfig_Load	KEEP		string	high	Z-003	The loader parses the record-42 XML whose in-function strings ("sample", "hour", "uw_tc_mod", "region", "GLOBAL") identify time-cycle config; only the time.xml analogy is medium.	batch1
+0x141B507A0	RenderThread_SetRenderFunction	KEEP				L-009,L-013	mechanical: entry uniformly high	auto
+0x141BB1B00	gameSkeleton_RegisterUpdateSystem	KEEP		behaviour-verified	high	G-004,T-014	G-004 (high) shows it adding a 32-B update element (fn, hash) through sub_142225EF0, used by the update-type-2 registration list (T-014).	batch2
+0x141BB1B60	gameSkeleton_PushUpdateGroup	KEEP		behaviour-verified	high	G-004,T-014	G-004 (high) shows it pushes a 32-B group node onto the skeleton's group stack at qword_147127458[6+depth].	batch3
+0x141BB1BD0	gameSkeleton_AddDependency	KEEP		behaviour-verified	high	G-004	G-004 (high) shows it appends (mask<<32)|depHash to the system's dependency array.	batch4
+0x141BB1C30	gameSkeleton_RegisterShutdownSystem	KEEP		behaviour-verified	high	G-004,S-002,H-001	G-004 (high) shows it stores the fn at rec+8 (the shutdown slot) keyed by the system hash; CStatsMgr's shutdown registration (A-020) passes through it.	batch1
+0x141BB1CF0	gameSkeleton_RegisterInitSystem	KEEP		cracked-hash	high	G-004,F-014,G-006	G-004 and F-014 (high) decode the init fn/mask store, and the 0x923C98A5=CGarageManager registration independently confirms the joaat-keyed skeleton (G-006).	batch2
+0x141C03370	scrThread_FindClassByHash64	KEEP		behaviour-verified	high	V-005,Q-009	V-005 decompile shows a 64-bit-key map lookup at thread+584/+592 with create fallback, used by class binders (Q-009 high); S-006's supersession does not affect this lookup.	batch3
+0x141C18340	scrThread_Reset	KEEP		behaviour-verified	high	S-005	S-005 shows it is vtable slot 1 of the thread class, loading the program by hash and resetting state.	batch4
+0x141C729D0	StoredVehicle_StoreFromVehicle	KEEP				F-038,O-005,O-006	mechanical: coordinator-verified: F-038	auto
+0x141C82B20	strStreaming_LoadAllRequestedObjects	HEDGE	strStreaming_LoadAllRequestedObjects_maybe			T-006,T-007,T-009,T-013	mechanical: citing line labelled medium	auto
+0x141C879D0	RoadNet_ClosestRoadPointWithHeading	KEEP		behaviour-verified	high	N-006	N-006 shows it finds the nearest node, offsets along a link by half road width and returns heading atan2(-dx,dy)*57.2958; the descriptive RoadNet prefix avoids the plausible-only CRoadNetwork crack.	batch1
+0x141C9AD10	CStatsMgr_ctor	KEEP		cracked-hash	high	A-020	A-020 (high): the CStatsMgr skeleton init (hash 0xFE7A308B confirmed in H-003) allocates 8,272 B and runs this function, which sets vtable 0x1463F1B30; A-028 only records the rename.	batch2
+0x141D109B0	rage_Run	KEEP				S-005,G-001	mechanical: citing line labelled high	auto
+0x141D65F10	CStreaming_Init	KEEP		cracked-hash	high	T-009,H-003	The skeleton init hash 0x9A0892B1 = CStreaming is confirmed (H-003), and T-009 decompiled the init.	batch3
+0x141D8E4D0	fiDeviceDirectStorage_InitFactory	KEEP		string	high	T-015	T-015 (high) ties it to the DStorageGetFactory import for the DirectStorage device.	batch4
+0x141DB2DB0	phLevel_Init	KEEP		behaviour-verified	high	X-004,Q-012	It initialises the level object qword_14ABBF348 with maxInst/MaxBroadphasePairs params (X-004 high for the layout from this function; Q-012 high that the object is the phLevel-like registry).	batch1
+0x141DD72B0	Crime_Submit	HEDGE	Crime_Submit_maybe			J-003,J-005,J-006,J-008,J-009,J-011	mechanical: citing line labelled medium	auto
+0x141DDDDA0	CSceneGraph_Build	RENAME-TO	SceneTaskGraph_Build	behaviour-verified	high	T-014,T-017	T-014 shows it building the ~60-node streaming/scene task graph qword_147455E68, but T-017 says 'CSceneGraph_*' is a descriptive label, not a recovered class, so the C-class prefix overclaims.	batch2
+0x141EAA310	scrBind_Type_21C308508B7B3B75	HEDGE	scrBind_Type_21C308508B7B3B75_maybe			Q-003,Q-009,C-006,X-007	mechanical: citing line labelled medium	auto
+0x141F128F0	WorldTaskGraph_Build	KEEP				L-008,L-013,L-014,L-015,L-016,L-017,T-014,M-008,N-005	mechanical: citing line labelled high	auto
+0x141F6E960	CMapDataContents_QueueEntityJobs	KEEP		behaviour-verified	high	T-011	T-011 (high) shows ConstructAll calls it to split the map-data entity array into construction jobs.	batch3
+0x141FAE9D0	CPed_ctor	KEEP				E-009	mechanical: entry uniformly high	auto
+0x141FB2600	rpf9_ReadHeader	KEEP		string	high	K-006,T-002	K-006 (high, latest) and T-002 show it checks the RPF9 magic 0x52504639 and reads the header/TOC; the K-001/K-002/T-008 supersessions are about the TOC cipher, not this function.	batch4
+0x142013860	StatMgr_SetU32	HEDGE	StatMgr_SetU32_maybe	behaviour-inferred	medium	A-025,A-023,A-028	A-028 says the U32/U64/U16/U8 setter names follow the medium-rated storage enum, and A-025's row shows class 7 else 8 with size 4 or 8, so "U32" is not exact.	batch1
+0x142013AE0	StatMgr_SetU64	HEDGE	StatMgr_SetU64_maybe	behaviour-inferred	medium	A-025,A-028	A-028 says the U32/U64/U16/U8 setter names follow the A-023 storage enum, which is only medium.	batch2
+0x14208DC20	j_camGetRenderedPosition	KEEP		behaviour-verified	high	F-015,R-008	It is a thunk to camGetRenderedPosition, whose sector-decoding read of camFrame+0x30 F-015 independently verified (high).	batch3
+0x1420992B0	scrVM_InvokeVirtual	KEEP		behaviour-verified	high	Q-002,Q-001	Q-002 (high) shows method-slot lookup then VM ctx vtbl+0x88 dispatch; Q-001 cites Q-002 approvingly, so the auto "superseded" flag (and S-006's withdrawn VM claim) do not affect this name.	batch4
+0x142108DC0	Melee_UpdateDodgeTimeScale	KEEP			cracked-hash	high	Y-004	coordinator
+0x1421469C0	j_fwTimer_GetGameTimeMs	KEEP		behaviour-verified	high	Y-008	IDA shows a lone jmp to fwTimer_GetGameTimeMs 0x1405F2EF0, whose name Y-008 assigned at high confidence (returns g_fwTimer_Game ms).	batch1
+0x1421B6960	CGame_ShutdownSession	KEEP		behaviour-verified	medium-high	L-002,L-003	L-002 and L-003 show CApp states 4 and 5 both run it as the session shutdown over the skeleton masks in reverse order; L-013 marks the name as descriptive.	batch2
+0x1421B6CA0	CGame_Update	KEEP		behaviour-verified	high	G-003,L-005	G-003 and L-005 (high for order) show it runs gameSkeleton Update(1) and Update(2); G-003's supersession covers only the qword_149AB39D8 reading.	batch3
+0x1421B7680	CGame_InitSession_Masks4_8	KEEP		behaviour-verified	high	L-003	L-003 decompile shows it runs gameSkeleton init masks 4 then 8; the name is descriptive and claims no mask names.	batch4
+0x14221C1F0	sysTaskPool_WorkerMain	HEDGE	sysTaskPool_WorkerMain_maybe	behaviour-inferred	medium	G-007	G-007 (medium-high) shows only that this thread entry sets thread-type bit 8, labelled "scheduler worker"; the sysTaskPool class name is RAGE analogy.	batch1
+0x14221EDC0	rage_AppInit	KEEP				G-001,G-007	mechanical: citing line labelled high	auto
+0x14221EF90	rage_AppShutdown	KEEP				G-001	mechanical: citing line labelled high	auto
+0x142225EC0	gameSkeleton_FindSystemData	KEEP		behaviour-verified	high	G-004	G-004 (high) shows it looking up the 56-B system record by hash at rec+36 and returning the index.	batch2
+0x142226040	fwTimer_Step	KEEP		behaviour-verified	high	L-011,Y-001,Y-002	Y-002 and Y-001 (high) show the per-instance step: clip, floor, scale and carry, then write +0/+4/+8/+0xC/+0x10/+0x14.	batch3
+0x142226130	fwTimer_Init	HEDGE	fwTimer_Init_maybe			G-009,L-011,Y-001,Y-004,Y-008	mechanical: citing line labelled medium	auto
+0x142226360	fwTimer_SetUpdateLateFlag	KEEP		behaviour-verified	high	Y-001	Y-001 (high) shows the callback is byte_147453CC0 = b, the early/late timer-update selector.	batch4
+0x1422264D0	fwTimer_Update	KEEP				F-039,L-004,L-011,L-013,Y-001,Y-002,Y-003,Y-004,Y-005,Y-006,Y-007,Y-008	mechanical: coordinator-verified: F-039	auto
+0x142226990	fwTimer_SetTokenPauseBits	KEEP		behaviour-verified	high	Y-003,Y-008	Y-003 (high for mechanics) shows it sets the pause-token level bits that fwTimer_Update derives from live tokens.	batch1
+0x1422269A0	fwTimer_ClearTokenPauseBits	KEEP		behaviour-verified	high	Y-003,Y-008	This review's decompile shows g_PauseTokenLevelBits &= ~a1, which matches Y-003's token pause-bit mechanics (high).	batch2
+0x1422269B0	PauseToken_Acquire	KEEP				Y-003,Y-008	mechanical: citing line labelled high	auto
+0x142226A50	fwTimer_RequestGamePause	KEEP				L-011,Y-003,Y-005,Y-008	mechanical: citing line labelled high	auto
+0x142226A60	fwTimer_RequestGameUnpause	KEEP				Y-003,Y-005,Y-008	mechanical: citing line labelled high	auto
+0x142226A70	fwTimer_RequestSystemPause	HEDGE	fwTimer_RequestSystemPause_maybe	behaviour-verified	medium	Y-003	Y-003 shows it sets the deferred request byte for byte_14ABBE2E1 (high mechanics) but rates "low" what that pause represents ("system/user" is a best guess).	batch3
+0x142226A80	fwTimer_ClearSystemPause	KEEP		behaviour-verified	high	Y-003,Y-008	Y-003 (high for mechanics) anchors 0x142226A50..80 as the deferred pause request/clear functions, and Y-008 left it without a _cand suffix.	batch4
+0x142226A90	TimeScale_SetUseMax	KEEP				Y-004,Y-005,Y-008	mechanical: citing line labelled high	auto
+0x142240DA0	CApp_CoreInit	HEDGE	CApp_CoreInit_maybe	behaviour-inferred	medium	L-002,G-003,G-009	It is called in CApp state 1 and creates the core singletons (L-002 high for structure), but L-002 rates the state naming medium and the CApp identity is analogy.	batch1
+0x142241FD0	App_GetTargetFrameRate	KEEP		behaviour-verified	high	Y-001	Y-001 (high for code facts) shows it returning the explicit fps at +528, else refresh/swap interval, else 30.0, and its inverse feeds fwTimer_Init.	batch2
+0x142246930	CApp_FrameBegin	KEEP		behaviour-verified	high	L-004,Y-001	L-004 (high) shows it is the frame-begin step of CApp_RunGame_Update, and Y-001 confirms it holds the early fwTimer_Update slot.	batch3
+0x142246970	CApp_FrameEnd	KEEP		behaviour-verified	high	L-004	L-004 decompile shows it is the last frame step (profiler end, frame-count increment); L-004's supersession by Y-001 concerns only the timer flag.	batch4
+0x1422A1F80	SceneGraphTask_ConstructMapEntities	KEEP		behaviour-verified	high	T-014	T-014 (high) shows graph task 0x97B93543 runs its callbacks then the T-013 entity constructor 0x1409DA140, so the task constructs map entities.	batch1
+0x1422A2C90	SceneGraphTask_BoxStreamerRequest	HEDGE	SceneGraphTask_BoxStreamerRequest_maybe	behaviour-inferred	medium	T-014,T-017	T-014 shows a ±0.1 box query of the MapData/StaticBounds extents, but 'BoxStreamer' is a RAGE analogy and T-017 says the SceneGraph prefix is descriptive.	batch2
+0x1422ADAA0	Waypoint_Clear	KEEP				F-033,M-006	mechanical: coordinator-verified: F-033	auto
+0x1422ADAF0	WaypointMgr_ClearSlot	KEEP				F-033,M-006	mechanical: coordinator-verified: F-033	auto
+0x1422E0310	Waypoint_GetBlip	HEDGE	Waypoint_GetBlip_maybe	behaviour-verified	medium	M-006	The getter (returns the route record's blip) is high, but M-006 rates "record 0 = the player's map waypoint" medium.	batch3
+0x1422E0330	Waypoint_GetBlipId	KEEP		behaviour-verified	high	M-006	M-006 (high for accessors) shows it returns blip+320 of the waypoint record.	batch4
+0x1422E0350	Waypoint_SetImpl	HEDGE	Waypoint_SetImpl_maybe	behaviour-inferred	medium	M-006,F-033	The record writes (x,y, target handle, state 2, coordinate blip) are high, but M-006 rates "record 0 = the player map waypoint" medium, resting on the toggle path and cracked event names.	batch1
+0x1422E06E0	Waypoint_Set	KEEP			behaviour-verified	high	M-006	coordinator
+0x142325620	Waypoint_ToggleAtCursor	KEEP		cracked-hash	high	M-006	M-006: it removes the waypoint if one is set, otherwise sets it, posting the cracked 'Waypoint_Remove'/'Waypoint_Set' events.	batch2
+0x142356950	PauseMenu_OnEnter_cand	KEEP-HEDGED		behaviour-inferred	medium	Y-003	Y-003 rates the token-holder roles medium; the hedge is supported by a sibling firing the confirmed hud_pausemenu hash.	batch3
+0x142356E50	PauseMenu_OnExit_cand	KEEP-HEDGED		behaviour-inferred	medium	Y-003	Y-003 rates token-holder roles medium (it releases the pause-menu token), matching the _cand suffix.	batch4
+0x142367480	Wanted_SetLevel	KEEP			behaviour-verified	high	J-003,J-011	coordinator
+0x1423679F0	Wanted_ClearForPed	KEEP				J-003,J-011	mechanical: citing line labelled high	auto
+0x14236DB70	Weather_LoadAll	KEEP		parser-hash	high	Z-004	Z-004 shows it loads every data-file record id 26 through the CContentsOfWeatherXmlFile loader (reflection name) and then id 30, i.e. all weather data.	batch1
+0x14236EEC0	Weather_LoadXmlFile	KEEP		parser-hash	high	Z-004	Z-004 (high) shows it parsing each data-file type-26 record into a CContentsOfWeatherXmlFile parser object and copying its arrays to globals.	batch2
+0x142370E70	Weather_ClearOverride	KEEP				Z-005	mechanical: citing line labelled high	auto
+0x142370EB0	Weather_StartTransition	KEEP				Z-005	mechanical: citing line labelled high	auto
+0x142370F50	Weather_UpdateSchedule	KEEP		behaviour-verified	high	Z-006,Z-005	Z-006 (high for the chain) decompile shows it evaluates the per-day dayList/weatherType/timeOfDay table each unpaused frame unless frozen.	batch3
+0x142371B40	Weather_UpdateTransition	KEEP		behaviour-verified	high	Z-005	Z-005 (high for the state machine) shows it advances the timed weather transition and completes it.	batch4
+0x142371E60	Weather_ForceNow	KEEP				Z-005	mechanical: citing line labelled high	auto
+0x1423CA960	RenderThread_Flush	KEEP		behaviour-verified	high	L-010,L-013	IDA confirms L-010: four close/kick/wait rounds on render object qword_149C3B740 plus iface vfn +0x48/+0x50; T-005's streaming-shard clear is an extra step in the same body, not a conflict.	batch1
+0x1423CEFB0	RenderThread_Entry	KEEP				G-007,L-009,R-002	mechanical: citing line labelled high	auto
+0x1423CEFE0	RenderThread_Main	KEEP				G-007,L-009,P-005,R-002	mechanical: citing line labelled high	auto
+0x1423CF210	RenderThread_Frame	KEEP		behaviour-verified	high	L-009,R-002,P-005	L-009 (high) and R-002/P-005 decode it as one iteration of the render-thread loop body, called from RenderThread_Main until the quit event.	batch2
+0x1423CF6A0	RenderThread_SyncMain	KEEP		behaviour-verified	high	L-009,F-017	L-009 (high) shows the main-to-render semaphore rendezvous, and F-017 spot-checked the same body (medium-high).	batch3
+0x1423D0F30	CMapDataContents_ConstructEntityRange	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high) shows it constructs entities for defs [begin,end); F-027 confirms rather than supersedes T-011.	batch4
+0x1423D11D0	CMapDataContents_ConstructEntitiesJob	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high) shows it is the job body registered per chunk that calls ConstructEntityRange over the entity defs.	batch1
+0x1423D1C50	CMapDataContents_ConstructAll	KEEP		behaviour-verified	high	T-011,F-027	T-011 (high), spot-checked by F-027, shows it fanning the definitions out to CreateEntity/InitEntityFromDefinition jobs; F-027's retraction is about its own wording, not T-011.	batch2
+0x142478440	grcDevice_InitClass	KEEP				P-006,P-012,R-007	mechanical: citing line labelled high	auto
+0x1424A5CF0	CPedFactory_AllocAndConstructPed	HEDGE	CPedFactory_AllocAndConstructPed_maybe	behaviour-inferred	medium	E-008,E-012	E-008 and E-012 show ped-pool allocation and model-id validation, but the CPedFactory class is GTA V analogy, and E-012 is medium.	batch3
+0x1424EF550	VehSnapshotStore_ApplyToVehicle	KEEP		behaviour-verified	high	O-007,O-006	O-007 (high for store layout) shows it looks up the record by id and applies it via sub_1457DFE60; O-009 only revises the personal-vehicle reading.	batch4
+0x1424EF5C0	VehSnapshotStore_Remove	KEEP		behaviour-verified	high	O-007,F-038	O-007 (high for store layout) shows sub_1424EF5C0(id, onlyIfTemp) removes and frees the store record; F-038 confirms the store and no entry withdraws this.	batch1
+0x1424F0CA0	VehSnapshot_Serialise	KEEP		behaviour-verified	high	O-008	O-008 (high) decodes it serialising a snapshot record's sections into the save buffer for CSavedVehicles pre-save.	batch2
+0x142516C90	CBullet_ProcessImpacts	KEEP		behaviour-verified	high	W-005	W-005 (high) dump body shows it walks each segment's probe results and queues the weapon-damage records.	batch3
+0x142526430	CWeapon_FireBullets	KEEP				F-035,W-006	mechanical: coordinator-verified: F-035	auto
+0x142578290	PathServer_ThreadMain	KEEP		behaviour-verified	high	N-002	N-002 (high for thread mechanics) shows it is the aiNavThread worker loop executing queued requests; only the CPathServer class name is medium and the name avoids it.	batch4
+0x14257C150	SpatialNav_RequestCellsAroundFocus	KEEP		behaviour-verified	high	N-004,N-005	N-004 (high) shows it converts each focus circle to 128 m sector indices and requests every cell within min(r,1024)+90.5; it is the SpatialNav request of N-005's call chain.	batch1
+0x1425975E0	TimeCycle_LoadCycleXml	KEEP		string	high	Z-007	Z-007: it opens <name>.xml and parses the 'Cycle'/'Region'/high_level_vars blocks into the keyframe slot.	batch2
+0x1425A57B0	Audio_FrameTimerTick	KEEP		string	high	Y-006	It opens a profiling scope named "audioFrameTimer", and Y-006 (high) decodes its sample-derived clock.	batch3
+0x14265D960	CEntity_SetPosition_base	KEEP				D-001,D-003,X-005	mechanical: citing line labelled high	auto
+0x1426AB1F0	CEventGroup_AddAndNotify	KEEP		behaviour-verified	high	V-007	V-007 (high) shows the event-group vtable Add slot jumps to it and it adds and notifies listeners.	batch4
+0x1426AB300	CEventGroup_AddInternal	KEEP		behaviour-verified	high	V-007	V-007 (high that these are CEventGroup singletons) shows it inserts into the 32-slot queue, clones events and evicts by priority.	batch1
+0x1426D22A0	DamageResp_Process	KEEP		behaviour-verified	medium-high	A-042	A-042 (medium-high) shows it as the single per-hit health-response routine computing loss, the fatal/injury decision and the call to DamageResp_ApplyHealth.	batch2
+0x14275FF10	FocusEntityMgr_SetEntity	KEEP		behaviour-verified	high	M-002	M-002 (high for modes) shows it writes mode 1 plus the entity handle; the CFocusEntityMgr name comes from the confirmed skeleton hash.	batch3
+0x14275FF60	FocusEntityMgr_SetPosAndVel	KEEP		behaviour-verified	high	M-002	M-002 (high for modes) shows it writes focus mode 2 with position and velocity; the manager name comes from the adjacent skeleton hash and is corroborated by the focus behaviour.	batch4
+0x14288EEE0	CSavedVehicles_PreSave	KEEP		parser-hash	high	O-008	Slot 1 of save-block vtable 0x1462FBAA0, whose slot 8 returns the parser type joaat_cs("CSavedVehicles")=0x164AF43F; the body serialises snapshot records (O-008 high).	batch1
+0x14288F130	CSavedVehicles_PostLoad	KEEP		parser-hash	high	O-008	O-008: this is slot [2] (post-load) of the save-block vtable whose parser type is joaat_cs('CSavedVehicles')=0x164AF43F, and it rebuilds the store from the loaded elements.	batch2
+0x14288F2D0	CSaveGarages_PreSave	KEEP		parser-hash	high	O-008,O-005	It is slot 1 of the save-block vtable whose slot 8 returns the CSaveGarages parser type (O-008 high), and its body stores garage vehicles before saving.	batch3
+0x14288F760	CSaveGarages_PostLoad	KEEP		parser-hash	high	O-008	O-008 (high) shows it is slot [2] (post-load) of the save block whose parser type is CSaveGarages.	batch4
+0x14289D460	SaveOpPause_Release_cand	KEEP				Y-004,Y-005,Y-008	mechanical: citing line labelled high	auto
+0x1428BB3F0	SaveOpPause_Update_cand	KEEP-HEDGED				Y-005,Y-008	mechanical: citing line labelled medium	auto
+0x1428BB490	SaveOpPause_Acquire_cand	KEEP-HEDGED				Y-003,Y-005,Y-008	mechanical: citing line labelled medium	auto
+0x1428C9460	fiDeviceDirectStorage_CreateQueue	KEEP		string	high	T-015	It calls the DStorage factory CreateStatusArray/CreateQueue with the in-binary name string "fiDeviceDirectStorage" (T-015 decompile).	batch1
+0x142940CD0	Garages_StoreAllScriptGarages	KEEP		behaviour-verified	high	O-005,O-008	O-005 (high for the store path) shows it storing vehicles for every type-3 garage with flag 0x20 and state!=0, called from CSaveGarages pre-save.	batch2
+0x142940D90	Garage_StoreVehiclesInSlots	KEEP		behaviour-verified	high	O-005,O-003	O-005 (high) shows it stores the two nearest in-garage vehicles into the slot pair and optionally deletes them.	batch3
+0x1429410A0	Garage_IsVehicleInsideAndPermitted	KEEP		behaviour-verified	high	O-004	O-004 decompile shows box containment, owner check and the permitted vehicle-type bitmask test.	batch4
+0x1429415D0	Garage_Update	KEEP		behaviour-verified	high	O-003	O-003 (high for dispatch) shows the per-frame loop calls it for every garage, and it updates the player-inside flag and dispatches on garage type.	batch1
+0x1429416D0	Garage_UpdateScriptGarage	KEEP		behaviour-verified	high	O-003	O-003 (high for the type-3 dispatch and the store-on-leave transition) shows the per-frame update for the type-3 (script-slot) garage.	batch2
+0x142943750	Garage_GetOrCreateMPData	KEEP		behaviour-verified	high	O-002	It is called only for isMPGarage items (O-002; O-010 corrects only unrelated wording), and a lookup confirms it returns garage+56 or allocates and initialises a 32-B side struct.	batch3
+0x1429437C0	Garages_AddGarage	KEEP				O-002,O-005,O-010	mechanical: citing line labelled high	auto
+0x142943EF0	Garages_Update	KEEP		behaviour-verified	high	O-003	O-003 (high for dispatch) shows it is the per-frame garage update over all garages.	batch4
+0x1429440B0	Garages_FindByNameHash	KEEP		behaviour-verified	high	O-002,O-010	O-002 (high for +68) shows it scans the garage array for +68 == nameHash and returns the index or -1; O-010 corrects unrelated wording only.	batch1
+0x1429440F0	Garages_FindByScriptSlot	KEEP		behaviour-verified	high	O-002,O-010	O-002 shows it returning the index of the type-3 garage whose +91==slot; O-010 corrects only unrelated wording.	batch2
+0x142947720	PathRequest_SubmitDefault_maybe	KEEP				N-005	mechanical: citing line labelled high	auto
+0x1429CE0D0	CEventGroup_GetEventAtIndex	KEEP		behaviour-verified	high	V-007	V-007 (high) shows a switch on groupType to the event-group singletons that returns the event pointer of activeIdx[i].	batch3
+0x1429D1780	GtaThread_Update	KEEP		behaviour-verified	high	S-005	S-005 shows it is vtable slot 3 (Update) of the thread class; S-006 is superseded but S-005 is not.	batch4
+0x1429DEA20	scrThread_StartNewScript	HEDGE	scrThread_StartNewScript_maybe	behaviour-inferred	medium	S-004,S-003	IDA shows a wrapper that calls scrThread_CreateThread and then registers and notifies the new thread, so a start-script role fits; the scrThread::StartNewScript name is S-004's medium analogy.	batch1
+0x142A56E30	fwuiBlip_PushStyle	HEDGE	fwuiBlip_PushStyle_maybe			M-005	mechanical: citing line labelled high | consistency: fwui blip class name is medium (M-003)	auto+family
+0x142A57580	fwuiBlip_ApplyStyleOrDefer	HEDGE	fwuiBlip_ApplyStyleOrDefer_maybe	behaviour-verified	high	M-005,M-003	M-005 (high) decompile: it posts a deferred style command when blip+331!=1, otherwise looks up the style and applies it. | consistency: fwui blip class name is medium (M-003)	batch2+family
+0x142A58430	fwuiBlip_ctor	HEDGE	fwuiBlip_ctor_maybe	behaviour-verified	medium	M-003	The constructor body is high, but M-003 explicitly rates the fwuiBlip name medium.	batch3
+0x142A584E0	fwuiBlip_BaseInit	HEDGE	fwuiBlip_BaseInit_maybe	behaviour-verified	medium	M-003	Init body is decompiled (high) but M-003 rates the fwuiBlip class name medium.	batch4
+0x142B83BC0	Ped_ChangeHealth	KEEP				A-041,A-051	mechanical: entry uniformly high	auto
+0x142D0E880	GameplayMarkerMgr_Create	HEDGE	GameplayMarkerMgr_Create_maybe	cracked-hash	medium	M-008	The create API is high, but M-008 rates the name medium: skeleton hash 0x7C23DF44 has two cracks (plausible CgAmePlayMarkerManager vs EDUPInterface).	batch1
+0x142D0EBB0	GameplayMarkerMgr_Remove	HEDGE	GameplayMarkerMgr_Remove_maybe	cracked-hash	medium	M-008	The remove-by-id API is high in M-008, but the manager name rests on one of two conflicting cracks of 0x7C23DF44, which M-008 itself rates medium.	batch2
+0x142D0F010	GameplayMarkerMgr_Update	RENAME-TO	GameplayMarkerMgr_UpdateMarker_maybe	behaviour-verified	medium	M-008	M-008 shows this updates one marker by id (mgr, id, desc), while the per-frame pass is sub_142D0F170; the manager name rests on a two-way crack rated medium.	batch3
+0x142D0F170	GameplayMarkerMgr_UpdateAll	HEDGE	GameplayMarkerMgr_UpdateAll_maybe	cracked-hash	medium	M-008	The per-frame pass is high but M-008 rates the manager name medium because skeleton hash 0x7C23DF44 has two competing cracks.	batch4
+0x142D13E40	GameplayMarkerDesc_ctor	HEDGE	GameplayMarkerDesc_ctor_maybe	cracked-hash	medium	M-008	The descriptor ctor layout is high, but the GameplayMarker name has the same medium two-crack basis as the manager (M-008).	batch1
+0x142D13F00	GameplayMarkerContent_ctor	HEDGE	GameplayMarkerContent_ctor_maybe	cracked-hash	medium	M-008	M-008 decodes the 352-B content ctor (vtable off_146354200), but the GameplayMarker naming is medium (conflicting crack of 0x7C23DF44).	batch2
+0x142DB10B0	StaminaComponent_Update	KEEP		behaviour-verified	high	A-003,A-005	A-003 (high) shows the per-game-time-change stamina component update driven by the component-batch loops.	batch3
+0x142DC1550	Wanted_ResetAll	KEEP		behaviour-verified	high	J-003	J-003 (high for mechanics) shows it zeroes points, clears crime lists and resets timers.	batch4
+0x142DC30C0	Wanted_ReportCrime	HEDGE	Wanted_ReportCrime_maybe			J-003,J-005,J-011	mechanical: citing line labelled medium	auto
+0x142DCA370	Witness_ProcessReportsJob	KEEP		behaviour-verified	high	J-009	J-009 is high that this deferred job walks the witness component's remembered crimes and reports each one via sub_145BDC030 -> sub_141DD7160.	batch1
+0x1430136E0	CClock_Init	KEEP		cracked-hash	high	Z-001,H-003	The skeleton init for hash 0x54F8BB2C=CClock (H-003 confirmed) writes the clock statics (Z-001).	batch2
+0x1430138D0	CClock_SetMsPerGameMinute	KEEP				Z-003	mechanical: citing line labelled high	auto
+0x143013920	j_CClock_SetTime	KEEP				F-032,Z-001,Z-003	mechanical: coordinator-verified: F-032	auto
+0x143013930	CClock_AddTime	KEEP		behaviour-verified	high	Z-003	Z-003 (high for setter semantics) shows AddTime(h,m,s) adds to the clock, re-phases F0 and notifies.	batch3
+0x143013AE0	CClock_SetDate	KEEP		behaviour-verified	high	Z-003,Z-001	Z-003 (high for setter semantics) shows it validates and writes day/month/year; Z-001 shows the save PostLoad calls it with the date.	batch4
+0x143025E70	HealthSeg_TickRegen	KEEP		behaviour-verified	high	A-048,A-049	A-048 (high) shows it adds rate*mult*dt to a health segment, gated per segment, and A-049 shows it is reached from the ped handler's regen slot.	batch1
+0x143195630	Entity_GetVelocityByHandle	KEEP				D-011,D-016,C-006	mechanical: citing line labelled high	auto
+0x143307B70	StatMap_GetInt64	KEEP		behaviour-verified	high	A-024	A-024 (high) lists it as the typed getter that reads int64 at +0x70.	batch2
+0x143307BC0	StatMap_GetU16	KEEP		behaviour-verified	high	A-024	The A-024 (high) getter table shows a u16 read at +0x90.	batch3
+0x143308310	StatMap_GetString	KEEP		behaviour-verified	high	A-024	A-024 (high) lists it as the string getter on the stat map (UNKNOWN if missing).	batch4
+0x14330F2D0	StatMgr_IncrementOne	KEEP		behaviour-verified	high	A-025,A-023	A-025 shows the per-stat body of the increment path (read by storage class, saturating add, write, notify), so the name holds; "One" means one stat, not +1.	batch1
+0x143324C90	StatMgr_SetU16	HEDGE	StatMgr_SetU16_maybe	behaviour-inferred	medium	A-025,A-028	A-028 says the U16 setter name follows the A-023 storage enum (medium).	batch2
+0x143324D50	StatMgr_SetU8	HEDGE	StatMgr_SetU8_maybe	behaviour-inferred	medium	A-025,A-028	A-028 states the U32/U64/U16/U8 setter names follow the A-023 storage enum at medium confidence.	batch3
+0x143324DE0	StatMgr_SetInt64	HEDGE	StatMgr_SetInt64_maybe	behaviour-inferred	medium	A-025,A-028	The write chain is high but the type label (storage enum 9 = int64, signed) follows A-023's enum, which A-028 rates medium.	batch4
+0x143324E70	StatMgr_SetString	HEDGE	StatMgr_SetString_maybe			A-023,A-025,A-028	mechanical: citing line labelled medium	auto
+0x143328E20	CStatsMgr_SkelShutdown	KEEP		cracked-hash	high	A-020,H-003	It is the function passed to the gameSkeleton shutdown registration for hash 0xFE7A308B = CStatsMgr (H-003 confirmed), and it destroys g_StatsMgr at level 1 (A-020 high).	batch1
+0x14333C930	CPickupRewardMoneyFixed_Apply	KEEP		parser-hash	high	A-027	A-027: slot 2 of the reflected CPickupRewardMoneyFixed vtable (slot 0 returns its type descriptor) applies Money to the player's inventory or the NPC cash u16.	batch2
+0x1437EACC0	BlipComponent_CreateBlip	KEEP		behaviour-verified	high	M-007	M-007 (high) shows it builds the blip source from the entity and calls fwuiBlipMgr_CreateBlip with the key's style.	batch3
+0x14390B4A0	CPhysics_Init_Case2	KEEP		cracked-hash	high	Q-012,X-003	Q-012 and X-003 disassembly show it is the case-2 body of the CPhysics skeleton init that creates the phLevel and simulator; Q-012 only corrects Q-007's cap wording.	batch4
+0x14390DF70	CPhysics_Update	KEEP		behaviour-verified	high	X-003	X-003 (high) traces CScene -> sub_142671D70 -> this function, which performs the one physics simulator step per frame with the game dt.	batch1
+0x143A6C810	PathServer_Init	HEDGE	PathServer_Init_maybe	behaviour-inferred	medium	N-002	The init behaviour (18 request pools, scheduler) is high, but N-002 rates the path-server naming medium ('no string names the class').	batch2
+0x143A81300	NavMesh_FindClosestLoaded	KEEP		behaviour-verified	high	N-004,N-001	N-004 shows it returns the closest loaded navmesh by XY distance to its bounds centre (128 candidates at most).	batch3
+0x143A89380	PathServer_MainThreadUpdate_Results	HEDGE	PathServer_MainThreadUpdate_Results_maybe	behaviour-inferred	medium	N-005	N-005 is high for its callees (route-slot consumer, housekeeping) but only medium that the node runs on the main/world-update side, which the name asserts.	batch4
+0x143A893D0	ScriptRoute_ProcessSlots	HEDGE	ScriptRoute_ProcessSlots_maybe	behaviour-inferred	medium	N-005,N-007	The 8-slot route consumer is high, but N-007 rates the "script-facing" part medium (handler shape only, no native registration traced).	batch1
+0x143A8DEF0	ScriptRoute_Request	KEEP				F-036,N-007	mechanical: coordinator-verified: F-036	auto
+0x143A8E480	ScriptRoute_Cancel	HEDGE	ScriptRoute_Cancel_maybe	behaviour-inferred	medium	N-007	The cancel semantics are high in N-007, but the 'Script' attribution is medium (native handlers identified by shape only).	batch2
+0x143A91810	j_ScriptRoute_Cancel	RENAME-TO	j_ScriptRoute_Cancel_maybe	behaviour-verified	medium	N-007	It is a verified thunk to ScriptRoute_Cancel; cancelling is high, but N-007 rates the "script-facing" part of the service medium (shape-based), so it follows its target's hedge. | thunk follows target	batch3+thunk
+0x143BA4E60	Damage_ApplyModifierChain	HEDGE	Damage_ApplyModifierChain_maybe			A-043,A-044,A-051	mechanical: entry uniformly medium	auto
+0x143CDD800	j_CClock_SetMsPerGameMinute	KEEP				Z-003	mechanical: citing line labelled high	auto
+0x143CDE6F0	j_CClock_SetDate	KEEP		behaviour-verified	high	Z-003	Thunk of CClock_SetDate; inherits its KEEP.	batch4
+0x143CE1A80	j_camGetRenderedNearClip	RENAME-TO	j_camGetRenderedNearClip_maybe	behaviour-inferred	medium	R-008	A thunk inherits camGetRenderedNearClip's verdict; R-008 rates the near-clip label for +0x54 medium (field order plus clamps). | thunk follows target	batch1+thunk
+0x143CE1A90	j_camGetRenderedFov	KEEP		behaviour-verified	high	F-015,R-008	A thunk to camGetRenderedFov, which F-015 (high) verifies returns g_camRenderedFrame+0x50 (vertical FOV, R-008).	batch2
+0x143CE1AA0	j_camGetRenderedFarClip	RENAME-TO	j_camGetRenderedFarClip_maybe	behaviour-inferred	medium	R-008	It is a thunk that inherits camGetRenderedFarClip's medium far-clip naming. | thunk follows target	batch3+thunk
+0x143CEB050	j_CClock_AddTime	KEEP		behaviour-verified	high	Z-003	Verified jmp to CClock_AddTime, which Z-003 (high for setter semantics) documents; inherits that verdict.	batch4
+0x143DDC150	camGetRenderedNearClip	HEDGE	camGetRenderedNearClip_maybe	behaviour-inferred	medium	R-008	It returns float +0x54 of g_camRenderedFrame; R-008 says the near/far clip names follow field order and R-005 clamps at medium confidence.	batch1
+0x143DE0E20	scrThread_KillAllThreads	HEDGE	scrThread_KillAllThreads_maybe	behaviour-inferred	medium	S-004(comment)	No ledger entry cites it. This review's decompile shows it looping over sm_Threads (qword_149DF7858/word_149DF7860), calling vfn+80 on threads with id+840!=0 until none remain, which is consistent with kill-all but not logged.	batch2
+0x143DE1F10	scrVM_CallMethod	KEEP		behaviour-verified	high	Q-002,Q-001	Q-002 (high) decompiles the call path into the VM, and Q-001 (high) confirms the interpreter is entered only from it.	batch3
+0x143DE2250	scrVM_CallNativeById	KEEP		behaviour-verified	high	Q-002,K-015	Q-002 (high) shows the methodId & 0x80000000 branch calls it, and K-015 ties opcode 367 NATIVE to it; the Q-002 supersession flag is spurious.	batch4
+0x143DE2540	j_scrVM_Interpret	KEEP				F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012	mechanical: citing line labelled high	auto
+0x143DE2550	scrVM_Interpret	KEEP				F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012	mechanical: citing line labelled high	auto
+0x143DEC030	scrThread_CreateThread	HEDGE	scrThread_CreateThread_maybe	behaviour-inferred	medium	S-004	S-004 is high for the thread-array structure this function fills but explicitly medium for the names (scrThread::StartNewScript/CreateThread analogy).	batch1
+0x143DEC110	scrThread_UpdateAllThreads	KEEP		behaviour-verified	medium-high	S-005,Q-008	S-005 (medium-high) and Q-008 trace it from CTheScripts to per-thread scrVM_CallMethod/Interpret; the Q-002 'supersession' (Q-001) does not touch this.	batch2
+0x143E53E60	CMapDataContents_ActivateEntitySet	KEEP		behaviour-verified	high	T-016	T-016 (high) shows (contents, setHash, activate) instantiates entity-set entities through the map-data construct path.	batch3
+0x143E906E0	scrHandler_SetGamePaused_cand	KEEP-HEDGED		behaviour-inferred	medium	Y-005	Y-005 is high for the body but medium that it is the script SET_GAME_PAUSED equivalent, matching _cand.	batch4
+0x143E91720	scrHandler_SetTimeScale_cand	KEEP-HEDGED		behaviour-inferred	medium	Y-005,Y-008	The handler body is high, but Y-005 rates the SET_TIME_SCALE identity medium (shape only); the existing _cand suffix matches.	batch1
+0x143E957B0	TimeScale_SetScriptSlot	KEEP				Y-004,Y-005,Y-008	mechanical: citing line labelled high	auto
+0x143E960B0	j_j_Wanted_SetMaxPoints	KEEP		behaviour-verified	high	J-002	A thunk chain to Wanted_SetMaxPoints 0x14599C200, which J-002 decompiles as setting g_WantedMaxPoints and the derived max level.	batch2
+0x143E96360	Game_SetPausedByScript	KEEP		behaviour-verified	high	Y-005,Y-003	Y-005 (high for the body) shows it requests game pause or unpause and holds or releases every other script thread except the caller's.	batch3
+0x1441A4140	camCopyRenderedFrameTo	KEEP		behaviour-verified	high	R-008	R-008 (high) shows it calls camFrame_CopyValidated(a1+32, &g_camRenderedFrame).	batch4
+0x14444D390	phSimulator_Init	KEEP		behaviour-verified	high	X-003	X-003 shows CPhysics init allocates the 0x22F20-B simulator and calls this with its config (MaxRopeConstraints etc.) before storing qword_1490905C0, which is the per-frame-stepped simulator (high).	batch1
+0x14444E0B0	phSimulator_InitWorkerCount	KEEP		behaviour-verified	high	X-003	X-003 shows it setting the simulator worker job count dword_149FD6AA8=8 during simulator creation.	batch2
+0x14444E0E0	phSimulator_CollideJobs	HEDGE	phSimulator_CollideJobs_maybe	behaviour-inferred	medium	X-003	X-003 places it on the collide leg of the single per-frame sim step, but rates the integrate/collide/solve phase names medium (behavioural).	batch3
+0x144487E50	j_FocusEntityMgr_Clear	KEEP		behaviour-verified	high	M-002	Verified jmp to FocusEntityMgr_Clear (writes focus mode 0); inherits its KEEP.	batch4
+0x144696C20	Ped_ApplyScriptedDamage	HEDGE	Ped_ApplyScriptedDamage_maybe	behaviour-inferred	medium	A-047,A-049	A-047 rates it medium: it is a generic funnel for non-projectile damage (drain, script, environment), and "scripted" is only one candidate source.	batch1
+0x144896800	phMaterial_LoadText	KEEP		string	high	X-006	X-006 (high): it parses the 'elasticity:'/'friction:'/'springconstant:'/'springdamping:'/'rollingfriction:' keys into the material record.	batch2
+0x1448968E0	phMaterial_SaveText	KEEP		string	high	X-006	X-006 shows the writer emits the "elasticity:", "friction:", "springconstant:" and similar keys from in-binary strings at vtable slot +0x10 of the material class.	batch3
+0x1449A7360	VehicleEngine_GetA4OverA8Ratio	HEDGE	VehicleEngine_GetA4OverA8Ratio_maybe			C-008,C-009	mechanical: entry uniformly low	auto
+0x144BB7F60	PedHealthHandler_UpdateDrain	KEEP		behaviour-verified	high	A-049	A-049 (medium-high) decompile shows slot 20 applies rate*dt health damage through Ped_ApplyScriptedDamage, which is what "drain" says.	batch4
+0x144BBD820	PedHealth_ApplyDeltaClamped	KEEP				A-002,A-041,A-051	mechanical: entry uniformly high	auto
+0x144BE6820	ScriptRoute_GetStatus	HEDGE	ScriptRoute_GetStatus_maybe			N-007	mechanical: citing line labelled high | consistency: script-facing role of the route API is medium (N-007)	auto+family
+0x144BE6840	ScriptRoute_GetFlags	HEDGE	ScriptRoute_GetFlags_maybe	behaviour-inferred	medium	N-007	The flags accessor (bit0/bit1 from path result flags) is high, but N-007 rates the "script" identity of these handlers medium (shape only).	batch1
+0x144BE6860	ScriptRoute_Succeeded	HEDGE	ScriptRoute_Succeeded_maybe	behaviour-inferred	medium	N-007	The result==0 query is high in N-007, but the script-native attribution behind 'Script' is medium (shape-based).	batch2
+0x144BE6880	ScriptRoute_GetPoint	HEDGE	ScriptRoute_GetPoint_maybe	behaviour-verified	medium	N-007	Returning point i of route id is high, but N-007 rates the script-native nature of the service medium and its native names low.	batch3
+0x144BE68B0	ScriptRoute_GetPointCount	HEDGE	ScriptRoute_GetPointCount_maybe	behaviour-verified	high	N-007	N-007 (high for API semantics) shows it returns the point count of a route slot; "ScriptRoute" names the service, not a claimed native. | consistency: script-facing role of the route API is medium (N-007)	batch4+family
+0x144D9EDA0	strStreamingEngine_Get	KEEP		behaviour-verified	high	F-020,T-005,T-013	Coordinator check F-020 (high) shows it returns qword_14764B240, the sharded streaming engine.	batch1
+0x144DA24A0	fwAssetStore_GetSlot	KEEP		behaviour-verified	high	G-008,T-003,S-003	G-008 decodes the idx&0x3FFFFF used-bitmap slot access, and T-003 (high for slot 13) uses it as the store slot getter.	batch2
+0x144DA40E0	sysTaskPool_Submit	KEEP		behaviour-verified	high	G-007	G-007 shows it submits a task array to the pool qword_1471BFD00[task->hdr[+11]].	batch3
+0x144DA6540	Ped_GetPlayerComponent	KEEP		behaviour-verified	high	D-012	D-012 is high that the player record is ped component slot 51; its supersession by J-001 concerns only the then-unresolved wanted field.	batch4
+0x144DAA2E0	sysTimer_InitQpcFrequency	KEEP		behaviour-verified	high	Y-006	Y-006 (high) shows it lazily stores 1/freq, 1000/freq, 1e6/freq and 1e9/freq QPC conversion factors.	batch1
+0x144DB6390	TransportSeats_GetPedInSeat	KEEP		behaviour-verified	high	F-026,D-010	F-026 (high, coordinator spot check) confirms D-010: it checks seat<=15, validates the seat handle against g_PedPool and returns CPed*; D-016's correction concerns a header claim only.	batch2
+0x144DB7B80	Entity_GetDamageComponent	KEEP				F-037,D-008,D-009,A-001,A-040,C-002	mechanical: coordinator-verified: F-037	auto
+0x144DC1E80	Vehicle_GetOccupantComponent	KEEP		cracked-hash	high	D-010,C-001,D-005	The slot-34 name is a plausible crack corroborated by alphabetical slot order (D-005) and by D-010's seat-state array behaviour.	batch3
+0x144DC3FB0	j_fwEntity_GetFromHandle_0	KEEP		behaviour-verified	high	F-013,E-011	No ledger citation, but IDA shows a bare jmp fwEntity_GetFromHandle (T2-high, F-013); _0 disambiguates it from j_fwEntity_GetFromHandle 0x14040EC50, and both are justified.	batch4
+0x144DD7540	Ped_GetTransportUserComponent	KEEP		cracked-hash	high	D-010,F-026,D-005	It is the typed ped-map slot-71 accessor (D-010); the plausible crack is corroborated by alphabetical slot order (D-005) and by the vehicle pointer at +0x898 that F-026 (high) confirms.	batch1
+0x144E24670	Vehicle_GetDrivingComponent	HEDGE	Vehicle_GetDrivingComponent_maybe	cracked-hash	medium	C-001,C-009	C-001 is high for the slot mechanism, but the component class name 'inherits D-005's plausible crack confidence' and no behaviour corroborates 'Driving'.	batch2
+0x144E2AFA0	Vehicle_GetSuspensionComponent	HEDGE	Vehicle_GetSuspensionComponent_maybe	cracked-hash	medium	C-001,D-005	Only the slot-43 "plausible" crack plus alphabetical order supports the name (C-001 says names inherit plausible confidence); no field behaviour corroborates it.	batch3
+0x144E40A00	Comp46_GetVelocity	KEEP		behaviour-verified	high	D-011,C-006	D-011 (high) shows it is the engine entity-velocity getter used by the script native; the name avoids the medium CPhysics label.	batch4
+0x144E4F490	j_j_strStreaming_FindInfo	KEEP		behaviour-verified	high	F-020,T-005	IDA shows a lone jmp to j_strStreaming_FindInfo, and F-020 (high) confirms the find-info role of the T-005 find function.	batch1
+0x144E4F4A0	j_strStreaming_FindInfo	KEEP		behaviour-verified	high	F-020,T-005	A thunk to strStreaming_FindInfo, whose sharded info lookup F-020 (high, coordinator) confirms.	batch2
+0x144E4F4F0	strStreaming_FindInfo	KEEP		behaviour-verified	high	T-005,F-020	T-005 identifies it as the sharded entry find, and F-020 (high) confirms it in the request path.	batch3
+0x144E7DA80	Entity_GetHealthComponent	KEEP		behaviour-verified	high	D-008,F-022	D-008 and F-022 (high, coordinator) show callers read health cur/max from this component; the crack is corroborated by that use.	batch4
+0x144E91B90	RoadNet_RequestRegionsAround	KEEP		behaviour-verified	high	N-006	N-006 shows it requests road regions within 1.5*r of (x,y) with priorities and per-region tracking (high).	batch1
+0x144E91D50	RoadNet_RegionXFromWorldX	KEEP		behaviour-verified	high	N-006	N-006 (high): clamp((int)(x/512+30),0,59), with the constants verified.	batch2
+0x144E91D80	RoadNet_RegionYFromWorldY	KEEP		behaviour-verified	high	N-006	N-006 (high for the grid) shows clamp((int)(y/512+40),0,79); "RoadNet" is a descriptive stem, not the uncorroborated CRoadNetwork crack.	batch3
+0x144E929D0	fwArchetypeManager_GetArchetype	HEDGE	fwArchetypeManager_GetArchetype_maybe			E-012,D-002,D-006,D-013,T-010,T-012	mechanical: citing line labelled medium	auto
+0x144EACC70	j_rage_AppFrame	KEEP				G-001,G-002,L-001	mechanical: citing line labelled high	auto
+0x144EACC80	rage_AppFrame	KEEP				G-001,G-002,L-001	mechanical: citing line labelled high	auto
+0x144EB3780	Entity_GetTransportComponent	KEEP		behaviour-verified	high	D-010	D-010 (high) shows it resolves shared component 63 holding the seat table, which corroborates the CTransportComponent crack.	batch4
+0x144EC2D10	Vehicle_GetControlComponent	HEDGE	Vehicle_GetControlComponent_maybe	cracked-hash	high	C-001,D-005	The slot-12 accessor mechanism is high, and the plausible CVehicleControlComponent crack is corroborated by the alphabetical slot order (D-005/C-001); no later entry contradicts it. | consistency: vehicle component class names inherit D-005 plausible crack (C-001)	batch1+family
+0x144EDA820	Ped_GetGameplayComponent	HEDGE	Ped_GetGameplayComponent_maybe	cracked-hash	medium	A-027,D-005	The typed ped-map slot-32 accessor is verified, but 'CPedGameplayComponent' is a D-005 plausible crack, and the cash u16 at +0x54 does not corroborate the class name.	batch2
+0x144EF6280	Ped_GetScriptDataComponent	HEDGE	Ped_GetScriptDataComponent_maybe	cracked-hash	medium	A-003,D-005	The slot-64 class name is a D-005 plausible crack (names medium), and the "script-set flag" reading of its fields is itself a guess in A-003.	batch3
+0x144F0EB80	NavMesh_GetByIndex	KEEP				N-004	mechanical: citing line labelled high	auto
+0x144F0EBB0	NavMeshStore_GetByIndex	KEEP				N-001,N-004	mechanical: citing line labelled high	auto
+0x144F15270	fwEntity_ctor	KEEP		behaviour-verified	high	E-009	E-009 (high) decompile shows it writes the type byte at +0x30 and the self-handle at +0x9C from the type pool.	batch4
+0x144F1BF10	Vehicle_GetDoorComponent	HEDGE	Vehicle_GetDoorComponent_maybe	cracked-hash	high	C-001,D-005	The slot-15 accessor is high, and the plausible CVehicleDoorComponent crack is corroborated by the alphabetical slot order (D-005/C-001). | consistency: vehicle component class names inherit D-005 plausible crack (C-001)	batch1+family
+0x144F2B0E0	camGetRenderedPosition	KEEP		behaviour-verified	high	F-015,R-008	F-015 (high, coordinator) verifies it decodes g_camRenderedFrame+0x30 with the 32 m sector offsets; the D-003 'supersession' (D-015) is unrelated.	batch2
+0x144F61F00	scrThread_GetActiveThreadId	KEEP		behaviour-verified	high	S-004,Q-002	A lookup confirms it reads TLS ctx(+0x1478)->+8 thread's +840 (m_ThreadId per S-004), and Q-002 (high) independently identifies TLS+0x1478 as the VM context.	batch3
+0x144F61F30	scrThread_GetThreadById	KEEP		behaviour-verified	high	S-004	S-004 (high for structure) shows a locked hash-table lookup from thread id to thread pointer.	batch4
+0x144F68B80	Ped_GetWantedComponent	KEEP		behaviour-verified	high	D-012,J-001,J-011	It is the ped slot-74 accessor (D-012); J-001 (high) shows this component holds the star level at +0x5F2C and supersedes only D-012's "unresolved field" note.	batch1
+0x144F7B6A0	fwTimer_IsPausedByToken	KEEP		behaviour-verified	high	Y-003,Y-002	Y-003 (high for mechanics) shows it as the token pause source, OR'ed with the two pause bytes in every pause test.	batch2
+0x144F8C5B0	j_FocusEntityMgr_GetPosition	KEEP		behaviour-verified	high	M-002	It is a verified thunk to FocusEntityMgr_GetPosition; M-002 is high for the focus modes and position.	batch3
+0x144F8C5C0	FocusEntityMgr_GetPosition	KEEP		behaviour-verified	high	M-002,T-014	M-002 (high) shows it returns the decoded focus entity position or the explicit mode-2 position.	batch4
+0x144F8C620	FocusEntityMgr_GetEntity	KEEP				M-002	mechanical: citing line labelled high	auto
+0x144FAB4B0	sysThreadType_Set	KEEP		behaviour-verified	high	G-007,R-002,P-004	It ORs a thread-type bit into TLS+4824 and is called by every thread entry with its type (G-007; R-002 and P-004 corroborate types 2 and 16).	batch1
+0x144FD0130	RoadNet_ForEachNodeInAABB	KEEP		behaviour-verified	high	N-006	N-006: it walks every node inside the query AABB (+16 min, +32 max) and calls query+0(node, user).	batch2
+0x144FE37F0	Vehicle_GetHandlingDataComponent	KEEP		cracked-hash	high	C-003,C-001	The slot-23 crack is corroborated by alphabetical order and by C-003 (high) showing the component is a map of handling parser sub-types.	batch3
+0x144FE39F0	Vehicle_GetTaskComponent	HEDGE	Vehicle_GetTaskComponent_maybe	cracked-hash	medium	C-001,D-005	Slot-44 accessor mechanism is high but C-001 says names inherit D-005's "plausible" crack confidence, and no use corroborates "Task".	batch4
+0x145049640	Entity_GetDamageComponent2	KEEP		behaviour-verified	high	A-040	A-040 (high for structure) shows it is identical to Entity_GetDamageComponent 0x144DB7B80 (shared component 21); the _2 suffix disambiguates the duplicate.	batch1
+0x14504FD60	Ped_GetSpecialAbilityComponent	KEEP				A-004	mechanical: citing line labelled high	auto
+0x145056860	Vehicle_GetDrivetrainComponent	HEDGE	Vehicle_GetDrivetrainComponent_maybe	cracked-hash	medium	C-001,C-009	As for slot 17: the slot-16 class name is a plausible crack with only alphabetical-order corroboration (C-001 names inherit D-005 confidence).	batch2
+0x1450572A0	Vehicle_GetEngineComponent	HEDGE	Vehicle_GetEngineComponent_maybe	cracked-hash	medium	C-001,C-008	Only the slot-18 plausible crack plus alphabetical order supports it, and C-008's field observations are low and do not corroborate "engine".	batch3
+0x145057780	Vehicle_GetFlightModelComponent	HEDGE	Vehicle_GetFlightModelComponent_maybe	cracked-hash	medium	C-001,D-005	Slot-20 accessor is high but the component name is a plausible crack only (C-001), with no corroborating use.	batch4
+0x145059F80	StatMap_GetStorageClass	KEEP		behaviour-verified	high	A-023	A-023 (high for slot roles) shows it returns the stat's storage class via vfn +0xD8 (the StatMap_ prefix loosely covers a per-stat call).	batch1
+0x145059FD0	j_StatMap_Find	KEEP		behaviour-verified	high	A-022	A-022 (high) states it is the thunk of StatMap_Find 0x145059FE0, the SwissTable lookup in the stat dictionary.	batch2
+0x145059FE0	StatMap_Find	KEEP		behaviour-verified	high	A-022	A-022 (high) shows a SwissTable find over the stat dictionary keyed by the hashed triple.	batch3
+0x1450AAFB0	CWeapon_IsInfiniteAmmo	KEEP		behaviour-verified	high	W-007	W-007 decompile lists the infinite-clip/ammo-set conditions it tests.	batch4
+0x1450BB780	Entity_GetComponent46	HEDGE	Entity_GetComponent46_maybe			D-011,D-016,O-006	mechanical: citing line labelled low	auto
+0x1450CEF40	fwConfig_GetSizeOfPool	KEEP				E-002,E-015,D-014,V-006,Q-012,H-001,C-003,W-002,W-009,M-003,M-007,M-008,M-009,J-006	mechanical: citing line labelled high	auto
+0x1450DBE50	Ped_GetStaminaComponent	HEDGE	Ped_GetStaminaComponent_maybe			A-003	mechanical: citing line labelled medium	auto
+0x1450FB340	fwEntity_GetFromHandle	KEEP				F-013,E-011,Q-005	mechanical: citing line labelled high	auto
+0x14513B900	RoadNet_FindNearestNode_Checked	KEEP		behaviour-verified	high	N-006	N-006 (high for the nearest-node call chain) shows it runs a precheck and then the nearest-node search.	batch1
+0x14513BD30	RoadNet_FindNearestNode	KEEP		behaviour-verified	high	N-006	N-006 (high for the nearest-node chain): it scans the home region and then outward rings and writes the best node address to params+112.	batch2
+0x14513C150	RoadNet_ScoreNodesInRegion	KEEP		behaviour-verified	high	N-006	N-006 (high for the nearest-node call chain) shows it is the per-region scoring step of the ring search.	batch3
+0x14513C360	RoadNet_RegionNodeRange	KEEP		behaviour-verified	high	N-006	N-006 (high) shows a binary search giving the first/last node of a region; the name avoids the plausible-only CRoadNetwork class.	batch4
+0x145149980	CBaseModelInfo_CreateEntity	KEEP		behaviour-verified	high	T-011,E-001	It is slot 6 of all five archetype vtables and creates the entity for an archetype (T-011 high); CBaseModelInfo is an in-binary joaat class id (E-001).	batch1
+0x145149B20	CObject_ctor	KEEP		behaviour-verified	high	E-009,T-011	E-009 (high): the leaf ctor hard-codes entity type 4 (objects), and T-011 shows the inline g_ObjectPool alloc followed by this ctor; F-027 does not retract it.	batch2
+0x145149BC0	CDynamicEntity_ctor	HEDGE	CDynamicEntity_ctor_maybe	behaviour-inferred	medium	E-010	The only support is E-010 (medium), which assigns the CDynamicEntity class to vtable 0x1462E6510 by analogy; the constructor role is clear but not the class.	batch3
+0x14515D910	Vehicle_GetWheelComponent	HEDGE	Vehicle_GetWheelComponent_maybe	cracked-hash	medium	C-001,D-005	Slot-50 accessor is high but the name is a plausible crack (C-001); X-005's "wheels" call site reads the existing name rather than adding independent evidence.	batch4
+0x1451C3730	phLevel_AssignHandle	KEEP				X-004	mechanical: citing line labelled high	auto
+0x1451FCCF0	camGetRenderedForward	KEEP		behaviour-verified	high	R-008	It returns +0x10 of g_camRenderedFrame, and R-008 shows sub_14266AE50 stepping along +0x10 as the view direction (the M heading formula also uses it).	batch1
+0x14523C900	fwTimer_IsGamePaused	KEEP		behaviour-verified	high	Y-006,Y-008	Y-006 decompile: it returns byte_14ABBE2E0, the game-pause byte of Y-003.	batch2
+0x14523C910	fwTimer_IsSystemPaused	HEDGE	fwTimer_IsSystemPaused_maybe	behaviour-verified	medium	Y-003	It returns byte_14ABBE2E1, but Y-003 rates what that pause represents as low ("system/user" is a best guess).	batch3
+0x145247960	fwMapTypes_ConstructArchetypes	KEEP		behaviour-verified	high	T-012	T-012 decompile shows it iterates a ytyp slot's archetype defs, creates them through factories and records the model ids.	batch4
+0x14524FBF0	Entity_GetDamageFraction	KEEP				F-034,D-008,C-002,C-009	mechanical: coordinator-verified: F-034	auto
+0x14525F330	Ped_GetAttributeComponent	KEEP		cracked-hash	high	A-005,D-005	It is the ped-map slot-8 accessor (A-005); the attribute-component crack is corroborated by alphabetical slot order (D-005), and only the per-offset meanings are medium.	batch1
+0x1452AE040	CObject_SetPosition	KEEP		behaviour-verified	high	X-005	X-005 (high) identifies it as the CObject override of the SetPosition vfn +0x178, which falls back to the base path for type byte 10.	batch2
+0x1452AE150	CDynamicEntity_SetPosition	KEEP		behaviour-verified	high	X-005	X-005 (high) decompiles the SetPosition override (ent, pos, bUpdWorld, bUpdPhys, bWarp) at vfn+0x178.	batch3
+0x1452C9660	Stat_StoreIfChanged	KEEP		behaviour-verified	high	A-025	A-025 (high) shows it checks size, skips when vfn+0xC8 reports equal, else stores via vfn+0x10.	batch4
+0x1452FFC50	scrProgramMgr_GetProgramByHash	KEEP		behaviour-verified	high	S-005,Q-009	It looks up a script program by name hash through the ScriptStore program interface (S-005), and Q-009 (high) uses it to fetch program 0xB407AF85.	batch1
+0x145334830	WeaponModifier_Get	HEDGE	WeaponModifier_Get_maybe			W-003,W-007,W-008	mechanical: citing line labelled medium	auto
+0x14534C990	AttrPool_SumAboveKey	KEEP		behaviour-verified	high	A-001,A-041	A-001 (high for decoders) shows it summing the per-segment value over segments with key>tier; A-002's correction changes field meanings, not this function's shape.	batch2
+0x1453581C0	StatMgr_ForEachContext	KEEP		behaviour-verified	high	A-025	A-025 (high for the chain) shows it selects and updates each applicable stat context for the write.	batch3
+0x145358350	StatMap_Has	KEEP		behaviour-verified	high	A-022	A-022 (high) shows the same SwissTable probe returning a bool.	batch4
+0x145389480	StatMgr_SetData	KEEP		behaviour-verified	high	A-025	A-025 (high) shows it finds the stat and writes raw data of a given size through the obfuscation/event/dirty-set chain.	batch1
+0x145389510	StatMap_FindIter	KEEP		behaviour-verified	high	A-022	A-022 (high): it returns the iterator {groups,end,index} for a key.	batch2
+0x1453AF8B0	camFrame_CopyValidated	KEEP		behaviour-verified	high	R-005,R-008,R-009	R-005 shows a validated camFrame copy (clamps on FOV and clips), used for every global and snapshot frame copy.	batch3
+0x1453D3CD0	camGetRenderedFov	KEEP		behaviour-verified	high	F-015,R-008	F-015 (high coordinator check) shows it returns g_camRenderedFrame+0x50, the vertical FOV.	batch4
+0x1453D3CE0	scrModule_GetTypeMethodBase	HEDGE	scrModule_GetTypeMethodBase_maybe	behaviour-inferred	medium	V-005,Q-003	V-005 lists it only as something that "should be" a class dispatch-base allocation still to be decompiled; Q-003 uses the name without describing the body.	batch1
+0x1453DB630	j_camGetRenderedPosition_0	KEEP		behaviour-verified	high	F-015	No ledger citation, but this review's decompile shows a pure thunk to camGetRenderedPosition (F-015, high). The duplicate stem with 0x14208DC20 is justified if that is also a thunk.	batch2
+0x1453EBEA0	fsmMachine_Update	KEEP		behaviour-verified	high	L-001,G-002	L-001 (high) shows the state-machine tick dispatching vfn[1] with update/enter/exit and accumulating the dt state timer.	batch3
+0x1453EBFE0	CApp_UpdateState	KEEP		behaviour-verified	high	L-001	L-001 (high) shows it is the CApp fsm state switch; G-003's supersession concerns qword_149AB39D8 only.	batch4
+0x1454267A0	gameSkeleton_Update	KEEP		behaviour-verified	high	G-004,L-005	G-004 (high) shows it walks the skeleton's update-type list and runs the elements; L-005 shows CGame_Update calls it with types 1 and 2.	batch1
+0x145453AB0	fwMapData_ConstructEntity	KEEP				F-027,T-011,T-016,T-017	mechanical: citing line labelled high	auto
+0x145453B50	CBuilding_InitEntityFromDefinition	KEEP		behaviour-verified	high	T-011,F-027	T-011 and F-027 (high): the devirtualised CBuilding target of entity vt+0x30 InitEntityFromDefinition, which calls the CEntity base.	batch2
+0x1454FFCD0	SunMoon_Update_maybe	KEEP-HEDGED				Z-008	mechanical: entry uniformly medium	auto
+0x1455034A0	PathServer_GetPathResult	KEEP				N-003,N-005	mechanical: citing line labelled high	auto
+0x145551F60	Garages_IsVehicleInSavingScriptGarage	KEEP		behaviour-verified	high	O-009,O-004,O-003	O-009 shows it returns 1 if any type-3 garage with flag 0x20 (saving enabled, per O-003) contains the vehicle.	batch3
+0x14556CAF0	j_Entity_GetDamageComponent	KEEP				F-037,D-008,D-009,A-001,A-040,C-002	mechanical: coordinator-verified: F-037	auto
+0x1455EA055	RestoreRcx	KEEP		none	n/a		Not a session claim: IDA shows it is a library label inside __security_check_cookie (ror rcx,10h; StackCookie) from CRT signature analysis, so there is nothing to adjudicate or revert.	batch4
+0x1455EA059	ReportFailure	KEEP		string	high	-	IDA shows the label is the `jmp __report_gsfailure` tail inside the CRT __security_check_cookie, matching the CRT source label ReportFailure (library label, not session RE; no ledger evidence needed).	batch1
+0x145647170	cs10	KEEP		behaviour-verified	high	-	Not an analyst claim: the disassembly shows it is the MSVC CRT stack-probe loop label inside __alloca_probe (the jnz target).	batch2
+0x145647180	cs20	KEEP		behaviour-verified	high	-	This is a local label inside __alloca_probe/__chkstk at its epilogue (mov r10/r11, add rsp 10h, ret), matching the CRT's own cs20 label from library recognition, not a session RE claim.	batch3
+0x1456A1E7C	$LN18	KEEP		none	n/a		Not a session claim: an MSVC/IDA $LN label inside ?__scrt_common_main_seh, generated by the tool rather than by the analyst.	batch4
+0x1456E3A80	Wanted_OnLevelChanged	KEEP				F-041,J-001,J-004,J-010,J-011	mechanical: coordinator-verified: F-041	auto
+0x1456FAD00	SetLocalPlayerPed	KEEP		behaviour-verified	high	F-022,D-007	Coordinator check F-022 (high) confirms it sets the registered reference g_LocalPlayerPed 0x14AB56E38.	batch1
+0x145750F80	Crime_Init	KEEP		behaviour-verified	high	J-005,J-011	J-005 (high for chain and role): it fills the crime type at +192 and the perpetrator/victim refs and position after Crime_Construct.	batch2
+0x1457DFE60	StoredVehicle_ApplyToVehicle_maybe	KEEP-HEDGED		behaviour-inferred	medium	O-006,O-007	O-007 shows it is the only callee of the apply-to-existing-vehicle path and uses the same component getters as StoreVehicle; the hedge matches.	batch3
+0x145828B60	Wanted_Clear	HEDGE	Wanted_Clear_maybe			J-003,J-004,J-011	mechanical: citing line labelled medium	auto
+0x145828EB0	Wanted_SetPoints	KEEP			behaviour-verified	high	J-003,J-011	coordinator
+0x14582F070	j_Wanted_SetMaxLevel	KEEP		behaviour-verified	high	J-002	Thunk to Wanted_SetMaxLevel sub_14582F080, whose body J-002 decompiles (sets max level and points cap); inherits KEEP.	batch4
+0x14582F080	Wanted_SetMaxLevel	KEEP		behaviour-verified	high	J-002	J-002 decompile: it writes dword_14A0206CC = level and derives the global max points cap from the thresholds.	batch1
+0x145834D60	Crime_Construct	KEEP		behaviour-verified	high	J-005,J-003	J-005 (high): base ctor, vtable 0x1463B7340, id counter and timestamp; J-003 shows it used to build crime objects.	batch2
+0x14583C070	StatMap_GetU8	KEEP		behaviour-verified	high	A-024	The A-024 (high) getter table shows a u8 read at +0x88.	batch3
+0x145840750	fwuiBlipPool_Create	HEDGE	fwuiBlipPool_Create_maybe			M-003	mechanical: citing line labelled medium	auto
+0x14586BC00	VehSnapshotStore_CountFullSaved	KEEP		behaviour-verified	high	O-007	O-007 (high for the save filter and 50 limit) shows it counts records with the saved bit clear and rec+8&4 (full); O-009 does not revise this.	batch4
+0x14586BC60	VehSnapshot_IsTemporary	HEDGE	VehSnapshot_IsTemporary_maybe	behaviour-inferred	medium	O-007,O-008	It returns BYTE4(mask)&1, and records with the bit clear are the ones saved (O-007/O-008 high), but "temporary" for the set bit is an interpretation of that save filter.	batch1
+0x14587E780	ScenarioPointMgr_Init	HEDGE	ScenarioPointMgr_Init_maybe	cracked-hash	medium	M-009	M-009 rates 'this is the scenario-point store' medium (pool hash CScenarioPoint plus the shape; the point record was not read).	batch2
+0x1458854F0	j_FocusEntityMgr_Clear_0	KEEP		cracked-hash	high	M-002,H-003	A lookup confirms it is jmp FocusEntityMgr_Clear (M-002: writes focus mode 0), registered as the confirmed CFocusEntityMgr skeleton init; it inherits its target's verdict.	batch3
+0x145885500	FocusEntityMgr_Clear	KEEP		behaviour-verified	high	M-002	M-002 (high) shows it writes focus mode 0 (back to the player).	batch4
+0x14589F0E0	CGame_RegisterSkeletonSystems	KEEP		behaviour-verified	high	G-004,F-014,L-002	G-004 and F-014 (high) show it calls all the gameSkeleton registration batches, and L-002 shows game init calls it.	batch1
+0x14589F1F0	gameSkeleton_SetCurrentUpdateType	KEEP				G-004	mechanical: entry uniformly high	auto
+0x14589F3D0	gameSkeleton_PopUpdateGroup	KEEP				G-004	mechanical: entry uniformly high	auto
+0x14594B040	VehSnapshotStore_Create	KEEP				F-038,O-007	mechanical: coordinator-verified: F-038	auto
+0x14595D3A0	Incident_SetPoints	KEEP		behaviour-verified	high	J-006,J-003	J-006: it mirrors Wanted_SetPoints on an Incidents-pool object (clamps, recomputes the level, notifies on change); J-006's medium caveat concerns incident semantics, not the setter.	batch2
+0x14597FE90	PedHealthHandler_UpdateRegen	KEEP		behaviour-verified	high	A-049,A-040	A-049 shows ped handler slot 23 writes the regen multiplier and calls HealthSeg_TickRegen.	batch3
+0x1459994F0	CStatsMgr_SkelInit	KEEP		cracked-hash	high	A-020	A-020 (high) shows it is the gameSkeleton init for hash 0xFE7A308B = CStatsMgr (H-003 confirmed) that allocates the 8,272-B manager; the A-028 "supersession" is only a rename table.	batch4
+0x14599C1F0	j_Wanted_SetMaxPoints	KEEP		behaviour-verified	high	J-002	A thunk to Wanted_SetMaxPoints 0x14599C200, which J-002 decompiles at high confidence (sets the max points and derives the max level).	batch1
+0x14599C200	Wanted_SetMaxPoints	KEEP		behaviour-verified	high	J-002	J-002 decompile: it sets dword_14A0206C8 (the max points) and the derived max level, and is reached from the max-points native handler.	batch2
+0x1459A31D0	PauseToken_Release	KEEP				Y-003,Y-008	mechanical: citing line labelled high	auto
+0x1459A3210	PauseToken_FreeItem	KEEP		behaviour-verified	high	Y-003,Y-008	A lookup confirms it frees an item from the pause-token pool at 0x1474462A0 and clears its live bit, called by PauseToken_Release under the pool lock.	batch3
+0x1459B2640	phSimulator_SetGravity	KEEP				F-040,X-002	mechanical: coordinator-verified: F-040	auto
+0x1459B27D0	phSimulator_StoreGravityVec	KEEP				X-002	mechanical: entry uniformly high	auto
+0x145A2CEA0	Garages_InitFromMeta	KEEP		string	high	F-014,G-006,O-002	F-014/G-006 (high) show it is the CGarageManager init path that loads "common:/data/garages", and O-002 shows it builds the garage array from that list.	batch4
+0x145A55230	j_fwTimer_SessionReset	KEEP		cracked-hash	high	Y-008,H-003	It is the fwTimer gameSkeleton element (0x43198286 = fwTimer, H-003 confirmed) and jumps to sub_145A55240, which resets the time-scale slots and pause flags (Y-008).	batch1
+0x145A55240	fwTimer_SessionReset	KEEP		cracked-hash	high	Y-008,Y-003	Y-008: the fwTIMER skeleton element (hash cracked in G-005) jumps here, and the decompile resets the scale slots and all pause flags.	batch2
+0x145AD76B0	InitEntityAndWorldPools	KEEP				E-004	mechanical: entry uniformly high	auto
+0x145BA4840	GameplayMarkerMgr_Init	HEDGE	GameplayMarkerMgr_Init_maybe	cracked-hash	medium	M-008,H-004	The init body is clear, but the manager name rests on the "plausible" CgAmePlayMarkerManager crack, which competes with "EDUPInterface", and M-008 rates it medium.	batch3
+0x145BD8FE0	CEventGroups_CreateAll	KEEP		behaviour-verified	high	V-007	V-007 (high) shows it calls the ten create-once event-group singleton helpers.	batch4
+0x145C0C480	phLevel_ctor_guess	KEEP-HEDGED		behaviour-verified	medium	Q-012,X-004	Q-012/X-004 are high that it constructs the level object qword_14ABBF348 (Q-007's low reading is superseded); the phLevel class identity is analogy, so _guess is acceptable (could be promoted to phLevel_ctor_maybe).	batch1
+0x145CAE8F0	VehSnapshotStore_Restore	RENAME-TO	VehSnapshotStore_RecaptureById	behaviour-verified	high	O-007,F-038	O-007 and this review's decompile show it finds the record by id, resets it and re-stores the given vehicle into it with the old mask. That is a capture, not a restore; the apply path is sub_1424EF550, so 'Restore' misleads.	batch2
+0x145DB2BD0	camSetRenderedFrame	KEEP		behaviour-verified	high	R-008,R-009	R-008 shows it calls camFrame_CopyValidated(&g_camRenderedFrame, a1).	batch3
+0x146771DD0	TlsDirectory	KEEP		none	n/a		Not a session claim: standard IDA PE-loader name for the TLS directory; keep as tool-generated.	batch4
+0x146791A18	TlsCallbacks	KEEP		string	high	-	IDA PE-loader name for the TLS directory callback array (structural PE metadata, not a session inference).	batch1
+0x146847660	g_fMinTimeStep	KEEP		behaviour-verified	high	Y-001,L-011	Y-001 (high): it is the lower dt clamp, set to ≈3.33e-4 by fwTimer_Init.	batch2
+0x146849844	g_fMinFrameTime	KEEP		behaviour-verified	high	Y-001	Y-001 (high) shows it is set to 1/target-fps by fwTimer_Init and used as the dt floor.	batch3
+0x146C3C4F8	g_parStub_HandlingSuspension_BDAF2DC0	KEEP		parser-hash	high	C-004	C-004 shows TSV-named (high) members fSuspensionCompDamp, fSuspensionReboundDamp, fSuspensionUpperLimit, which support the Suspension label; the name keeps the raw type hash.	batch4
+0x146C3E830	g_parStub_HandlingPetrol_70317F27	KEEP		parser-hash	high	C-004,C-003	Parser stub for type 0x70317F27, whose only named member is the TSV-named fPetrolTankVolume@8 (C-004 high for TSV members); the label is descriptive and carries the raw hash.	batch1
+0x146C40ED8	g_parStub_HandlingDamage_7475B8EA	KEEP		parser-hash	high	C-004,C-005	The stub's members are TSV-named damage multipliers (fCollisionDamageMult… fWeaponDamageScaledToVehHealthMult; C-004 high), so the 'Damage' label is no stronger than its members, and the hash is kept in the name.	batch2
+0x146C49270	g_parStub_HandlingFlying_6D59C63D	KEEP		parser-hash	high	C-004,C-009	The label keeps the raw type hash, and its TSV-named members (fThrust, fThrustFallOff, ...) match the flying-handling layout exactly.	batch3
+0x146CD95C0	g_parStub_HandlingBike_53C1E998	KEEP		parser-hash	high	C-004	C-004 shows TSV-named (high) bike members fLeanFwdForceMult..fJumpForce; only the starred burnout cracks are low, and the name does not rely on them.	batch4
+0x146D7A268	g_parStub_HandlingEngine_88D3A1A3	HEDGE	g_parStub_HandlingEngine_88D3A1A3_maybe	parser-hash	medium	C-004,C-009	C-004 rates the 88d3a1a3 = engine reading medium (fOilVolume plus a CAircraftEngineData-sized block), and C-009 says the stub labels are descriptive guesses.	batch1
+0x146DC9BC0	g_parStub_HandlingDrive_EDF48412	HEDGE	g_parStub_HandlingDrive_EDF48412_maybe			C-004,C-009	mechanical: citing line labelled low	auto
+0x146DC9DC8	g_parStub_HandlingBody_B4E0F8B0	HEDGE	g_parStub_HandlingBody_B4E0F8B0_maybe	behaviour-inferred	medium	C-009,C-004	C-009 states the 'Body' stub label is a descriptive guess from member names (fMass, drag), not a cracked class name.	batch2
+0x146DD5290	g_phGravity	KEEP				X-002	mechanical: citing line labelled high	auto
+0x146DD5D7C	g_phGravityMag	KEEP				F-040,X-002	mechanical: coordinator-verified: F-040	auto
+0x146DD88F0	g_TimeScaleSlots	KEEP				F-039,L-011,Y-004,Y-008	mechanical: coordinator-verified: F-039	auto
+0x146DF5B80	g_fTimeScale	KEEP				F-039,L-011,Y-002,Y-004,Y-008	mechanical: coordinator-verified: F-039	auto
+0x1471273A0	g_CApp	KEEP		behaviour-verified	high	L-001,G-002	L-001 (high) shows rage_AppFrame ticks fsmMachine_Update on this object and quits when it returns 2: the canonical CApp fsm.	batch3
+0x147127458	g_gameSkeleton	KEEP		behaviour-verified	high	G-004,L-003	G-004 (high) decodes the gameSkeleton API and layout on this global.	batch4
+0x1471BFD00	g_sysTaskPools	KEEP				G-007,G-009	mechanical: citing line labelled high	auto
+0x147446278	g_PauseTokenLevelBits	KEEP		behaviour-verified	high	Y-003	Y-003 (high for mechanics) shows fwTimer_Update sets bits 1/2 of this byte from live pause-token counts per level, and the reset clears it.	batch1
+0x147453CC0	g_bUpdateTimersLate	KEEP		string	high	Y-001	Y-001 (high), superseding L-004/L-011: the flag is set from the 'updateTimersInOldLocation' param and selects late vs early fwTimer_Update placement.	batch2
+0x1474FA558	g_fwTimer_ScaledNonClipped	KEEP		behaviour-verified	high	Y-002	The name restates Y-002's high-confidence stepping rules for this instance (scaled, not clipped).	batch3
+0x1474FC268	g_WaypointMgr	HEDGE	g_WaypointMgr_maybe			M-006	mechanical: citing line labelled medium	auto
+0x1475DF048	g_d3dDevice11_out	KEEP				P-006,R-007	mechanical: citing line labelled high	auto
+0x1476D5C98	g_ArchetypePool	KEEP		behaviour-verified	high	T-010,E-012	T-010 (high) shows GetArchetype indexes it and E-012 shows it is sized from fwArchetypePooledMap; the D-006 supersession by D-013 concerns the key hash.	batch4
+0x147BC6828	g_fwuiBlipPool	HEDGE	g_fwuiBlipPool_maybe			M-003	mechanical: citing line labelled medium	auto
+0x147C30A20	g_GameplayMarkerPool	HEDGE	g_GameplayMarkerPool_maybe	cracked-hash	medium	M-008	It is the 80-B marker pool (high), but the GameplayMarker name has M-008's medium two-crack basis.	batch1
+0x148012930	g_camDirectors	KEEP		behaviour-verified	high	R-004,R-003	R-004 (high): camManager::Update iterates this u16-counted polymorphic array as the directors and blends them into the rendered frame.	batch2
+0x148012938	g_camDirectorCount	KEEP		behaviour-verified	high	R-004,R-003	R-004 (high) shows the u16 count bounds the camera-director array that camManager_Update iterates.	batch3
+0x14856C6B4	g_fwTimer_ScaledClipped2	KEEP		behaviour-verified	high	Y-002	The Y-002 table (high for stepping rules) shows effective scale, clipped, pausable, and a second copy of the game timer, which is exactly what the name states.	batch4
+0x14856E300	g_CEventNetworkPool	HEDGE	g_CEventNetworkPool_maybe	cracked-hash	medium	V-006	The pool-size hash 0xD3312D41 = CEventNetwork is a plausible-only crack (cracked.tsv), and V-006 rates the CEventNetwork subclass link medium.	batch1
+0x148617FD0	g_SunDirection	HEDGE	g_SunDirection_maybe			Z-007,Z-008	mechanical: citing line labelled medium	auto
+0x148759D00	g_d3dDevice	KEEP				F-019,P-006,R-007	mechanical: citing line labelled high	auto
+0x1490905C0	g_phSimulator	KEEP		behaviour-verified	high	X-003	X-003 (high): the 0x22F20-B singleton built with the physics params (MaxRopeConstraints etc.) and stepped once per frame by sub_140AC6A20.	batch2
+0x1498C14E8	g_camDominantDirector	KEEP		behaviour-verified	high	R-004	R-004 (high) shows the highest-weight director from the blend is stored here.	batch3
+0x1498C1580	g_camDominantRenderedCamera	KEEP		behaviour-verified	high	R-004	R-004 (high) shows the highest-weight camera of the blend is stored here; P-007's supersession is unrelated.	batch4
+0x1498F7FB8	g_CrimeInfoMgr	KEEP		behaviour-verified	high	J-005	J-005 (high for role) shows this parser-loaded manager maps crime enum keys to crime types (CrimeInfo_TypeFromEnum); the confirmed reflect name CCrimeInfoManager corroborates the label.	batch1
+0x1498F8278	g_bScriptTimeScaleLocked	HEDGE	g_bScriptTimeScaleLocked_maybe		behaviour-verified	medium	F-039	coordinator
+0x14999AA00	g_BlipStyleTable	KEEP		behaviour-verified	high	M-005	M-005 (high for the stack mechanics): the sorted 40-B style-record array that sub_1413CAC80 binary-searches by style hash.	batch2
+0x14999AA08	g_BlipStyleCount	KEEP		behaviour-verified	high	M-005	M-005 (high) shows it is passed as the count to the style-table binary search.	batch3
+0x14999ABD0	g_fwuiBlipMgr	HEDGE	g_fwuiBlipMgr_maybe	behaviour-verified	medium	M-003	The manager role is high but M-003 rates the fwuiBlip family name medium.	batch4
+0x1499AAE70	g_BlipComponentPool	KEEP				M-007	mechanical: citing line labelled high	auto
+0x1499AB010	g_PortalTrackerComponentPool	KEEP		cracked-hash	high	M-010,D-004	M-010 is high for the pool facts (shared id 48, 144-B elements); the CPortalTracker name is confirmed by a skeleton hash and the component crack fits the alphabetical slot order.	batch1
+0x149AA53B0	g_GameplayMarkerMgr	HEDGE	g_GameplayMarkerMgr_maybe	cracked-hash	medium	M-008	M-008 rates the manager name medium: 0x7C23DF44 has two conflicting cracks ('CgAmePlayMarkerManager' vs 'EDUPInterface'), and only the behaviour fit favours the first.	batch2
+0x149DC62D0	g_POIMarkerMgr	HEDGE	g_POIMarkerMgr_maybe			M-008,M-010	mechanical: citing line labelled medium	auto
+0x149E4F5C0	g_fQpcTicksToSeconds	KEEP		behaviour-verified	high	Y-006,Y-002	Y-006 shows the QPC init stores 1/freq here, and fwTimer_Update multiplies the QPC delta by it.	batch3
+0x14A020540	g_WantedTuning	KEEP			parser-hash	high	J-002,J-007	coordinator
+0x14A0206C8	g_WantedMaxPoints	KEEP		behaviour-verified	high	J-002,J-003	J-002 (high) shows SetPoints clamps to it and SetMaxLevel/SetMaxPoints write it.	batch4
+0x14A0206CC	g_WantedMaxLevel	KEEP		behaviour-verified	high	J-002,J-007	J-002 (high) shows Wanted_SetMaxLevel writes it directly and Wanted_SetMaxPoints derives it from points.	batch1
+0x14A02CEB8	g_IncidentPool	HEDGE	g_IncidentPool_maybe			J-006	mechanical: citing line labelled medium	auto
+0x14A02CF40	g_camRenderedFrame	KEEP		behaviour-verified	high	R-005,R-006,F-015	R-005 (high), with the row order corrected in R-006 and the layout verified by F-015: the published final rendered camFrame. The R-005/P-007 corrections do not affect the identity.	batch2
+0x14A4B9C28	g_VehSnapshotStore	KEEP				F-038,O-007	mechanical: coordinator-verified: F-038	auto
+0x14A922F98	g_StatsMgr	KEEP				A-020,A-022,A-024,A-025,A-028	mechanical: citing line labelled high	auto
+0x14A943768	g_fwTimer_NonScaledClipped	HEDGE	g_fwTimer_NonScaledClipped_maybe			L-011,Y-002,Y-004,Y-008	mechanical: citing line labelled medium	auto
+0x14A943788	g_fwTimer_System	KEEP				L-011,O-003,Y-002,Y-008	mechanical: citing line labelled high	auto
+0x14A958358	g_fwTimer_NonScaledPauseDt	KEEP		behaviour-verified	high	Y-002	Y-002 (high) shows scale 1.0, clipped, and time frozen in pause while dt is still refreshed, which the name describes.	batch3
+0x14A958380	g_fwTimer_NonPausedNonScaled	KEEP		behaviour-verified	high	Y-002	The Y-002 table (high for stepping rules) shows scale 1.0, clipped, runs while paused; the name states only these stepping properties.	batch4
+0x14A9AD760	g_PlayerInfoTuning	KEEP				D-012,D-016,A-003	mechanical: citing line labelled high	auto
+0x14A9B33C0	g_phMaterialMgr_guess	KEEP-HEDGED				X-006	mechanical: citing line labelled medium	auto
+0x14A9E88C0	g_RoadNetwork	HEDGE	g_RoadNetwork_maybe			N-006	mechanical: citing line labelled medium	auto
+0x14A9E90E8	g_Garages_data	KEEP				O-002,O-005	mechanical: citing line labelled high	auto
+0x14A9E90F0	g_Garages_count_cap	KEEP		behaviour-verified	high	O-002	O-002 (high for the array) shows the u16 count here and the u16 capacity at +2, which the dword-wide name describes; O-010 does not touch this.	batch1
+0x14A9E90F8	g_Garage_PlayerInside	KEEP		behaviour-verified	high	O-003	O-003: cleared each frame and set to the garage g when the player is inside (sub_142941AA0), for non-type-3 garages in state<=3.	batch2
+0x14A9E9104	g_NumScriptGarages	KEEP				O-002,O-005,O-008	mechanical: citing line labelled high	auto
+0x14A9E9110	g_ScriptGarageVehicleSlots	KEEP		behaviour-verified	high	O-005,O-010	O-005 (high) shows 30 × 448-B slot pairs of CStoredVehicle indexed by the garage's +91; O-010 corrects only the falsifier wording.	batch3
+0x14A9EC938	g_BuildingPool	HEDGE	g_BuildingPool_maybe			E-003,E-009,T-011	mechanical: citing line labelled medium	auto
+0x14AAD4568	g_phLevelLock	KEEP		behaviour-verified	high	X-004,X-003	X-004 (high) shows phLevel::AddObject runs under this lock and X-003 shows the broadphase step taking it.	batch4
+0x14AB46190	g_WeatherPrevNextBlend	KEEP				Z-005,Z-006	mechanical: citing line labelled high	auto
+0x14AB48D40	g_TimeCycleFrame	KEEP				Z-007	mechanical: citing line labelled high	auto
+0x14AB56E38	g_LocalPlayerPed	KEEP				F-022,D-007,D-009,D-010,D-012,D-013,A-004,C-006,M-010,O-003,J-010	mechanical: citing line labelled high	auto
+0x14AB56F20	g_FocusEntityMgr	KEEP				M-002	mechanical: citing line labelled high	auto
+0x14AB5CDC0	g_ClockDateTime	KEEP				F-032,Z-001	mechanical: coordinator-verified: F-032	auto
+0x14AB5D000	g_ScenarioPointMgr	HEDGE	g_ScenarioPointMgr_maybe	behaviour-inferred	medium	M-009	M-009 rates "this is the scenario-point store" medium (pool hash CScenarioPoint is plausible-only and the point record layout was not read).	batch1
+0x14AB5D008	g_CEventPool	KEEP		cracked-hash	high	V-006	V-006: pool hash 0xB7ED840D 'CEvent', corroborated by sub_140557DA0 freeing CEvent objects (type hash at +16, high) into it.	batch2
+0x14AB5D010	g_fwTimer_NonPausedScaled	KEEP		behaviour-verified	high	Y-002	Y-002 (high) shows it is scaled by the effective time scale and keeps advancing during pause.	batch3
+0x14AB5D128	g_ModelInfoStoreModuleIdx	KEEP		behaviour-verified	high	D-013	D-013 shows its only write is strStreamingModuleMgr_AddModule(&ModelInfoStore); D-013 supersedes D-006 and supports the name.	batch4
+0x14AB73138	g_fwTimer_NonPausedNonScaled2	KEEP		behaviour-verified	high	Y-002	Y-002's stepping table (high) shows scale 1.0, clipped and runs while paused (a second copy of 0x14A958380), which is exactly what the name states.	batch1
+0x14AB778B0	g_bTimeScaleUseMax	KEEP				F-039,L-011,Y-004,Y-008	mechanical: coordinator-verified: F-039	auto
+0x14AB7F998	g_bEventGroupDeferAdds	HEDGE	g_bEventGroupDeferAdds_maybe			V-007	mechanical: citing line labelled medium	auto
+0x14AB7F9A0	g_EventGroupLock	HEDGE	g_EventGroupLock_maybe	behaviour-inferred	medium	V-007	V-007 shows only a global lock taken in the deferred event-group add path (and around GetEventData); that it is event-group-specific rather than a broader lock is unshown.	batch2
+0x14ABB6918	g_PedPool	KEEP				F-026,E-009,G-009,L-015,D-010,Q-005,M-002,N-003	mechanical: citing line labelled high	auto
+0x14ABBE2E0	g_bGamePaused	KEEP				F-039,L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008	mechanical: coordinator-verified: F-039	auto
+0x14ABBE2E1	g_bSystemPaused	HEDGE	g_bSystemPaused_maybe		behaviour-inferred	low	Y-003,F-039	coordinator
+0x14ABBE2E8	g_ObjectPool	KEEP		parser-hash	high	E-009,E-008	E-009 (high) maps entity type 4 in the pool table to this pool, with the "Object" hash and 272-B elements.	batch3
+0x14ABBE7C0	g_EntityPoolsByType	KEEP				F-013,E-009,E-011,E-015,D-011,Q-013,M-002	mechanical: citing line labelled high	auto
+0x14ABBE8C8	g_VehiclePool	KEEP		behaviour-verified	high	E-009	E-009 (high) shows it is the type-2 entity pool (CVehicle ctor type 2, created with the Vehicles hash).	batch4
+0x14ABBEEB8	g_PedComponentMap	KEEP		behaviour-verified	high	D-005	D-005 (high for the mechanism) shows this is the 77-slot ped component map that every Ped_Get*Component accessor indexes.	batch1
+0x14ABBEEF0	g_GameConfig	KEEP				E-002,E-015,G-009,L-003,V-008,N-001	mechanical: citing line labelled high	auto
+0x14ABBEF40	g_fwTimer_Game	KEEP				G-002,G-009,L-001,L-007,L-011,T-009,A-003,W-004,Z-001,Z-002,Z-005,Z-008,N-003,O-003,Y-001,Y-002,Y-006,Y-007,Y-008,X-003,J-004,J-008	mechanical: citing line labelled high	auto
+0x14ABBF348	g_phLevel	KEEP				F-023,L-015,Q-011,Q-012,X-003,X-004	mechanical: citing line labelled high	auto
+0x14ABBF3B0	g_EntityTypeComponents	KEEP		behaviour-verified	high	D-004,D-009	D-004 (high for mechanism): the per-entity-type 568-B shared-component table indexed by (h>>17)&0x1F. The name is descriptive and does not depend on the plausible component cracks.	batch2
+0x14ABCD210	g_strStreamingModules	KEEP				G-008,G-009,D-006,T-001	mechanical: citing line labelled high	auto
+0x14ABCD240	g_parTypeRegistry	HEDGE	g_parTypeRegistry_maybe			F-012,G-009,V-001,H-005,Z-003,Z-004	mechanical: citing line labelled medium	auto
+0x14ABCE278	g_fwTimerCache	KEEP				L-011,Y-002,Y-007,Y-008	mechanical: citing line labelled high	auto
+0x14ABCF000	ExceptionDir	KEEP		string	high	-	This is the standard IDA PE-loader label for the exception directory (.pdata), not a session RE claim.	batch3
+0x14AF3D000	TlsStart	KEEP		none	n/a		Not a session claim: standard IDA PE-loader name for the TLS data start; keep as tool-generated.	batch4
+0x14AF3E480	TlsEnd	KEEP		string	high	-	IDA PE-loader name for the end of the TLS raw-data template (from the TLS directory), not a session inference.	batch1

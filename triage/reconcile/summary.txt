@@ -1,0 +1,23 @@
+IDB user names: 9615
+unchanged from pre-session dump: 4327
+differs from dump but IDA/compiler/import name (skipped): 4687
+session-made or session-changed (analyst names): 601
+ledger entries parsed: 302 (ids with supersession notes: 40)
+
+T1-coordinator-verified                       37
+T1-coordinator-verified[thunk]                3
+T2-high                                       86
+T2-high(hedged-name;may drop suffix)          2
+T2-high[thunk]                                7
+T3-medium(UNHEDGED;add suffix)                230
+T3-medium(UNHEDGED;add suffix)[thunk]         10
+T3-medium(hedged-name;ok)                     6
+T3-medium(hedged-name;ok)[thunk]              2
+T3-only-cited-by-superseded-entries           14
+T4-low                                        179
+T4-low[thunk]                                 11
+T4-no-ledger-evidence                         3
+T4-no-ledger-evidence[new-data]               10
+T4-tag-only(no-ledger-citation)               1
+
+names cited per workstream prefix: A:87 C:37 D:37 E:24 F:82 G:47 H:13 J:35 K:5 L:63 M:58 N:48 O:39 P:14 Q:29 R:34 S:18 T:57 V:27 W:18 X:37 Y:65 Z:43

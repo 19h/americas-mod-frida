@@ -1,0 +1,177 @@
+verdict	reason	ea	name	ledger_ids
+KEEP	coordinator-verified: F-037	0x1402BA4E0	Entity_GetHealth	F-022,F-037,D-008,D-009,A-001,C-002
+KEEP	coordinator-verified: F-034,F-037	0x1402BA570	Entity_GetDefaultMaxHealth	F-022,F-034,F-037,D-008,C-002,C-009
+KEEP	coordinator-verified: F-034,F-037	0x1402BAC90	Vehicle_GetHealth	F-022,F-034,F-037,C-002,C-009
+KEEP	coordinator-verified: F-034,F-037	0x1402BACD0	j_Entity_GetDefaultMaxHealth	F-022,F-034,F-037,D-008,C-002,C-009
+KEEP	coordinator-verified: F-041	0x1409B1440	Wanted_RecomputeLevel	F-041,J-001,J-003,J-004,J-011
+KEEP	coordinator-verified: F-041	0x1409B1490	Wanted_LevelFromPoints	F-041,J-001,J-002,J-006
+KEEP	coordinator-verified: F-033	0x140D8A770	Waypoint_IsSet	F-033,M-006
+KEEP	coordinator-verified: F-039	0x140F51CB0	camManager_PublishRenderedFrame	F-039,R-004,R-005,R-006,R-008,Y-004,Y-008
+KEEP	coordinator-verified: F-035	0x1412C9A60	CBullet_Create	F-035,W-002,W-003
+KEEP	coordinator-verified: F-032	0x1415120B0	CClock_Update	F-032,Z-002
+KEEP	coordinator-verified: F-037	0x14191D9B0	Ped_SetHealth	F-037,A-041,A-042,A-051
+KEEP	coordinator-verified: F-038	0x141A36C70	StoredVehicle_Ctor	F-038,O-005,O-006
+KEEP	coordinator-verified: F-032	0x141AB9B20	CClock_SetTime	F-032,Z-001,Z-003
+KEEP	coordinator-verified: F-038	0x141C729D0	StoredVehicle_StoreFromVehicle	F-038,O-005,O-006
+KEEP	coordinator-verified: F-039	0x142108DC0	Melee_UpdateDodgeTimeScale	F-039,Y-004,Y-008
+KEEP	coordinator-verified: F-039	0x1422264D0	fwTimer_Update	F-039,L-004,L-011,L-013,Y-001,Y-002,Y-003,Y-004,Y-005,Y-006,Y-007,Y-008
+KEEP	coordinator-verified: F-033	0x1422ADAA0	Waypoint_Clear	F-033,M-006
+KEEP	coordinator-verified: F-033	0x1422ADAF0	WaypointMgr_ClearSlot	F-033,M-006
+KEEP	coordinator-verified: F-033	0x1422E06E0	Waypoint_Set	F-033,M-006
+KEEP	coordinator-verified: F-041	0x142367480	Wanted_SetLevel	F-041,J-003,J-004,J-005,J-006,J-011
+KEEP	coordinator-verified: F-035	0x142526430	CWeapon_FireBullets	F-035,W-006
+KEEP	coordinator-verified: F-032	0x143013920	j_CClock_SetTime	F-032,Z-001,Z-003
+KEEP	coordinator-verified: F-036	0x143A8DEF0	ScriptRoute_Request	F-036,N-007
+KEEP	coordinator-verified: F-037	0x144DB7B80	Entity_GetDamageComponent	F-037,D-008,D-009,A-001,A-040,C-002
+KEEP	coordinator-verified: F-034	0x14524FBF0	Entity_GetDamageFraction	F-034,D-008,C-002,C-009
+KEEP	coordinator-verified: F-037	0x14556CAF0	j_Entity_GetDamageComponent	F-037,D-008,D-009,A-001,A-040,C-002
+KEEP	coordinator-verified: F-041	0x1456E3A80	Wanted_OnLevelChanged	F-041,J-001,J-004,J-010,J-011
+KEEP	coordinator-verified: F-041	0x145828EB0	Wanted_SetPoints	F-041,J-003,J-005,J-006,J-008,J-011
+KEEP	coordinator-verified: F-038	0x14594B040	VehSnapshotStore_Create	F-038,O-007
+KEEP	coordinator-verified: F-040	0x1459B2640	phSimulator_SetGravity	F-040,X-002
+KEEP	coordinator-verified: F-040	0x146DD5D7C	g_phGravityMag	F-040,X-002
+KEEP	coordinator-verified: F-039	0x146DD88F0	g_TimeScaleSlots	F-039,L-011,Y-004,Y-008
+KEEP	coordinator-verified: F-039	0x146DF5B80	g_fTimeScale	F-039,L-011,Y-002,Y-004,Y-008
+KEEP	coordinator-verified: F-039	0x1498F8278	g_bScriptTimeScaleLocked	F-039,Y-002,Y-004,Y-005,Y-008
+KEEP	coordinator-verified: F-041	0x14A020540	g_WantedTuning	F-041,J-002,J-007
+KEEP	coordinator-verified: F-038	0x14A4B9C28	g_VehSnapshotStore	F-038,O-007
+KEEP	coordinator-verified: F-032	0x14AB5CDC0	g_ClockDateTime	F-032,Z-001
+KEEP	coordinator-verified: F-039	0x14AB778B0	g_bTimeScaleUseMax	F-039,L-011,Y-004,Y-008
+KEEP	coordinator-verified: F-039	0x14ABBE2E0	g_bGamePaused	F-039,L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008
+KEEP	coordinator-verified: F-039	0x14ABBE2E1	g_bSystemPaused	F-039,L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008
+KEEP	citing line labelled high	0x140255B50	j_PathServer_IsRequestComplete	N-003,N-005
+KEEP	citing line labelled high	0x1402561B0	PathServer_IsRequestComplete	N-003,N-005
+KEEP	citing line labelled high	0x14040EC50	j_fwEntity_GetFromHandle	F-013,E-011,Q-005
+KEEP	entry uniformly high	0x1408DC3D0	AttrPool_ApplyDelta0	A-002
+KEEP	entry uniformly high	0x1408DC4A0	AttrPool_Recompute	A-002
+KEEP	entry uniformly high	0x1408DC650	AttrPool_DistributeDelta	A-002
+KEEP	entry uniformly high	0x1408DC730	HealthSeg_AddCurrent	A-002,A-048,A-051
+KEEP	entry uniformly high	0x1408DC880	HealthSeg_SubtractCurrent	A-002,A-048,A-051
+KEEP	citing line labelled high	0x1409AF380	PedWanted_Update	J-003,J-008,J-011
+KEEP	citing line labelled high	0x1409D9030	strStreamingEngine_Update	T-013,T-014,T-017
+KEEP	entry uniformly high	0x140A8A8E0	CVehicle_ctor	E-009
+KEEP	citing line labelled high	0x140AC6A20	phSimulator_Update	X-003
+KEEP	citing line labelled high	0x140AFFA10	StatMap_GetFloat	A-024,A-028
+KEEP	citing line labelled high	0x140C83120	BlipComponent_GetBlip	M-007
+KEEP	citing line labelled high	0x140EDB980	j_PathServer_RequestPath	N-003,N-005
+KEEP	citing line labelled high	0x140EDC170	PathRequestParams_Init	N-005,N-007
+KEEP	citing line labelled high	0x140EDCAA0	PathServer_RequestPath	N-003,N-005
+KEEP	citing line labelled high	0x1410CDB50	CPed_GetFromHandle	E-011,Q-005
+KEEP	citing line labelled high	0x1411DDA40	j_PathServer_GetPathResult	N-003,N-005
+KEEP	citing line labelled high	0x14124C930	Ped_GetBreatheComponent	A-004
+KEEP	entry uniformly high	0x14186A850	AttrPool_SetValue	A-002,A-041
+KEEP	entry uniformly high	0x1418F7170	Ped_ClampHealthToTier	A-041,A-051
+KEEP	citing line labelled high	0x141971180	Stamina_Change	A-002,A-003
+KEEP	citing line labelled high	0x1419C2430	strStreamingModuleMgr_AddModule	G-008,D-013,T-001,N-001
+KEEP	citing line labelled high	0x1419CA0B0	strStreamingModule_ctor	F-007,G-008,T-001
+KEEP	citing line labelled high	0x141A95C70	RoadNet_ClosestRoadEdgePoint	N-006
+KEEP	citing line labelled high	0x141AD0FD0	sysIpcCreateThread	G-007,P-005,H-001,R-002
+KEEP	entry uniformly high	0x141B507A0	RenderThread_SetRenderFunction	L-009,L-013
+KEEP	citing line labelled high	0x141D109B0	rage_Run	S-005,G-001
+KEEP	citing line labelled high	0x141F128F0	WorldTaskGraph_Build	L-008,L-013,L-014,L-015,L-016,L-017,T-014,M-008,N-005
+KEEP	entry uniformly high	0x141FAE9D0	CPed_ctor	E-009
+KEEP	citing line labelled high	0x14221EDC0	rage_AppInit	G-001,G-007
+KEEP	citing line labelled high	0x14221EF90	rage_AppShutdown	G-001
+KEEP	citing line labelled high	0x1422269B0	PauseToken_Acquire	Y-003,Y-008
+KEEP	citing line labelled high	0x142226A50	fwTimer_RequestGamePause	L-011,Y-003,Y-005,Y-008
+KEEP	citing line labelled high	0x142226A60	fwTimer_RequestGameUnpause	Y-003,Y-005,Y-008
+KEEP	citing line labelled high	0x142226A90	TimeScale_SetUseMax	Y-004,Y-005,Y-008
+KEEP	citing line labelled high	0x1423679F0	Wanted_ClearForPed	J-003,J-011
+KEEP	citing line labelled high	0x142370E70	Weather_ClearOverride	Z-005
+KEEP	citing line labelled high	0x142370EB0	Weather_StartTransition	Z-005
+KEEP	citing line labelled high	0x142371E60	Weather_ForceNow	Z-005
+KEEP	citing line labelled high	0x1423CEFB0	RenderThread_Entry	G-007,L-009,R-002
+KEEP	citing line labelled high	0x1423CEFE0	RenderThread_Main	G-007,L-009,P-005,R-002
+KEEP	citing line labelled high	0x142478440	grcDevice_InitClass	P-006,P-012,R-007
+KEEP	citing line labelled high	0x14265D960	CEntity_SetPosition_base	D-001,D-003,X-005
+KEEP	citing line labelled high	0x1429437C0	Garages_AddGarage	O-002,O-005,O-010
+KEEP	citing line labelled high	0x142A56E30	fwuiBlip_PushStyle	M-005
+KEEP	entry uniformly high	0x142B83BC0	Ped_ChangeHealth	A-041,A-051
+KEEP	citing line labelled high	0x1430138D0	CClock_SetMsPerGameMinute	Z-003
+KEEP	citing line labelled high	0x143195630	Entity_GetVelocityByHandle	D-011,D-016,C-006
+KEEP	citing line labelled high	0x143CDD800	j_CClock_SetMsPerGameMinute	Z-003
+KEEP	citing line labelled high	0x143DE2540	j_scrVM_Interpret	F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012
+KEEP	citing line labelled high	0x143DE2550	scrVM_Interpret	F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012
+KEEP	citing line labelled high	0x143E957B0	TimeScale_SetScriptSlot	Y-004,Y-005,Y-008
+KEEP	entry uniformly high	0x144BBD820	PedHealth_ApplyDeltaClamped	A-002,A-041,A-051
+KEEP	citing line labelled high	0x144BE6820	ScriptRoute_GetStatus	N-007
+KEEP	citing line labelled high	0x144EACC70	j_rage_AppFrame	G-001,G-002,L-001
+KEEP	citing line labelled high	0x144EACC80	rage_AppFrame	G-001,G-002,L-001
+KEEP	citing line labelled high	0x144F0EB80	NavMesh_GetByIndex	N-004
+KEEP	citing line labelled high	0x144F0EBB0	NavMeshStore_GetByIndex	N-001,N-004
+KEEP	citing line labelled high	0x144F8C620	FocusEntityMgr_GetEntity	M-002
+KEEP	citing line labelled high	0x14504FD60	Ped_GetSpecialAbilityComponent	A-004
+KEEP	citing line labelled high	0x1450CEF40	fwConfig_GetSizeOfPool	E-002,E-015,D-014,V-006,Q-012,H-001,C-003,W-002,W-009,M-003,M-007,M-008,M-009,J-006
+KEEP	citing line labelled high	0x1450FB340	fwEntity_GetFromHandle	F-013,E-011,Q-005
+KEEP	citing line labelled high	0x1451C3730	phLevel_AssignHandle	X-004
+KEEP	citing line labelled high	0x145453AB0	fwMapData_ConstructEntity	F-027,T-011,T-016,T-017
+KEEP	citing line labelled high	0x1455034A0	PathServer_GetPathResult	N-003,N-005
+KEEP	entry uniformly high	0x14589F1F0	gameSkeleton_SetCurrentUpdateType	G-004
+KEEP	entry uniformly high	0x14589F3D0	gameSkeleton_PopUpdateGroup	G-004
+KEEP	citing line labelled high	0x1459A31D0	PauseToken_Release	Y-003,Y-008
+KEEP	entry uniformly high	0x1459B27D0	phSimulator_StoreGravityVec	X-002
+KEEP	entry uniformly high	0x145AD76B0	InitEntityAndWorldPools	E-004
+KEEP	citing line labelled high	0x146DD5290	g_phGravity	X-002
+KEEP	citing line labelled high	0x1471BFD00	g_sysTaskPools	G-007,G-009
+KEEP	citing line labelled high	0x1475DF048	g_d3dDevice11_out	P-006,R-007
+KEEP	citing line labelled high	0x148759D00	g_d3dDevice	F-019,P-006,R-007
+KEEP	citing line labelled high	0x1499AAE70	g_BlipComponentPool	M-007
+KEEP	citing line labelled high	0x14A922F98	g_StatsMgr	A-020,A-022,A-024,A-025,A-028
+KEEP	citing line labelled high	0x14A943788	g_fwTimer_System	L-011,O-003,Y-002,Y-008
+KEEP	citing line labelled high	0x14A9AD760	g_PlayerInfoTuning	D-012,D-016,A-003
+KEEP	citing line labelled high	0x14A9E90E8	g_Garages_data	O-002,O-005
+KEEP	citing line labelled high	0x14A9E9104	g_NumScriptGarages	O-002,O-005,O-008
+KEEP	citing line labelled high	0x14AB46190	g_WeatherPrevNextBlend	Z-005,Z-006
+KEEP	citing line labelled high	0x14AB48D40	g_TimeCycleFrame	Z-007
+KEEP	citing line labelled high	0x14AB56E38	g_LocalPlayerPed	F-022,D-007,D-009,D-010,D-012,D-013,A-004,C-006,M-010,O-003,J-010
+KEEP	citing line labelled high	0x14AB56F20	g_FocusEntityMgr	M-002
+KEEP	citing line labelled high	0x14ABB6918	g_PedPool	F-026,E-009,G-009,L-015,D-010,Q-005,M-002,N-003
+KEEP	citing line labelled high	0x14ABBE7C0	g_EntityPoolsByType	F-013,E-009,E-011,E-015,D-011,Q-013,M-002
+KEEP	citing line labelled high	0x14ABBEEF0	g_GameConfig	E-002,E-015,G-009,L-003,V-008,N-001
+KEEP	citing line labelled high	0x14ABBEF40	g_fwTimer_Game	G-002,G-009,L-001,L-007,L-011,T-009,A-003,W-004,Z-001,Z-002,Z-005,Z-008,N-003,O-003,Y-001,Y-002,Y-006,Y-007,Y-008,X-003,J-004,J-008
+KEEP	citing line labelled high	0x14ABBF348	g_phLevel	F-023,L-015,Q-011,Q-012,X-003,X-004
+KEEP	citing line labelled high	0x14ABCD210	g_strStreamingModules	G-008,G-009,D-006,T-001
+KEEP	citing line labelled high	0x14ABCE278	g_fwTimerCache	L-011,Y-002,Y-007,Y-008
+KEEP	citing line labelled high	0x14289D460	SaveOpPause_Release_cand	Y-004,Y-005,Y-008
+KEEP	citing line labelled high	0x142947720	PathRequest_SubmitDefault_maybe	N-005
+HEDGE	citing line labelled medium	0x1401F1400	fwuiBlipMgr_RemoveBlip	M-003,M-006
+HEDGE	entry uniformly medium	0x140540620	Entity_CanAcceptDamageEvent	A-046,A-051
+HEDGE	entry uniformly medium	0x140541530	Ped_CanAcceptDamageEvent	A-046,A-047,A-051
+HEDGE	citing line labelled medium	0x1409D8EC0	strStreamingEngine_UpdateGlobal	T-006,T-009,T-013,T-017
+HEDGE	citing line labelled medium	0x1412879E0	scrClass_FindMethodSlot	F-018,V-005,V-008,Q-003,Q-009,H-001,H-005
+HEDGE	citing line labelled medium	0x141537700	j_fwArchetypeManager_GetArchetype	E-012,D-002,D-006,D-013,T-010,T-012
+HEDGE	entry uniformly medium	0x14161DA80	DamageStage_ApplyHealth	A-043,A-046,A-051
+HEDGE	citing line labelled medium	0x14165D0B0	RoadNet_ResolveRegionHandles	N-006
+HEDGE	citing line labelled medium	0x1416CBE00	fwBasePool_ctor	E-003,W-002,M-007,M-010
+HEDGE	entry uniformly medium	0x14172B160	DamageStage_Compute	A-043,A-051
+HEDGE	citing line labelled medium	0x141C82B20	strStreaming_LoadAllRequestedObjects	T-006,T-007,T-009,T-013
+HEDGE	citing line labelled medium	0x141DD72B0	Crime_Submit	J-003,J-005,J-006,J-008,J-009,J-011
+HEDGE	citing line labelled medium	0x141EAA310	scrBind_Type_21C308508B7B3B75	Q-003,Q-009,C-006,X-007
+HEDGE	citing line labelled medium	0x142226130	fwTimer_Init	G-009,L-011,Y-001,Y-004,Y-008
+HEDGE	citing line labelled medium	0x142DC30C0	Wanted_ReportCrime	J-003,J-005,J-011
+HEDGE	citing line labelled medium	0x143324E70	StatMgr_SetString	A-023,A-025,A-028
+HEDGE	entry uniformly medium	0x143BA4E60	Damage_ApplyModifierChain	A-043,A-044,A-051
+HEDGE	citing line labelled medium	0x144E929D0	fwArchetypeManager_GetArchetype	E-012,D-002,D-006,D-013,T-010,T-012
+HEDGE	citing line labelled medium	0x1450DBE50	Ped_GetStaminaComponent	A-003
+HEDGE	citing line labelled medium	0x145334830	WeaponModifier_Get	W-003,W-007,W-008
+HEDGE	citing line labelled medium	0x145828B60	Wanted_Clear	J-003,J-004,J-011
+HEDGE	citing line labelled medium	0x145840750	fwuiBlipPool_Create	M-003
+HEDGE	citing line labelled medium	0x1474FC268	g_WaypointMgr	M-006
+HEDGE	citing line labelled medium	0x147BC6828	g_fwuiBlipPool	M-003
+HEDGE	citing line labelled medium	0x148617FD0	g_SunDirection	Z-007,Z-008
+HEDGE	citing line labelled medium	0x149DC62D0	g_POIMarkerMgr	M-008,M-010
+HEDGE	citing line labelled medium	0x14A02CEB8	g_IncidentPool	J-006
+HEDGE	citing line labelled medium	0x14A943768	g_fwTimer_NonScaledClipped	L-011,Y-002,Y-004,Y-008
+HEDGE	citing line labelled medium	0x14A9E88C0	g_RoadNetwork	N-006
+HEDGE	citing line labelled medium	0x14A9EC938	g_BuildingPool	E-003,E-009,T-011
+HEDGE	citing line labelled medium	0x14AB7F998	g_bEventGroupDeferAdds	V-007
+HEDGE	citing line labelled medium	0x14ABCD240	g_parTypeRegistry	F-012,G-009,V-001,H-005,Z-003,Z-004
+KEEP-HEDGED	entry uniformly medium	0x140279FD0	j_j_SunMoon_Update_maybe	Z-008
+KEEP-HEDGED	entry uniformly medium	0x140279FE0	j_SunMoon_Update_maybe	Z-008
+KEEP-HEDGED	citing line labelled medium	0x1428BB3F0	SaveOpPause_Update_cand	Y-005,Y-008
+KEEP-HEDGED	citing line labelled medium	0x1428BB490	SaveOpPause_Acquire_cand	Y-003,Y-005,Y-008
+KEEP-HEDGED	entry uniformly medium	0x1454FFCD0	SunMoon_Update_maybe	Z-008
+KEEP-HEDGED	citing line labelled medium	0x14A9B33C0	g_phMaterialMgr_guess	X-006
+REVERT-OR-HEDGE	entry uniformly low	0x1449A7360	VehicleEngine_GetA4OverA8Ratio	C-008,C-009
+REVERT-OR-HEDGE	citing line labelled low	0x1450BB780	Entity_GetComponent46	D-011,D-016,O-006
+REVERT-OR-HEDGE	citing line labelled low	0x146DC9BC0	g_parStub_HandlingDrive_EDF48412	C-004,C-009

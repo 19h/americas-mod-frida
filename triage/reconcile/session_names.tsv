@@ -1,0 +1,602 @@
+tier	ea	name	baseline	is_func	ledger_ids	verified_by	line_conf	entry_conf_max	entry_conf_min	superseded_ids	comment_tags
+T1-coordinator-verified	0x1402BA4E0	Entity_GetHealth	sub_1402BA4E0	1	F-022,F-037,D-008,D-009,A-001,C-002	F-037	high	high	low	A-001	
+T1-coordinator-verified	0x1402BA570	Entity_GetDefaultMaxHealth	sub_1402BA570	1	F-022,F-034,F-037,D-008,C-002,C-009	F-034,F-037		high	low		
+T1-coordinator-verified	0x1402BAC90	Vehicle_GetHealth	sub_1402BAC90	1	F-022,F-034,F-037,C-002,C-009	F-034,F-037		high	low		C-002
+T1-coordinator-verified[thunk]	0x1402BACD0	j_Entity_GetDefaultMaxHealth	sub_1402BACD0	1	F-022,F-034,F-037,D-008,C-002,C-009	F-034,F-037		high	low		
+T1-coordinator-verified	0x1409B1440	Wanted_RecomputeLevel	sub_1409B1440	1	F-041,J-001,J-003,J-004,J-011	F-041	high	high	low		J-001
+T1-coordinator-verified	0x1409B1490	Wanted_LevelFromPoints	sub_1409B1490	1	F-041,J-001,J-002,J-006	F-041		high	low		J-002
+T1-coordinator-verified	0x140D8A770	Waypoint_IsSet	sub_140D8A770	1	F-033,M-006	F-033		high	low		M-006
+T1-coordinator-verified	0x140F51CB0	camManager_PublishRenderedFrame	sub_140F51CB0	1	F-039,R-004,R-005,R-006,R-008,Y-004,Y-008	F-039	medium	high	low	R-005	
+T1-coordinator-verified	0x1412C9A60	CBullet_Create	sub_1412C9A60	1	F-035,W-002,W-003	F-035		high	medium	W-003	
+T1-coordinator-verified	0x1415120B0	CClock_Update	sub_1415120B0	1	F-032,Z-002	F-032		high	medium		Z-002
+T1-coordinator-verified	0x14191D9B0	Ped_SetHealth	sub_14191D9B0	1	F-037,A-041,A-042,A-051	F-037		high	medium		
+T1-coordinator-verified	0x141A36C70	StoredVehicle_Ctor	sub_141A36C70	1	F-038,O-005,O-006	F-038		high	low		
+T1-coordinator-verified	0x141AB9B20	CClock_SetTime	sub_141AB9B20	1	F-032,Z-001,Z-003	F-032		high	low		
+T1-coordinator-verified	0x141C729D0	StoredVehicle_StoreFromVehicle	sub_141C729D0	1	F-038,O-005,O-006	F-038		high	low		O-006
+T1-coordinator-verified	0x142108DC0	Melee_UpdateDodgeTimeScale	sub_142108DC0	1	F-039,Y-004,Y-008	F-039	high	high	low		
+T1-coordinator-verified	0x1422264D0	fwTimer_Update	sub_1422264D0	1	F-039,L-004,L-011,L-013,Y-001,Y-002,Y-003,Y-004,Y-005,Y-006,Y-007,Y-008	F-039	high	high	low	L-004,Y-007	Y-001
+T1-coordinator-verified	0x1422ADAA0	Waypoint_Clear	sub_1422ADAA0	1	F-033,M-006	F-033	medium	high	low		
+T1-coordinator-verified	0x1422ADAF0	WaypointMgr_ClearSlot	sub_1422ADAF0	1	F-033,M-006	F-033	high	high	low		
+T1-coordinator-verified	0x1422E06E0	Waypoint_Set	sub_1422E06E0	1	F-033,M-006	F-033	medium	high	low		
+T1-coordinator-verified	0x142367480	Wanted_SetLevel	sub_142367480	1	F-041,J-003,J-004,J-005,J-006,J-011	F-041	high	high	low		J-003
+T1-coordinator-verified	0x142526430	CWeapon_FireBullets	sub_142526430	1	F-035,W-006	F-035		high	medium		
+T1-coordinator-verified[thunk]	0x143013920	j_CClock_SetTime	sub_143013920	1	F-032,Z-001,Z-003	F-032		high	low		
+T1-coordinator-verified	0x143A8DEF0	ScriptRoute_Request	sub_143A8DEF0	1	F-036,N-007	F-036	high	high	low		N-007
+T1-coordinator-verified	0x144DB7B80	Entity_GetDamageComponent	sub_144DB7B80	1	F-037,D-008,D-009,A-001,A-040,C-002	F-037	low	high	low	A-001	
+T1-coordinator-verified	0x14524FBF0	Entity_GetDamageFraction	sub_14524FBF0	1	F-034,D-008,C-002,C-009	F-034	low	high	low		C-002
+T1-coordinator-verified[thunk]	0x14556CAF0	j_Entity_GetDamageComponent	sub_14556CAF0	1	F-037,D-008,D-009,A-001,A-040,C-002	F-037	low	high	low	A-001	
+T1-coordinator-verified	0x1456E3A80	Wanted_OnLevelChanged	sub_1456E3A80	1	F-041,J-001,J-004,J-010,J-011	F-041	high	high	low		J-004
+T1-coordinator-verified	0x145828EB0	Wanted_SetPoints	sub_145828EB0	1	F-041,J-003,J-005,J-006,J-008,J-011	F-041	high	high	low		J-003
+T1-coordinator-verified	0x14594B040	VehSnapshotStore_Create	sub_14594B040	1	F-038,O-007	F-038		high	low	O-007	O-007
+T1-coordinator-verified	0x1459B2640	phSimulator_SetGravity	sub_1459B2640	1	F-040,X-002	F-040	high	high	high		X-002
+T1-coordinator-verified	0x146DD5D7C	g_phGravityMag	dword_146DD5D7C	0	F-040,X-002	F-040		high	high		
+T1-coordinator-verified	0x146DD88F0	g_TimeScaleSlots	xmmword_146DD88F0	0	F-039,L-011,Y-004,Y-008	F-039	medium	high	low		Y-004
+T1-coordinator-verified	0x146DF5B80	g_fTimeScale	dword_146DF5B80	0	F-039,L-011,Y-002,Y-004,Y-008	F-039		high	low		
+T1-coordinator-verified	0x1498F8278	g_bScriptTimeScaleLocked	byte_1498F8278	0	F-039,Y-002,Y-004,Y-005,Y-008	F-039	high	high	low		
+T1-coordinator-verified	0x14A020540	g_WantedTuning	xmmword_14A020540	0	F-041,J-002,J-007	F-041	high	high	low		J-007
+T1-coordinator-verified	0x14A4B9C28	g_VehSnapshotStore	xmmword_14A4B9C28	0	F-038,O-007	F-038		high	low	O-007	O-007
+T1-coordinator-verified	0x14AB5CDC0	g_ClockDateTime	ymmword_14AB5CDC0	0	F-032,Z-001	F-032		high	medium		
+T1-coordinator-verified	0x14AB778B0	g_bTimeScaleUseMax	dword_14AB778B0	0	F-039,L-011,Y-004,Y-008	F-039		high	low		
+T1-coordinator-verified	0x14ABBE2E0	g_bGamePaused	byte_14ABBE2E0	0	F-039,L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008	F-039	high	high	low		Y-003
+T1-coordinator-verified	0x14ABBE2E1	g_bSystemPaused	byte_14ABBE2E1	0	F-039,L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008	F-039	high	high	low		Y-003
+T2-high[thunk]	0x140255B50	j_PathServer_IsRequestComplete	sub_140255B50	1	N-003,N-005		high	high	low		
+T2-high	0x1402561B0	PathServer_IsRequestComplete	sub_1402561B0	1	N-003,N-005		high	high	low		
+T2-high[thunk]	0x14040EC50	j_fwEntity_GetFromHandle	sub_14040EC50	1	F-013,E-011,Q-005		high	high	high		
+T2-high	0x1408DC3D0	AttrPool_ApplyDelta0	sub_1408DC3D0	1	A-002			high	high		
+T2-high	0x1408DC4A0	AttrPool_Recompute	sub_1408DC4A0	1	A-002			high	high		A-002
+T2-high	0x1408DC650	AttrPool_DistributeDelta	sub_1408DC650	1	A-002			high	high		
+T2-high	0x1408DC730	HealthSeg_AddCurrent	sub_1408DC730	1	A-002,A-048,A-051			high	high		
+T2-high	0x1408DC880	HealthSeg_SubtractCurrent	sub_1408DC880	1	A-002,A-048,A-051			high	high		
+T2-high	0x1409AF380	PedWanted_Update	sub_1409AF380	1	J-003,J-008,J-011		high	high	low		J-008
+T2-high	0x1409D9030	strStreamingEngine_Update	sub_1409D9030	1	T-013,T-014,T-017		high	high	medium		
+T2-high	0x140A8A8E0	CVehicle_ctor	sub_140A8A8E0	1	E-009			high	high		
+T2-high	0x140AC6A20	phSimulator_Update	sub_140AC6A20	1	X-003		high	high	medium		X-003
+T2-high	0x140AFFA10	StatMap_GetFloat	sub_140AFFA10	1	A-024,A-028		high	high	medium		
+T2-high	0x140C83120	BlipComponent_GetBlip	sub_140C83120	1	M-007		high	high	low		
+T2-high[thunk]	0x140EDB980	j_PathServer_RequestPath	sub_140EDB980	1	N-003,N-005		high	high	low		
+T2-high	0x140EDC170	PathRequestParams_Init	sub_140EDC170	1	N-005,N-007		high	high	low		N-005
+T2-high	0x140EDCAA0	PathServer_RequestPath	sub_140EDCAA0	1	N-003,N-005		high	high	low		
+T2-high	0x1410CDB50	CPed_GetFromHandle	sub_1410CDB50	1	E-011,Q-005		high	high	high		
+T2-high[thunk]	0x1411DDA40	j_PathServer_GetPathResult	sub_1411DDA40	1	N-003,N-005		high	high	low		
+T2-high	0x14124C930	Ped_GetBreatheComponent	sub_14124C930	1	A-004		high	high	low		
+T2-high	0x14186A850	AttrPool_SetValue	sub_14186A850	1	A-002,A-041			high	high		
+T2-high	0x1418F7170	Ped_ClampHealthToTier	sub_1418F7170	1	A-041,A-051			high	high		
+T2-high	0x141971180	Stamina_Change	sub_141971180	1	A-002,A-003		high	high	medium		A-003
+T2-high	0x1419C2430	strStreamingModuleMgr_AddModule	sub_1419C2430	1	G-008,D-013,T-001,N-001		high	high	low		
+T2-high	0x1419CA0B0	strStreamingModule_ctor	sub_1419CA0B0	1	F-007,G-008,T-001		high	high	medium		
+T2-high	0x141A95C70	RoadNet_ClosestRoadEdgePoint	sub_141A95C70	1	N-006		high	high	low		
+T2-high	0x141AD0FD0	sysIpcCreateThread	sub_141AD0FD0	1	G-007,P-005,H-001,R-002		high	high	medium		
+T2-high	0x141B507A0	RenderThread_SetRenderFunction	sub_141B507A0	1	L-009,L-013			high	high		
+T2-high	0x141D109B0	rage_Run	sub_141D109B0	1	S-005,G-001		high	high	medium		
+T2-high	0x141F128F0	WorldTaskGraph_Build		1	L-008,L-013,L-014,L-015,L-016,L-017,T-014,M-008,N-005		high	high	low	L-008,L-016	
+T2-high	0x141FAE9D0	CPed_ctor	sub_141FAE9D0	1	E-009			high	high		
+T2-high	0x14221EDC0	rage_AppInit	sub_14221EDC0	1	G-001,G-007		high	high	medium		
+T2-high	0x14221EF90	rage_AppShutdown	sub_14221EF90	1	G-001		high	high	high		
+T2-high	0x1422269B0	PauseToken_Acquire	sub_1422269B0	1	Y-003,Y-008		high	high	low		Y-003
+T2-high	0x142226A50	fwTimer_RequestGamePause	sub_142226A50	1	L-011,Y-003,Y-005,Y-008		high	high	low		
+T2-high	0x142226A60	fwTimer_RequestGameUnpause	sub_142226A60	1	Y-003,Y-005,Y-008		high	high	low		
+T2-high	0x142226A90	TimeScale_SetUseMax	sub_142226A90	1	Y-004,Y-005,Y-008		high	high	low		
+T2-high	0x1423679F0	Wanted_ClearForPed	sub_1423679F0	1	J-003,J-011		high	high	low		
+T2-high	0x142370E70	Weather_ClearOverride	sub_142370E70	1	Z-005		high	high	medium		
+T2-high	0x142370EB0	Weather_StartTransition	sub_142370EB0	1	Z-005		high	high	medium		Z-005
+T2-high	0x142371E60	Weather_ForceNow	sub_142371E60	1	Z-005		high	high	medium		Z-005
+T2-high	0x1423CEFB0	RenderThread_Entry	sub_1423CEFB0	1	G-007,L-009,R-002		high	high	medium		
+T2-high	0x1423CEFE0	RenderThread_Main	sub_1423CEFE0	1	G-007,L-009,P-005,R-002		high	high	medium		
+T2-high	0x142478440	grcDevice_InitClass	sub_142478440	1	P-006,P-012,R-007		high	high	low		
+T2-high	0x14265D960	CEntity_SetPosition_base	sub_14265D960	1	D-001,D-003,X-005		high	high	low	D-003	X-005
+T2-high	0x1429437C0	Garages_AddGarage	sub_1429437C0	1	O-002,O-005,O-010		high	high	low	O-002	O-002
+T2-high	0x142A56E30	fwuiBlip_PushStyle	sub_142A56E30	1	M-005		high	high	low		M-005
+T2-high	0x142B83BC0	Ped_ChangeHealth	sub_142B83BC0	1	A-041,A-051			high	high		
+T2-high	0x1430138D0	CClock_SetMsPerGameMinute	sub_1430138D0	1	Z-003		high	high	low		
+T2-high	0x143195630	Entity_GetVelocityByHandle	sub_143195630	1	D-011,D-016,C-006		high	high	low	D-016	
+T2-high[thunk]	0x143CDD800	j_CClock_SetMsPerGameMinute	sub_143CDD800	1	Z-003		high	high	low		
+T2-high[thunk]	0x143DE2540	j_scrVM_Interpret	sub_143DE2540	1	F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012		high	high	medium	Q-002,Q-003	
+T2-high	0x143DE2550	scrVM_Interpret	sub_143DE2550	1	F-021,Q-001,Q-002,Q-003,Q-008,K-004,K-012		high	high	medium	Q-002,Q-003	
+T2-high	0x143E957B0	TimeScale_SetScriptSlot	sub_143E957B0	1	Y-004,Y-005,Y-008		high	high	low		
+T2-high	0x144BBD820	PedHealth_ApplyDeltaClamped	sub_144BBD820	1	A-002,A-041,A-051			high	high		
+T2-high	0x144BE6820	ScriptRoute_GetStatus	sub_144BE6820	1	N-007		high	high	low		
+T2-high[thunk]	0x144EACC70	j_rage_AppFrame	sub_144EACC70	1	G-001,G-002,L-001		high	high	medium		
+T2-high	0x144EACC80	rage_AppFrame	sub_144EACC80	1	G-001,G-002,L-001		high	high	medium		
+T2-high	0x144F0EB80	NavMesh_GetByIndex	sub_144F0EB80	1	N-004		high	high	low		
+T2-high	0x144F0EBB0	NavMeshStore_GetByIndex	sub_144F0EBB0	1	N-001,N-004		high	high	low		
+T2-high	0x144F8C620	FocusEntityMgr_GetEntity	sub_144F8C620	1	M-002		high	high	medium		
+T2-high	0x14504FD60	Ped_GetSpecialAbilityComponent	sub_14504FD60	1	A-004		high	high	low		
+T2-high	0x1450CEF40	fwConfig_GetSizeOfPool	sub_1450CEF40	1	E-002,E-015,D-014,V-006,Q-012,H-001,C-003,W-002,W-009,M-003,M-007,M-008,M-009,J-006		high	high	low	W-009	
+T2-high	0x1450FB340	fwEntity_GetFromHandle	sub_1450FB340	1	F-013,E-011,Q-005		high	high	high		
+T2-high	0x1451C3730	phLevel_AssignHandle	sub_1451C3730	1	X-004		high	high	medium		
+T2-high	0x145453AB0	fwMapData_ConstructEntity	sub_145453AB0	1	F-027,T-011,T-016,T-017		high	high	low	T-011	
+T2-high	0x1455034A0	PathServer_GetPathResult	sub_1455034A0	1	N-003,N-005		high	high	low		N-003
+T2-high	0x14589F1F0	gameSkeleton_SetCurrentUpdateType	sub_14589F1F0	1	G-004			high	high		
+T2-high	0x14589F3D0	gameSkeleton_PopUpdateGroup	sub_14589F3D0	1	G-004			high	high		
+T2-high	0x1459A31D0	PauseToken_Release	sub_1459A31D0	1	Y-003,Y-008		high	high	low		
+T2-high	0x1459B27D0	phSimulator_StoreGravityVec	sub_1459B27D0	1	X-002			high	high		
+T2-high	0x145AD76B0	InitEntityAndWorldPools	sub_145AD76B0	1	E-004			high	high		
+T2-high	0x146DD5290	g_phGravity	xmmword_146DD5290	0	X-002		high	high	high		
+T2-high	0x1471BFD00	g_sysTaskPools	qword_1471BFD00	0	G-007,G-009		high	high	medium		
+T2-high	0x1475DF048	g_d3dDevice11_out	qword_1475DF048	0	P-006,R-007		high	high	medium		
+T2-high	0x148759D00	g_d3dDevice	qword_148759D00	0	F-019,P-006,R-007		high	high	medium		
+T2-high	0x1499AAE70	g_BlipComponentPool	qword_1499AAE70	0	M-007		high	high	low		
+T2-high	0x14A922F98	g_StatsMgr	qword_14A922F98	0	A-020,A-022,A-024,A-025,A-028		high	high	medium	A-020	A-020,A-022
+T2-high	0x14A943788	g_fwTimer_System	qword_14A943788	0	L-011,O-003,Y-002,Y-008		high	high	low		
+T2-high	0x14A9AD760	g_PlayerInfoTuning	qword_14A9AD760	0	D-012,D-016,A-003		high	high	medium	D-012,D-016	
+T2-high	0x14A9E90E8	g_Garages_data	qword_14A9E90E8	0	O-002,O-005		high	high	low	O-002	
+T2-high	0x14A9E9104	g_NumScriptGarages	dword_14A9E9104	0	O-002,O-005,O-008		high	high	low	O-002	
+T2-high	0x14AB46190	g_WeatherPrevNextBlend	dword_14AB46190	0	Z-005,Z-006		high	high	medium		
+T2-high	0x14AB48D40	g_TimeCycleFrame	xmmword_14AB48D40	0	Z-007		high	high	medium		
+T2-high	0x14AB56E38	g_LocalPlayerPed	qword_14AB56E38	0	F-022,D-007,D-009,D-010,D-012,D-013,A-004,C-006,M-010,O-003,J-010		high	high	low	D-012	
+T2-high	0x14AB56F20	g_FocusEntityMgr	qword_14AB56F20	0	M-002		high	high	medium		
+T2-high	0x14ABB6918	g_PedPool	qword_14ABB6918	0	F-026,E-009,G-009,L-015,D-010,Q-005,M-002,N-003		high	high	low		
+T2-high	0x14ABBE7C0	g_EntityPoolsByType	qword_14ABBE7C0	0	F-013,E-009,E-011,E-015,D-011,Q-013,M-002		high	high	low		
+T2-high	0x14ABBEEF0	g_GameConfig	qword_14ABBEEF0	0	E-002,E-015,G-009,L-003,V-008,N-001		high	high	low		
+T2-high	0x14ABBEF40	g_fwTimer_Game	xmmword_14ABBEF40	0	G-002,G-009,L-001,L-007,L-011,T-009,A-003,W-004,Z-001,Z-002,Z-005,Z-008,N-003,O-003,Y-001,Y-002,Y-006,Y-007,Y-008,X-003,J-004,J-008		high	high	low	Y-007	
+T2-high	0x14ABBF348	g_phLevel	qword_14ABBF348	0	F-023,L-015,Q-011,Q-012,X-003,X-004		high	high	medium		
+T2-high	0x14ABCD210	g_strStreamingModules	qword_14ABCD210	0	G-008,G-009,D-006,T-001		high	high	medium	D-006	
+T2-high	0x14ABCE278	g_fwTimerCache	ymmword_14ABCE278	0	L-011,Y-002,Y-007,Y-008		high	high	low	Y-007	
+T2-high(hedged-name;may drop suffix)	0x14289D460	SaveOpPause_Release_cand	sub_14289D460	1	Y-004,Y-005,Y-008		high	high	low		
+T2-high(hedged-name;may drop suffix)	0x142947720	PathRequest_SubmitDefault_maybe	sub_142947720	1	N-005		high	high	low		
+T3-medium(UNHEDGED;add suffix)	0x1400E9520	strStreaming_RemoveObject	sub_1400E9520	1	T-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140136980	strStreaming_RequestObject	sub_140136980	1	F-020,T-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1401807D0	StatKey_Init	sub_1401807D0	1	H-005,A-021,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14019BBB0	StatKey_ResolveContext	sub_14019BBB0	1	A-021,A-028			high	medium		A-021
+T3-medium(UNHEDGED;add suffix)	0x1401E0FD0	CDynamicEntity_UpdatePhysicsFromEntity	sub_1401E0FD0	1	X-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1401E1A20	CVehicle_UpdatePhysicsFromEntity	sub_1401E1A20	1	X-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1401F1400	fwuiBlipMgr_RemoveBlip	sub_1401F1400	1	M-003,M-006		medium	high	low		M-003
+T3-medium(UNHEDGED;add suffix)	0x1403E7DE0	Ped_IsInVehicle	sub_1403E7DE0	1	F-026,D-010,D-016			high	medium	D-016	
+T3-medium(UNHEDGED;add suffix)	0x140427C50	BlipCoordSource_GetPosition	sub_140427C50	1	M-004			high	medium		M-004
+T3-medium(UNHEDGED;add suffix)	0x140470A10	CStreaming_SceneGraphJoin	sub_140470A10	1	L-007,T-014,T-017			high	medium		G-004
+T3-medium(UNHEDGED;add suffix)	0x140540620	Entity_CanAcceptDamageEvent	sub_140540620	1	A-046,A-051			medium	medium		
+T3-medium(UNHEDGED;add suffix)	0x140541530	Ped_CanAcceptDamageEvent	sub_140541530	1	A-046,A-047,A-051			medium	medium		
+T3-medium(UNHEDGED;add suffix)	0x1405DCC40	TimeCycle_Update	sub_1405DCC40	1	Z-005,Z-007			high	medium		Z-007
+T3-medium(UNHEDGED;add suffix)	0x1405DDDA0	TimeCycle_BlendKeyframes	sub_1405DDDA0	1	Z-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1405FDA70	CWeapon_GetRange	sub_1405FDA70	1	W-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140698EE0	StatMap_GetU64	sub_140698EE0	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1406CB9D0	phSimulator_UpdateInternal	sub_1406CB9D0	1	X-003			high	medium		X-003
+T3-medium(UNHEDGED;add suffix)	0x1406CBC70	phSimulator_PushOutLoop_max10	sub_1406CBC70	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1406CCCD0	phSimulator_CollidePass	sub_1406CCCD0	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1406CDFC0	camGetRenderedFarClip	sub_1406CDFC0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1406FE3D0	StatMgr_SetFloat	sub_1406FE3D0	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1406FE490	StatMgr_SetDataAt	sub_1406FE490	1	A-023,A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1407CE5C0	camGetRenderedRight	sub_1407CE5C0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1407CE5D0	camGetRenderedUp	sub_1407CE5D0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140812620	CApp_RunGame_Update	sub_140812620	1	G-003,L-001,L-004,Y-001,Y-007			high	medium	G-003,L-004,Y-007	
+T3-medium(UNHEDGED;add suffix)	0x1408DC3E0	AttrPool_ApplyDelta	sub_1408DC3E0	1	A-002,A-003,A-041			high	medium		A-002
+T3-medium(UNHEDGED;add suffix)	0x1409D8EC0	strStreamingEngine_UpdateGlobal	sub_1409D8EC0	1	T-006,T-009,T-013,T-017		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x1409D9C30	fwMapDataStore_ProcessPendingContents	sub_1409D9C30	1	T-013,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1409DA140	fwMapDataStore_ConstructPendingEntities	sub_1409DA140	1	T-013,T-014,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140A858E0	phLevel_AddObject	sub_140A858E0	1	X-004			high	medium		X-004
+T3-medium(UNHEDGED;add suffix)	0x140AA4F70	StatMap_GetU32	sub_140AA4F70	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140AC6A10	phSimulator_UpdateGlobal	sub_140AC6A10	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140B0C990	Weather_Update	sub_140B0C990	1	Z-005,Z-006			high	medium		Z-006
+T3-medium(UNHEDGED;add suffix)	0x140B18E10	WorldTaskGraph_WaitFinish	sub_140B18E10	1	L-007,L-008,L-013,L-017,Q-008			high	medium	L-008	
+T3-medium(UNHEDGED;add suffix)	0x140C1A840	fwuiBlipMgr_Get	sub_140C1A840	1	M-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140C6C630	camManager_Update	sub_140C6C630	1	L-008,L-015,R-004			high	medium	L-008	
+T3-medium(UNHEDGED;add suffix)	0x140C884B0	parTypeRegistry_CreateDescriptor	sub_140C884B0	1	F-012,S-006,V-001,V-003,H-001,C-003			high	medium	S-006	
+T3-medium(UNHEDGED;add suffix)	0x140C88520	parTypeDescriptor_ctor	sub_140C88520	1	F-012,V-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140C885D0	parTypeRegistry_Insert	sub_140C885D0	1	F-012,V-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140C88700	parTypeDescriptor_InitFromStub	sub_140C88700	1	F-012,V-001,V-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140CA3370	CStreaming_SceneGraphKick	sub_140CA3370	1	L-007,T-014,T-017			high	medium		G-004
+T3-medium(UNHEDGED;add suffix)	0x140CA3740	StatMap_GetInt	sub_140CA3740	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140CFE170	TimeCycle_SelectSamplesBySun	sub_140CFE170	1	Z-007			high	medium		Z-007
+T3-medium(UNHEDGED;add suffix)	0x140DEEE40	parMember_CreateAccessor	sub_140DEEE40	1	V-001,V-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140DFA360	CWeapon_SetClipAmmo	sub_140DFA360	1	W-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140E2A370	fwArchetypeManager_FindPendingIdFromKey	sub_140E2A370	1	D-013,D-016			high	medium	D-016	
+T3-medium(UNHEDGED;add suffix)	0x140FAFFE0	Ped_IsProofAgainstDamageType	sub_140FAFFE0	1	A-043,A-045,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x140FB0030	DamageMultTable_Get	sub_140FB0030	1	A-045,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1410344A0	CClock_GetMsPerGameMinute	sub_1410344A0	1	Z-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1410D75F0	StatKey_InitSlot	sub_1410D75F0	1	H-005,A-021,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1412879E0	scrClass_FindMethodSlot	sub_1412879E0	1	F-018,V-005,V-008,Q-003,Q-009,H-001,H-005		medium	high	low	Q-003	
+T3-medium(UNHEDGED;add suffix)	0x1412D05D0	StatMap_GetType	sub_1412D05D0	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1412E1260	CWeapon_CalcClipSize	sub_1412E1260	1	W-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1412E1F80	CWeapon_Reload	sub_1412E1F80	1	W-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14134FA30	fwuiBlip_SetSource	sub_14134FA30	1	M-003,M-004			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x1413E8BB0	j_camGetRenderedForward	sub_1413E8BB0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14151A180	DamageComp_CreateHandler	sub_14151A180	1	A-040,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14151C860	PedHealthHandler_ctor	sub_14151C860	1	A-040,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x141537700	j_fwArchetypeManager_GetArchetype	sub_141537700	1	E-012,D-002,D-006,D-013,T-010,T-012		medium	high	low	D-002,D-006	
+T3-medium(UNHEDGED;add suffix)	0x1415E77F0	TimeCycle_Init	sub_1415E77F0	1	Z-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14161DA80	DamageStage_ApplyHealth	sub_14161DA80	1	A-043,A-046,A-051			medium	medium		
+T3-medium(UNHEDGED;add suffix)	0x14165D0B0	RoadNet_ResolveRegionHandles	sub_14165D0B0	1	N-006		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x1416CBE00	fwBasePool_ctor	sub_1416CBE00	1	E-003,W-002,M-007,M-010		medium	high	low	E-003	
+T3-medium(UNHEDGED;add suffix)	0x14172B160	DamageStage_Compute	sub_14172B160	1	A-043,A-051			medium	medium		
+T3-medium(UNHEDGED;add suffix)	0x14172B5C0	Damage_Finalize	sub_14172B5C0	1	A-040,A-043,A-045,A-047,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141795010	Stat_Increment	sub_141795010	1	A-025,A-028			high	medium		A-025
+T3-medium(UNHEDGED;add suffix)	0x1417CACA0	scrThread_AllocateThreads	sub_1417CACA0	1	S-005,Q-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1417CAD10	GtaThread_ctor	sub_1417CAD10	1	S-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14186A7B0	AttrPool_RefillAll	sub_14186A7B0	1	A-002,A-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141895E90	fwBasePool24_ctor	sub_141895E90	1	E-008,V-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1418F70E0	Ped_ComputeHealthLoss	sub_1418F70E0	1	A-041,A-042,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1419124E0	StatMap_GetBool	sub_1419124E0	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14191D850	DamageResp_ApplyHealth	sub_14191D850	1	A-042,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14191DA10	PedHealth_SetValueClamped	sub_14191DA10	1	A-040,A-041,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141943A10	Vehicle_GetHandlingDataComponent_2	sub_141943A10	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x141A3A870	CPed_UpdatePhysicsFromEntity	sub_141A3A870	1	X-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141A57430	CVehicle_SetPosition	sub_141A57430	1	X-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141AC9120	DamageEvent_Dispatch	sub_141AC9120	1	A-040,A-047,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141AD0D60	sysTaskPool_Init	sub_141AD0D60	1	G-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141AD0EF0	sysIpcCreateThread_Simple	sub_141AD0EF0	1	G-007,L-009,P-006,N-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141BB1B00	gameSkeleton_RegisterUpdateSystem	sub_141BB1B00	1	G-004,T-014,H-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141BB1B60	gameSkeleton_PushUpdateGroup	sub_141BB1B60	1	G-004,T-014,H-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141BB1BD0	gameSkeleton_AddDependency	sub_141BB1BD0	1	G-004,H-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141BB1C30	gameSkeleton_RegisterShutdownSystem	sub_141BB1C30	1	S-002,G-004,H-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141BB1CF0	gameSkeleton_RegisterInitSystem	sub_141BB1CF0	1	F-014,S-002,G-004,G-006,H-001,Z-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141C18340	scrThread_Reset	sub_141C18340	1	S-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141C82B20	strStreaming_LoadAllRequestedObjects		1	T-006,T-007,T-009,T-013		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x141C9AD10	CStatsMgr_ctor	sub_141C9AD10	1	A-020,A-028			high	medium	A-020	
+T3-medium(UNHEDGED;add suffix)	0x141DB2DB0	phLevel_Init	sub_141DB2DB0	1	Q-012,X-003,X-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141DD72B0	Crime_Submit	sub_141DD72B0	1	J-003,J-005,J-006,J-008,J-009,J-011		medium	high	low		J-005
+T3-medium(UNHEDGED;add suffix)	0x141DDDDA0	CSceneGraph_Build	sub_141DDDDA0	1	T-014,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x141EAA310	scrBind_Type_21C308508B7B3B75	sub_141EAA310	1	Q-003,Q-009,C-006,X-007		medium	high	low	Q-003	
+T3-medium(UNHEDGED;add suffix)	0x142013860	StatMgr_SetU32	sub_142013860	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142013AE0	StatMgr_SetU64	sub_142013AE0	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1421B6960	CGame_ShutdownSession	sub_1421B6960	1	L-002,L-003,L-013,V-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1421B7680	CGame_InitSession_Masks4_8	sub_1421B7680	1	L-003,L-013			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14221C1F0	sysTaskPool_WorkerMain	sub_14221C1F0	1	G-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142225EC0	gameSkeleton_FindSystemData	sub_142225EC0	1	S-002,G-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142226130	fwTimer_Init	sub_142226130	1	G-009,L-011,Y-001,Y-004,Y-008		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x142240DA0	CApp_CoreInit	sub_142240DA0	1	G-003,G-007,G-009,L-002,L-009,P-006,R-001			high	medium	G-003	
+T3-medium(UNHEDGED;add suffix)	0x142246930	CApp_FrameBegin	sub_142246930	1	G-003,L-004,L-012,L-013,Y-001,Y-007			high	medium	G-003,L-004,Y-007	
+T3-medium(UNHEDGED;add suffix)	0x142246970	CApp_FrameEnd	sub_142246970	1	G-003,L-004,L-012,L-013			high	medium	G-003,L-004	
+T3-medium(UNHEDGED;add suffix)	0x1422A1F80	SceneGraphTask_ConstructMapEntities	sub_1422A1F80	1	T-014,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1422A2C90	SceneGraphTask_BoxStreamerRequest	sub_1422A2C90	1	T-014,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14236DB70	Weather_LoadAll	sub_14236DB70	1	Z-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14236EEC0	Weather_LoadXmlFile	sub_14236EEC0	1	Z-004			high	medium		Z-004
+T3-medium(UNHEDGED;add suffix)	0x142370F50	Weather_UpdateSchedule	sub_142370F50	1	Z-005,Z-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142371B40	Weather_UpdateTransition	sub_142371B40	1	Z-005,Z-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1423CF210	RenderThread_Frame	sub_1423CF210	1	L-009,P-005,P-006,R-002,R-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1423CF6A0	RenderThread_SyncMain	sub_1423CF6A0	1	F-017,G-003,L-004,L-009,L-012,L-013			high	medium	G-003,L-004	
+T3-medium(UNHEDGED;add suffix)	0x1424A5CF0	CPedFactory_AllocAndConstructPed	sub_1424A5CF0	1	E-008,E-012			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142578290	PathServer_ThreadMain	sub_142578290	1	N-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1425975E0	TimeCycle_LoadCycleXml	sub_1425975E0	1	Z-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1426D22A0	DamageResp_Process	sub_1426D22A0	1	A-042,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14275FF10	FocusEntityMgr_SetEntity	sub_14275FF10	1	M-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14275FF60	FocusEntityMgr_SetPosAndVel	sub_14275FF60	1	M-002			high	medium		M-002
+T3-medium(UNHEDGED;add suffix)	0x1429410A0	Garage_IsVehicleInsideAndPermitted	sub_1429410A0	1	O-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1429D1780	GtaThread_Update	sub_1429D1780	1	S-005,S-006			high	medium	S-006	
+T3-medium(UNHEDGED;add suffix)	0x1429DEA20	scrThread_StartNewScript	sub_1429DEA20	1	S-003,S-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142A58430	fwuiBlip_ctor	sub_142A58430	1	M-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142A584E0	fwuiBlip_BaseInit	sub_142A584E0	1	M-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142D0E880	GameplayMarkerMgr_Create	sub_142D0E880	1	M-008			high	medium		M-008
+T3-medium(UNHEDGED;add suffix)	0x142D0EBB0	GameplayMarkerMgr_Remove	sub_142D0EBB0	1	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142D0F010	GameplayMarkerMgr_Update	sub_142D0F010	1	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142D0F170	GameplayMarkerMgr_UpdateAll	sub_142D0F170	1	M-008			high	medium		M-008
+T3-medium(UNHEDGED;add suffix)	0x142D13E40	GameplayMarkerDesc_ctor	sub_142D13E40	1	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142D13F00	GameplayMarkerContent_ctor	sub_142D13F00	1	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142DB10B0	StaminaComponent_Update	sub_142DB10B0	1	A-003,A-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x142DC30C0	Wanted_ReportCrime	sub_142DC30C0	1	J-003,J-005,J-011		medium	high	low		J-005
+T3-medium(UNHEDGED;add suffix)	0x143025E70	HealthSeg_TickRegen	sub_143025E70	1	A-048,A-049,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143307B70	StatMap_GetInt64	sub_143307B70	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143307BC0	StatMap_GetU16	sub_143307BC0	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143308310	StatMap_GetString	sub_143308310	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14330F2D0	StatMgr_IncrementOne	sub_14330F2D0	1	A-023,A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143324C90	StatMgr_SetU16	sub_143324C90	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143324D50	StatMgr_SetU8	sub_143324D50	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143324DE0	StatMgr_SetInt64	sub_143324DE0	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143324E70	StatMgr_SetString	sub_143324E70	1	A-023,A-025,A-028		medium	high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143328E20	CStatsMgr_SkelShutdown	sub_143328E20	1	A-020,A-028			high	medium	A-020	G-004,H-003
+T3-medium(UNHEDGED;add suffix)	0x14333C930	CPickupRewardMoneyFixed_Apply	sub_14333C930	1	A-027,A-028			high	medium		A-027
+T3-medium(UNHEDGED;add suffix)	0x143A6C810	PathServer_Init	sub_143A6C810	1	N-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143BA4E60	Damage_ApplyModifierChain	sub_143BA4E60	1	A-043,A-044,A-051			medium	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x143CE1A80	j_camGetRenderedNearClip	sub_143CE1A80	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x143CE1A90	j_camGetRenderedFov	sub_143CE1A90	1	F-015,R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x143CE1AA0	j_camGetRenderedFarClip	sub_143CE1AA0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143DDC150	camGetRenderedNearClip	sub_143DDC150	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143DE1F10	scrVM_CallMethod	sub_143DE1F10	1	Q-001,Q-002,Q-008			high	medium	Q-002	
+T3-medium(UNHEDGED;add suffix)	0x143DE2250	scrVM_CallNativeById	sub_143DE2250	1	Q-002,K-015			high	medium	Q-002	
+T3-medium(UNHEDGED;add suffix)	0x143DEC030	scrThread_CreateThread	sub_143DEC030	1	S-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x143DEC110	scrThread_UpdateAllThreads	sub_143DEC110	1	S-005,Q-002,Q-008			high	medium	Q-002	
+T3-medium(UNHEDGED;add suffix)	0x143E53E60	CMapDataContents_ActivateEntitySet	sub_143E53E60	1	T-016,T-017			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1441A4140	camCopyRenderedFrameTo	sub_1441A4140	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14444D390	phSimulator_Init	sub_14444D390	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14444E0B0	phSimulator_InitWorkerCount	sub_14444E0B0	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14444E0E0	phSimulator_CollideJobs	sub_14444E0E0	1	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x144487E50	j_FocusEntityMgr_Clear	sub_144487E50	1	M-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144696C20	Ped_ApplyScriptedDamage	sub_144696C20	1	A-047,A-049,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144896800	phMaterial_LoadText	sub_144896800	1	X-006			high	medium		X-006
+T3-medium(UNHEDGED;add suffix)	0x1448968E0	phMaterial_SaveText	sub_1448968E0	1	X-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144BB7F60	PedHealthHandler_UpdateDrain	sub_144BB7F60	1	A-040,A-049,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144D9EDA0	strStreamingEngine_Get	sub_144D9EDA0	1	F-020,T-005,T-013			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144DA40E0	sysTaskPool_Submit	sub_144DA40E0	1	G-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144DC1E80	Vehicle_GetOccupantComponent	sub_144DC1E80	1	D-010,D-016,C-001			high	medium	C-001,D-016	
+T3-medium(UNHEDGED;add suffix)	0x144E24670	Vehicle_GetDrivingComponent	sub_144E24670	1	C-001,C-009,X-005			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x144E2AFA0	Vehicle_GetSuspensionComponent	sub_144E2AFA0	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)[thunk]	0x144E4F490	j_j_strStreaming_FindInfo	sub_144E4F490	1	F-020,T-005			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x144E4F4A0	j_strStreaming_FindInfo	sub_144E4F4A0	1	F-020,T-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144E4F4F0	strStreaming_FindInfo	sub_144E4F4F0	1	F-020,T-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144E7DA80	Entity_GetHealthComponent	sub_144E7DA80	1	F-022,D-008,D-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144E929D0	fwArchetypeManager_GetArchetype	sub_144E929D0	1	E-012,D-002,D-006,D-013,T-010,T-012		medium	high	low	D-002,D-006	
+T3-medium(UNHEDGED;add suffix)	0x144EC2D10	Vehicle_GetControlComponent	sub_144EC2D10	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x144EDA820	Ped_GetGameplayComponent	sub_144EDA820	1	A-027,A-028,A-044,A-045			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144EF6280	Ped_GetScriptDataComponent	sub_144EF6280	1	A-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144F15270	fwEntity_ctor	sub_144F15270	1	E-009,E-010			high	medium	E-010	
+T3-medium(UNHEDGED;add suffix)	0x144F1BF10	Vehicle_GetDoorComponent	sub_144F1BF10	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x144F61F00	scrThread_GetActiveThreadId	sub_144F61F00	1	S-004,S-006			high	medium	S-006	
+T3-medium(UNHEDGED;add suffix)[thunk]	0x144F8C5B0	j_FocusEntityMgr_GetPosition	sub_144F8C5B0	1	T-014,M-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144F8C5C0	FocusEntityMgr_GetPosition	sub_144F8C5C0	1	T-014,M-002			high	medium		M-002
+T3-medium(UNHEDGED;add suffix)	0x144FAB4B0	sysThreadType_Set	sub_144FAB4B0	1	G-007,L-017,P-004,R-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x144FE37F0	Vehicle_GetHandlingDataComponent	sub_144FE37F0	1	C-001,C-003,C-009			high	medium	C-001	C-003
+T3-medium(UNHEDGED;add suffix)	0x144FE39F0	Vehicle_GetTaskComponent	sub_144FE39F0	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x145049640	Entity_GetDamageComponent2	sub_145049640	1	A-040,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145056860	Vehicle_GetDrivetrainComponent	sub_145056860	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x145057780	Vehicle_GetFlightModelComponent	sub_145057780	1	C-001,C-009			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x145059F80	StatMap_GetStorageClass	sub_145059F80	1	A-023,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)[thunk]	0x145059FD0	j_StatMap_Find	sub_145059FD0	1	A-022,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145059FE0	StatMap_Find	sub_145059FE0	1	A-022,A-028			high	medium		A-022
+T3-medium(UNHEDGED;add suffix)	0x1450AAFB0	CWeapon_IsInfiniteAmmo	sub_1450AAFB0	1	W-007			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1450DBE50	Ped_GetStaminaComponent	sub_1450DBE50	1	A-003		medium	high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14515D910	Vehicle_GetWheelComponent	sub_14515D910	1	C-001,C-009,X-005			high	medium	C-001	
+T3-medium(UNHEDGED;add suffix)	0x1451FCCF0	camGetRenderedForward	sub_1451FCCF0	1	R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1452AE040	CObject_SetPosition	sub_1452AE040	1	X-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1452AE150	CDynamicEntity_SetPosition	sub_1452AE150	1	X-005			high	medium		X-005
+T3-medium(UNHEDGED;add suffix)	0x1452C9660	Stat_StoreIfChanged	sub_1452C9660	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1452FFC50	scrProgramMgr_GetProgramByHash	sub_1452FFC50	1	S-005,Q-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145334830	WeaponModifier_Get	sub_145334830	1	W-003,W-007,W-008		medium	high	medium	W-003,W-008	
+T3-medium(UNHEDGED;add suffix)	0x14534C990	AttrPool_SumAboveKey	sub_14534C990	1	A-001,A-041			high	medium	A-001	
+T3-medium(UNHEDGED;add suffix)	0x1453581C0	StatMgr_ForEachContext	sub_1453581C0	1	A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145358350	StatMap_Has	sub_145358350	1	A-022,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145389480	StatMgr_SetData	sub_145389480	1	A-025,A-028			high	medium		A-025
+T3-medium(UNHEDGED;add suffix)	0x145389510	StatMap_FindIter	sub_145389510	1	A-022,A-025,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1453D3CD0	camGetRenderedFov	sub_1453D3CD0	1	F-015,R-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1453EBFE0	CApp_UpdateState	sub_1453EBFE0	1	G-003,L-001			high	medium	G-003	
+T3-medium(UNHEDGED;add suffix)	0x145551F60	Garages_IsVehicleInSavingScriptGarage	sub_145551F60	1	O-004,O-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1456FAD00	SetLocalPlayerPed	sub_1456FAD00	1	F-022,D-007,D-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145828B60	Wanted_Clear	sub_145828B60	1	J-003,J-004,J-011		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x14583C070	StatMap_GetU8	sub_14583C070	1	A-024,A-028			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145840750	fwuiBlipPool_Create	sub_145840750	1	M-003		medium	high	medium		
+T3-medium(UNHEDGED;add suffix)	0x145885500	FocusEntityMgr_Clear	sub_145885500	1	M-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14589F0E0	CGame_RegisterSkeletonSystems	sub_14589F0E0	1	F-014,G-004,L-002			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14597FE90	PedHealthHandler_UpdateRegen	sub_14597FE90	1	A-040,A-049,A-051			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1459994F0	CStatsMgr_SkelInit	sub_1459994F0	1	A-020,A-028			high	medium	A-020	G-004,H-003
+T3-medium(UNHEDGED;add suffix)	0x145BA4840	GameplayMarkerMgr_Init	sub_145BA4840	1	M-008			high	medium		G-004,H-004
+T3-medium(UNHEDGED;add suffix)	0x145DB2BD0	camSetRenderedFrame	sub_145DB2BD0	1	R-008,R-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1471273A0	g_CApp	qword_1471273A0	0	G-002,G-009,L-001			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1474FC268	g_WaypointMgr	qword_1474FC268	0	M-006		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x1476D5C98	g_ArchetypePool	qword_1476D5C98	0	E-012,D-006,T-010			high	medium	D-006	
+T3-medium(UNHEDGED;add suffix)	0x147BC6828	g_fwuiBlipPool	qword_147BC6828	0	M-003		medium	high	medium		
+T3-medium(UNHEDGED;add suffix)	0x147C30A20	g_GameplayMarkerPool	qword_147C30A20	0	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x148012930	g_camDirectors	qword_148012930	0	L-015,R-003,R-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x148012938	g_camDirectorCount	word_148012938	0	R-003,R-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14856E300	g_CEventNetworkPool	qword_14856E300	0	V-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x148617FD0	g_SunDirection	xmmword_148617FD0	0	Z-007,Z-008		medium	high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1490905C0	g_phSimulator	qword_1490905C0	0	X-003			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1498C14E8	g_camDominantDirector	qword_1498C14E8	0	R-003,R-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x1498F7FB8	g_CrimeInfoMgr	qword_1498F7FB8	0	J-005			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x149AA53B0	g_GameplayMarkerMgr	qword_149AA53B0	0	M-008			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x149DC62D0	g_POIMarkerMgr	qword_149DC62D0	0	M-008,M-010		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x14A02CEB8	g_IncidentPool	qword_14A02CEB8	0	J-006		medium	medium	medium		
+T3-medium(UNHEDGED;add suffix)	0x14A943768	g_fwTimer_NonScaledClipped	qword_14A943768	0	L-011,Y-002,Y-004,Y-008		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x14A9E88C0	g_RoadNetwork	qword_14A9E88C0	0	N-006		medium	high	low		N-006
+T3-medium(UNHEDGED;add suffix)	0x14A9E9110	g_ScriptGarageVehicleSlots	unk_14A9E9110	0	O-005,O-010			high	medium		O-005
+T3-medium(UNHEDGED;add suffix)	0x14A9EC938	g_BuildingPool	qword_14A9EC938	0	E-003,E-009,T-011		medium	high	low	E-003,T-011	
+T3-medium(UNHEDGED;add suffix)	0x14AAD4568	g_phLevelLock	dword_14AAD4568	0	X-003,X-004			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14AB5D008	g_CEventPool	qword_14AB5D008	0	V-006			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14AB5D128	g_ModelInfoStoreModuleIdx	dword_14AB5D128	0	D-006,D-013,D-016			high	medium	D-006,D-016	
+T3-medium(UNHEDGED;add suffix)	0x14AB7F998	g_bEventGroupDeferAdds	byte_14AB7F998	0	V-007		medium	high	low		
+T3-medium(UNHEDGED;add suffix)	0x14ABBEEB8	g_PedComponentMap	ymmword_14ABBEEB8	0	D-005,D-009			high	medium		
+T3-medium(UNHEDGED;add suffix)	0x14ABBF3B0	g_EntityTypeComponents	ymmword_14ABBF3B0	0	D-004,D-009			high	medium	D-004	
+T3-medium(UNHEDGED;add suffix)	0x14ABCD240	g_parTypeRegistry	qword_14ABCD240	0	F-012,G-009,V-001,H-005,Z-003,Z-004		medium	high	low		
+T3-medium(hedged-name;ok)[thunk]	0x140279FD0	j_j_SunMoon_Update_maybe	sub_140279FD0	1	Z-008			medium	medium		
+T3-medium(hedged-name;ok)[thunk]	0x140279FE0	j_SunMoon_Update_maybe	sub_140279FE0	1	Z-008			medium	medium		
+T3-medium(hedged-name;ok)	0x1403E1990	phMaterial_LookupById_guess	sub_1403E1990	1	X-006			high	medium		
+T3-medium(hedged-name;ok)	0x141971320	Ped_HasInfiniteStaminaFlag_guess	sub_141971320	1	A-003			high	medium		A-003
+T3-medium(hedged-name;ok)	0x1428BB3F0	SaveOpPause_Update_cand	sub_1428BB3F0	1	Y-005,Y-008		medium	high	low		
+T3-medium(hedged-name;ok)	0x1428BB490	SaveOpPause_Acquire_cand	sub_1428BB490	1	Y-003,Y-005,Y-008		medium	high	low		
+T3-medium(hedged-name;ok)	0x1454FFCD0	SunMoon_Update_maybe	sub_1454FFCD0	1	Z-008			medium	medium		Z-008
+T3-medium(hedged-name;ok)	0x14A9B33C0	g_phMaterialMgr_guess	qword_14A9B33C0	0	X-006		medium	high	medium		
+T3-only-cited-by-superseded-entries	0x14062DBA0	Ped_GetHealthPool	sub_14062DBA0	1	A-001			high	medium	A-001	A-001
+T3-only-cited-by-superseded-entries	0x140830040	scrMethodEntry_Decode	sub_140830040	1	Q-002			high	high	Q-002	
+T3-only-cited-by-superseded-entries	0x141A1FCE0	ItemInfoRegistry_Find	sub_141A1FCE0	1	W-009			medium	medium	W-009	
+T3-only-cited-by-superseded-entries	0x1420992B0	scrVM_InvokeVirtual	sub_1420992B0	1	S-006,Q-002			high	medium	Q-002,S-006	
+T3-only-cited-by-superseded-entries	0x1424EF5C0	VehSnapshotStore_Remove	sub_1424EF5C0	1	O-007			high	low	O-007	
+T3-only-cited-by-superseded-entries	0x142943750	Garage_GetOrCreateMPData	sub_142943750	1	O-002			high	low	O-002	
+T3-only-cited-by-superseded-entries	0x1429440B0	Garages_FindByNameHash	sub_1429440B0	1	O-002			high	low	O-002	
+T3-only-cited-by-superseded-entries	0x1429440F0	Garages_FindByScriptSlot	sub_1429440F0	1	O-002			high	low	O-002	
+T3-only-cited-by-superseded-entries	0x144DA6540	Ped_GetPlayerComponent	sub_144DA6540	1	D-012,D-016			high	medium	D-012,D-016	
+T3-only-cited-by-superseded-entries	0x145149BC0	CDynamicEntity_ctor	sub_145149BC0	1	E-010			medium	medium	E-010	
+T3-only-cited-by-superseded-entries	0x14586BC00	VehSnapshotStore_CountFullSaved	sub_14586BC00	1	O-007			high	low	O-007	
+T3-only-cited-by-superseded-entries	0x14586BC60	VehSnapshot_IsTemporary	sub_14586BC60	1	O-007			high	low	O-007	
+T3-only-cited-by-superseded-entries	0x145CAE8F0	VehSnapshotStore_Restore	sub_145CAE8F0	1	O-007			high	low	O-007	
+T3-only-cited-by-superseded-entries	0x14A9E90F0	g_Garages_count_cap	dword_14A9E90F0	0	O-002		high	high	low	O-002	
+T4-low	0x1400BF810	fwArchetypeManager_GetArchetypeFromHashKey	sub_1400BF810	1	F-027,E-015,D-013,D-016,T-011,T-012,T-017			high	low	D-016,T-011	
+T4-low	0x14025A010	PathServer_CancelRequest	sub_14025A010	1	N-003			high	low		
+T4-low	0x1402A8460	CEntity_ctor	sub_1402A8460	1	E-010,E-015,T-010,T-016			high	low	E-010	
+T4-low	0x140314200	fiDeviceLocal_ReadOverlapped	sub_140314200	1	T-015,T-017,K-002			high	low	K-002	
+T4-low	0x140387290	AttrPool_DecodeTotals	sub_140387290	1	A-001,A-002,A-004			high	low	A-001	
+T4-low	0x1404AB570	WorldTaskGraph_Kick	sub_1404AB570	1	L-007,L-008,L-013,L-014,Q-008,T-009,T-014			high	low	L-008	G-004
+T4-low	0x1405F2EF0	fwTimer_GetGameTimeMs	sub_1405F2EF0	1	Z-002,Y-006,Y-008			high	low		
+T4-low	0x1406AE8C0	Game_IsRunnable_NotPaused	sub_1406AE8C0	1	Y-006,Y-008			high	low		
+T4-low	0x1406D1EE0	fwTimer_GameSecondsSince	sub_1406D1EE0	1	Y-006,Y-008			high	low		
+T4-low	0x1407B6260	CMapData_CreateContents	sub_1407B6260	1	T-011,T-017			high	low	T-011	
+T4-low[thunk]	0x1407E32A0	j_fsmMachine_Update	sub_1407E32A0	1	G-002,G-009,L-001,Y-007,Y-008			high	low	Y-007	
+T4-low	0x140809010	camFrame_ctor	sub_140809010	1	P-007,R-004,R-005			high	low	P-007,R-005	
+T4-low	0x140873550	NavMesh_CheckNeighbourStitch	sub_140873550	1	N-004			high	low		
+T4-low	0x140873760	NavMeshStore_ListLoaded	sub_140873760	1	N-004			high	low		
+T4-low	0x140886630	CrimeInfo_TypeFromEnum	sub_140886630	1	J-003,J-005,J-011			high	low		
+T4-low	0x1409D42C0	CEventGroup_GetEventData	sub_1409D42C0	1	V-007			high	low		
+T4-low	0x1409DA1D0	CMapDataContents_ConstructEntities	sub_1409DA1D0	1	T-011,T-017			high	low	T-011	
+T4-low	0x1409E2FB0	HudCore_IsActiveByHash	sub_1409E2FB0	1	A-004			high	low		A-004
+T4-low	0x140A5DAE0	fwEntityDef_CreateEntityForArchetype	sub_140A5DAE0	1	F-027,T-011,T-017			high	low	T-011	
+T4-low	0x140A5DB50	CObject_InitEntityFromDefinition	sub_140A5DB50	1	F-027,T-011,T-017			high	low	T-011	
+T4-low	0x140A5DDE0	CEntity_InitEntityFromDefinition	sub_140A5DDE0	1	D-001,T-011,T-017			high	low	T-011	
+T4-low[thunk]	0x140B1AE00	j_CTheScripts_TickGated	sub_140B1AE00	1	L-007,V-007,Y-006,Y-008			high	low		G-004,H-003
+T4-low	0x140B1AE10	CTheScripts_TickGated	sub_140B1AE10	1	L-007,V-007,Y-006,Y-008			high	low		Y-006
+T4-low	0x140B984A0	fwMapDataStore_SetupSlot	sub_140B984A0	1	T-004,T-007			high	low		
+T4-low	0x140BBED00	RoadNet_NearestNodeParams_Init	sub_140BBED00	1	N-006			high	low		
+T4-low	0x140C1A850	fwuiBlipMgr_GetBlipById	sub_140C1A850	1	M-003,M-007			high	low		
+T4-low	0x140C1C150	fwuiBlipMgr_CreateBlip	sub_140C1C150	1	M-003,M-006,M-007			high	low		M-003
+T4-low	0x140C1CAA0	BlipComponent_Update	sub_140C1CAA0	1	M-007			high	low		M-007
+T4-low	0x140F4BCE0	WantedLevelDefs_Find	sub_140F4BCE0	1	J-002,J-007			high	low		
+T4-low	0x140F916B0	PathServer_MainThreadUpdate_Focus	sub_140F916B0	1	N-005			high	low		
+T4-low	0x140F91DE0	NavStreaming_UpdateFocusRequests	sub_140F91DE0	1	N-004,N-005			high	low		
+T4-low	0x141150450	WeaponDamageQueue_Drain	sub_141150450	1	W-005			high	low		
+T4-low	0x14115C8F0	CBullet_Process	sub_14115C8F0	1	W-004			high	low		
+T4-low	0x14115D470	CBullet_ProbeSegments	sub_14115D470	1	W-004			high	low		
+T4-low	0x141169B70	Ped_GetWitnessComponent	sub_141169B70	1	J-009			high	low		
+T4-low	0x14129D500	scrMethodEntry_Init	sub_14129D500	1	F-018,V-005,V-008,Q-003,Q-009,H-005			high	low	Q-003	
+T4-low	0x1412CA540	CBullet_ctor	sub_1412CA540	1	W-003,W-004			high	low	W-003	
+T4-low	0x1413CAC80	BlipStyleTable_Find	sub_1413CAC80	1	M-005			high	low		
+T4-low	0x1414036E0	WeaponDamage_Enqueue	sub_1414036E0	1	W-005			high	low		
+T4-low	0x14165D4B0	scrNative_RegisterThunk	sub_14165D4B0	1	F-018,V-005,V-008,Q-003,Q-009			high	low	Q-003	
+T4-low	0x141A36D50	StoredVehicle_Reset	sub_141A36D50	1	O-005,O-006			high	low		
+T4-low	0x141B3ED70	TimeCycleConfig_Load	sub_141B3ED70	1	Z-003			high	low		
+T4-low	0x141C03370	scrThread_FindClassByHash64	sub_141C03370	1	S-006,V-005,Q-009			high	low	S-006	
+T4-low	0x141C879D0	RoadNet_ClosestRoadPointWithHeading	sub_141C879D0	1	N-006			high	low		
+T4-low	0x141D65F10	CStreaming_Init	sub_141D65F10	1	T-009			high	low		G-004,H-003
+T4-low	0x141D8E4D0	fiDeviceDirectStorage_InitFactory	sub_141D8E4D0	1	T-015,T-017			high	low		
+T4-low	0x141F6E960	CMapDataContents_QueueEntityJobs	sub_141F6E960	1	T-011,T-017			high	low	T-011	
+T4-low	0x141FB2600	rpf9_ReadHeader	sub_141FB2600	1	T-002,T-008,K-001,K-002,K-006			high	low	K-001,K-002,T-008	K-006
+T4-low[thunk]	0x14208DC20	j_camGetRenderedPosition	sub_14208DC20	1	F-015,D-003,R-008,M-004,Z-006			high	low	D-003	
+T4-low[thunk]	0x1421469C0	j_fwTimer_GetGameTimeMs	sub_1421469C0	1	Z-002,Y-006,Y-008			high	low		
+T4-low	0x1421B6CA0	CGame_Update	sub_1421B6CA0	1	G-003,G-007,L-004,L-005,Q-008,R-001			high	low	G-003,L-004	
+T4-low	0x142226040	fwTimer_Step	sub_142226040	1	L-011,L-013,Y-001,Y-002,Y-007,Y-008			high	low	Y-007	Y-001
+T4-low	0x142226360	fwTimer_SetUpdateLateFlag	sub_142226360	1	Y-001,Y-008			high	low		
+T4-low	0x142226990	fwTimer_SetTokenPauseBits	sub_142226990	1	Y-003,Y-008			high	low		
+T4-low	0x1422269A0	fwTimer_ClearTokenPauseBits	sub_1422269A0	1	Y-003,Y-008			high	low		
+T4-low	0x142226A70	fwTimer_RequestSystemPause	sub_142226A70	1	L-011,Y-003,Y-008			high	low		
+T4-low	0x142226A80	fwTimer_ClearSystemPause	sub_142226A80	1	Y-008			medium	low		
+T4-low	0x142241FD0	App_GetTargetFrameRate	sub_142241FD0	1	Y-001,Y-008			high	low		Y-001
+T4-low	0x1422E0310	Waypoint_GetBlip	sub_1422E0310	1	M-006			high	low		
+T4-low	0x1422E0330	Waypoint_GetBlipId	sub_1422E0330	1	M-006			high	low		
+T4-low	0x1422E0350	Waypoint_SetImpl	sub_1422E0350	1	M-004,M-006			high	low		M-006
+T4-low	0x142325620	Waypoint_ToggleAtCursor	sub_142325620	1	M-006			high	low		
+T4-low	0x142356950	PauseMenu_OnEnter_cand	sub_142356950	1	Y-003,Y-008			high	low		
+T4-low	0x142356E50	PauseMenu_OnExit_cand	sub_142356E50	1	Y-003,Y-008			high	low		
+T4-low	0x1423CA960	RenderThread_Flush	sub_1423CA960	1	L-003,L-010,L-013,P-004,T-005,T-009			high	low		
+T4-low	0x1423D0F30	CMapDataContents_ConstructEntityRange	sub_1423D0F30	1	T-011,T-017			high	low	T-011	
+T4-low	0x1423D11D0	CMapDataContents_ConstructEntitiesJob	sub_1423D11D0	1	T-011,T-017			high	low	T-011	
+T4-low	0x1423D1C50	CMapDataContents_ConstructAll	sub_1423D1C50	1	T-011,T-017			high	low	T-011	
+T4-low	0x1424EF550	VehSnapshotStore_ApplyToVehicle	sub_1424EF550	1	O-006,O-007			high	low	O-007	
+T4-low	0x1424F0CA0	VehSnapshot_Serialise	sub_1424F0CA0	1	O-008			high	low		
+T4-low	0x142516C90	CBullet_ProcessImpacts	sub_142516C90	1	W-005			high	low		
+T4-low	0x14257C150	SpatialNav_RequestCellsAroundFocus	sub_14257C150	1	N-004,N-005			high	low		N-004
+T4-low	0x1425A57B0	Audio_FrameTimerTick	sub_1425A57B0	1	Y-006,Y-008			high	low		Y-006
+T4-low	0x1426AB1F0	CEventGroup_AddAndNotify	sub_1426AB1F0	1	V-007			high	low		
+T4-low	0x1426AB300	CEventGroup_AddInternal	sub_1426AB300	1	V-006,V-007			high	low		
+T4-low	0x14288EEE0	CSavedVehicles_PreSave	sub_14288EEE0	1	O-008			high	low		O-008
+T4-low	0x14288F130	CSavedVehicles_PostLoad	sub_14288F130	1	O-008			high	low		
+T4-low	0x14288F2D0	CSaveGarages_PreSave	sub_14288F2D0	1	O-005,O-008			high	low		O-008
+T4-low	0x14288F760	CSaveGarages_PostLoad	sub_14288F760	1	O-008			high	low		
+T4-low	0x1428C9460	fiDeviceDirectStorage_CreateQueue	sub_1428C9460	1	T-015,T-017			high	low		
+T4-low	0x142940CD0	Garages_StoreAllScriptGarages	sub_142940CD0	1	O-005,O-008			high	low		
+T4-low	0x142940D90	Garage_StoreVehiclesInSlots	sub_142940D90	1	O-003,O-004,O-005			high	low		O-005
+T4-low	0x1429415D0	Garage_Update	sub_1429415D0	1	O-003			high	low		
+T4-low	0x1429416D0	Garage_UpdateScriptGarage	sub_1429416D0	1	O-003,O-005			high	low		
+T4-low	0x142943EF0	Garages_Update	sub_142943EF0	1	O-003			high	low		O-003
+T4-low	0x1429CE0D0	CEventGroup_GetEventAtIndex	sub_1429CE0D0	1	V-007			high	low		
+T4-low	0x142A57580	fwuiBlip_ApplyStyleOrDefer	sub_142A57580	1	M-003,M-005			high	low		
+T4-low	0x142DC1550	Wanted_ResetAll	sub_142DC1550	1	J-003			high	low		
+T4-low	0x142DCA370	Witness_ProcessReportsJob	sub_142DCA370	1	J-009			high	low		J-009
+T4-low	0x1430136E0	CClock_Init	sub_1430136E0	1	Z-001,Z-003			high	low		G-004,H-003
+T4-low	0x143013930	CClock_AddTime	sub_143013930	1	Z-003			high	low		
+T4-low	0x143013AE0	CClock_SetDate	sub_143013AE0	1	Z-001,Z-003			high	low		
+T4-low	0x1437EACC0	BlipComponent_CreateBlip	sub_1437EACC0	1	M-007			high	low		
+T4-low	0x14390B4A0	CPhysics_Init_Case2	sub_14390B4A0	1	Q-007,Q-012,X-003			high	low	Q-007	
+T4-low	0x14390DF70	CPhysics_Update	sub_14390DF70	1	T-009,X-003			high	low		X-003
+T4-low	0x143A81300	NavMesh_FindClosestLoaded	sub_143A81300	1	N-001,N-004			high	low		
+T4-low	0x143A89380	PathServer_MainThreadUpdate_Results	sub_143A89380	1	N-005			high	low		
+T4-low	0x143A893D0	ScriptRoute_ProcessSlots	sub_143A893D0	1	N-005,N-007			high	low		
+T4-low	0x143A8E480	ScriptRoute_Cancel	sub_143A8E480	1	N-007			high	low		
+T4-low[thunk]	0x143A91810	j_ScriptRoute_Cancel	sub_143A91810	1	N-007			high	low		
+T4-low[thunk]	0x143CDE6F0	j_CClock_SetDate	sub_143CDE6F0	1	Z-001,Z-003			high	low		
+T4-low[thunk]	0x143CEB050	j_CClock_AddTime	sub_143CEB050	1	Z-003			high	low		
+T4-low	0x143E906E0	scrHandler_SetGamePaused_cand	sub_143E906E0	1	Y-003,Y-005,Y-008			high	low		
+T4-low	0x143E91720	scrHandler_SetTimeScale_cand	sub_143E91720	1	Y-005,Y-008			high	low		
+T4-low[thunk]	0x143E960B0	j_j_Wanted_SetMaxPoints	sub_143E960B0	1	J-002			high	low		
+T4-low	0x143E96360	Game_SetPausedByScript	sub_143E96360	1	Y-003,Y-005,Y-008			high	low		
+T4-low	0x1449A7360	VehicleEngine_GetA4OverA8Ratio	sub_1449A7360	1	C-008,C-009			low	low		C-008
+T4-low	0x144BE6840	ScriptRoute_GetFlags	sub_144BE6840	1	N-007			high	low		
+T4-low	0x144BE6860	ScriptRoute_Succeeded	sub_144BE6860	1	N-007			high	low		
+T4-low	0x144BE6880	ScriptRoute_GetPoint	sub_144BE6880	1	N-007			high	low		
+T4-low	0x144BE68B0	ScriptRoute_GetPointCount	sub_144BE68B0	1	N-007			high	low		
+T4-low	0x144DA24A0	fwAssetStore_GetSlot	sub_144DA24A0	1	S-003,G-008,T-003			high	low		
+T4-low	0x144DAA2E0	sysTimer_InitQpcFrequency	sub_144DAA2E0	1	Y-006,Y-008			high	low		
+T4-low	0x144DB6390	TransportSeats_GetPedInSeat	sub_144DB6390	1	F-026,D-010,D-016,C-006			high	low	D-016	
+T4-low	0x144DD7540	Ped_GetTransportUserComponent	sub_144DD7540	1	F-026,D-010,D-016,C-006			high	low	D-016	
+T4-low	0x144E40A00	Comp46_GetVelocity	sub_144E40A00	1	D-011,D-016,C-006,X-004,X-007			high	low	D-016	
+T4-low	0x144E91B90	RoadNet_RequestRegionsAround	sub_144E91B90	1	N-006			high	low		
+T4-low	0x144E91D50	RoadNet_RegionXFromWorldX	sub_144E91D50	1	N-006			high	low		N-006
+T4-low	0x144E91D80	RoadNet_RegionYFromWorldY	sub_144E91D80	1	N-006			high	low		
+T4-low	0x144EB3780	Entity_GetTransportComponent	sub_144EB3780	1	D-010,D-016,C-006			high	low	D-016	
+T4-low	0x144F2B0E0	camGetRenderedPosition	sub_144F2B0E0	1	F-015,D-003,R-008,M-004,Z-006			high	low	D-003	
+T4-low	0x144F61F30	scrThread_GetThreadById	sub_144F61F30	1	S-004,S-006,V-005,Z-006,Y-005			high	low	S-006	
+T4-low	0x144F68B80	Ped_GetWantedComponent	sub_144F68B80	1	D-012,D-016,J-001,J-011			high	low	D-012,D-016	
+T4-low	0x144F7B6A0	fwTimer_IsPausedByToken	sub_144F7B6A0	1	L-005,L-011,Z-002,Z-006,Y-002,Y-003,Y-006,Y-008,J-008			high	low		
+T4-low	0x144FD0130	RoadNet_ForEachNodeInAABB	sub_144FD0130	1	N-006			high	low		
+T4-low	0x1450572A0	Vehicle_GetEngineComponent	sub_1450572A0	1	C-001,C-008,C-009			high	low	C-001	
+T4-low	0x1450BB780	Entity_GetComponent46	sub_1450BB780	1	D-011,D-016,O-006		low	high	low	D-016	
+T4-low	0x14513B900	RoadNet_FindNearestNode_Checked	sub_14513B900	1	N-006			high	low		
+T4-low	0x14513BD30	RoadNet_FindNearestNode	sub_14513BD30	1	N-006			high	low		N-006
+T4-low	0x14513C150	RoadNet_ScoreNodesInRegion	sub_14513C150	1	N-006			high	low		
+T4-low	0x14513C360	RoadNet_RegionNodeRange	sub_14513C360	1	N-006			high	low		
+T4-low	0x145149980	CBaseModelInfo_CreateEntity	sub_145149980	1	T-011,T-017			high	low	T-011	
+T4-low	0x145149B20	CObject_ctor	sub_145149B20	1	E-009,T-011			high	low	T-011	
+T4-low	0x14523C900	fwTimer_IsGamePaused	sub_14523C900	1	Y-006,Y-008			high	low		
+T4-low	0x14523C910	fwTimer_IsSystemPaused	sub_14523C910	1	Y-003,Y-008			high	low		
+T4-low	0x145247960	fwMapTypes_ConstructArchetypes	sub_145247960	1	T-012,T-017			high	low		
+T4-low	0x14525F330	Ped_GetAttributeComponent	sub_14525F330	1	A-004,A-005			high	low		
+T4-low	0x1453AF8B0	camFrame_CopyValidated	sub_1453AF8B0	1	P-007,R-005,R-008,R-009			high	low	P-007,R-005	
+T4-low	0x1453D3CE0	scrModule_GetTypeMethodBase	sub_1453D3CE0	1	V-005,Q-003			high	low	Q-003	
+T4-low	0x1453EBEA0	fsmMachine_Update	sub_1453EBEA0	1	G-002,G-009,L-001,Y-007,Y-008			high	low	Y-007	
+T4-low	0x1454267A0	gameSkeleton_Update	sub_1454267A0	1	G-003,G-004,L-005			high	low	G-003	
+T4-low	0x145453B50	CBuilding_InitEntityFromDefinition	sub_145453B50	1	F-027,T-011,T-017			high	low	T-011	
+T4-low	0x145750F80	Crime_Init	sub_145750F80	1	J-005,J-011			high	low		
+T4-low	0x1457DFE60	StoredVehicle_ApplyToVehicle_maybe	sub_1457DFE60	1	O-006,O-007			high	low	O-007	
+T4-low[thunk]	0x14582F070	j_Wanted_SetMaxLevel	sub_14582F070	1	J-002,J-003,J-011			high	low		
+T4-low	0x14582F080	Wanted_SetMaxLevel	sub_14582F080	1	J-002,J-003,J-011			high	low		
+T4-low	0x145834D60	Crime_Construct	sub_145834D60	1	J-003,J-005,J-011			high	low		
+T4-low	0x14587E780	ScenarioPointMgr_Init	sub_14587E780	1	M-009			medium	low		M-009
+T4-low	0x14595D3A0	Incident_SetPoints	sub_14595D3A0	1	J-003,J-006			high	low		
+T4-low[thunk]	0x14599C1F0	j_Wanted_SetMaxPoints	sub_14599C1F0	1	J-002			high	low		
+T4-low	0x14599C200	Wanted_SetMaxPoints	sub_14599C200	1	J-002			high	low		
+T4-low	0x1459A3210	PauseToken_FreeItem	sub_1459A3210	1	Y-003,Y-008			high	low		
+T4-low	0x145A2CEA0	Garages_InitFromMeta	sub_145A2CEA0	1	F-014,G-006,O-002			high	low	O-002	
+T4-low[thunk]	0x145A55230	j_fwTimer_SessionReset	sub_145A55230	1	Y-003,Y-004,Y-008			high	low		G-004,H-003
+T4-low	0x145A55240	fwTimer_SessionReset	sub_145A55240	1	Y-003,Y-004,Y-008			high	low		
+T4-low	0x145BD8FE0	CEventGroups_CreateAll	sub_145BD8FE0	1	V-007			high	low		
+T4-low	0x145C0C480	phLevel_ctor_guess	sub_145C0C480	1	Q-007,Q-012,X-003,X-004			high	low	Q-007	
+T4-low	0x146847660	g_fMinTimeStep	dword_146847660	0	L-011,Y-001,Y-008			high	low		
+T4-low	0x146849844	g_fMinFrameTime	dword_146849844	0	L-011,Y-001,Y-008			high	low		
+T4-low	0x146C3C4F8	g_parStub_HandlingSuspension_BDAF2DC0	qword_146C3C4F8	0	C-004,C-009			high	low		
+T4-low	0x146C3E830	g_parStub_HandlingPetrol_70317F27	qword_146C3E830	0	C-003,C-004,C-009			high	low		
+T4-low	0x146C40ED8	g_parStub_HandlingDamage_7475B8EA	qword_146C40ED8	0	C-004,C-005,C-009			high	low		
+T4-low	0x146C49270	g_parStub_HandlingFlying_6D59C63D	qword_146C49270	0	C-004,C-009			high	low		
+T4-low	0x146CD95C0	g_parStub_HandlingBike_53C1E998	qword_146CD95C0	0	C-004,C-009			high	low		
+T4-low	0x146D7A268	g_parStub_HandlingEngine_88D3A1A3	qword_146D7A268	0	C-004,C-009			high	low		
+T4-low	0x146DC9BC0	g_parStub_HandlingDrive_EDF48412	qword_146DC9BC0	0	C-004,C-009		low	high	low		
+T4-low	0x146DC9DC8	g_parStub_HandlingBody_B4E0F8B0	qword_146DC9DC8	0	C-004,C-009			high	low		
+T4-low	0x147127458	g_gameSkeleton	qword_147127458	0	G-003,G-004,G-009,L-003,L-005			high	low	G-003	
+T4-low	0x147446278	g_PauseTokenLevelBits	byte_147446278	0	Y-003,Y-008			high	low		
+T4-low	0x147453CC0	g_bUpdateTimersLate	byte_147453CC0	0	L-004,L-011,Y-001,Y-008			high	low	L-004	Y-001
+T4-low	0x1474FA558	g_fwTimer_ScaledNonClipped	qword_1474FA558	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x14856C6B4	g_fwTimer_ScaledClipped2	qword_14856C6B4	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x1498C1580	g_camDominantRenderedCamera	qword_1498C1580	0	P-007,R-003,R-004,R-009			high	low	P-007	
+T4-low	0x14999AA00	g_BlipStyleTable	qword_14999AA00	0	M-005			high	low		
+T4-low	0x14999AA08	g_BlipStyleCount	dword_14999AA08	0	M-005			high	low		
+T4-low	0x14999ABD0	g_fwuiBlipMgr	qword_14999ABD0	0	M-003,M-006			high	low		
+T4-low	0x1499AB010	g_PortalTrackerComponentPool	qword_1499AB010	0	M-010			high	low		
+T4-low	0x149E4F5C0	g_fQpcTicksToSeconds	dword_149E4F5C0	0	L-011,Y-002,Y-006,Y-008			high	low		
+T4-low	0x14A0206C8	g_WantedMaxPoints	dword_14A0206C8	0	J-002,J-003,J-006,J-007,J-008			high	low		
+T4-low	0x14A0206CC	g_WantedMaxLevel	dword_14A0206CC	0	J-002,J-007			high	low		
+T4-low	0x14A02CF40	g_camRenderedFrame	ymmword_14A02CF40	0	F-015,P-007,R-005,R-006,R-008,R-009			high	low	P-007,R-005	
+T4-low	0x14A958358	g_fwTimer_NonScaledPauseDt	qword_14A958358	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x14A958380	g_fwTimer_NonPausedNonScaled	qword_14A958380	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x14A9E90F8	g_Garage_PlayerInside	qword_14A9E90F8	0	O-003			high	low		
+T4-low	0x14AB5D000	g_ScenarioPointMgr	qword_14AB5D000	0	M-009			medium	low		
+T4-low	0x14AB5D010	g_fwTimer_NonPausedScaled	dword_14AB5D010	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x14AB73138	g_fwTimer_NonPausedNonScaled2	dword_14AB73138	0	L-011,Y-002,Y-008			high	low		
+T4-low	0x14AB7F9A0	g_EventGroupLock	qword_14AB7F9A0	0	V-007			high	low		
+T4-low	0x14ABBE2E8	g_ObjectPool	qword_14ABBE2E8	0	E-008,E-009,G-009,L-015,Q-011,T-011,R-009,O-003			high	low	T-011	
+T4-low	0x14ABBE8C8	g_VehiclePool	qword_14ABBE8C8	0	E-009,G-009,L-015,O-003,O-005			high	low		
+T4-no-ledger-evidence	0x143DE0E20	scrThread_KillAllThreads	sub_143DE0E20	1							
+T4-no-ledger-evidence	0x144DC3FB0	j_fwEntity_GetFromHandle_0	sub_144DC3FB0	1							
+T4-no-ledger-evidence	0x1453DB630	j_camGetRenderedPosition_0	sub_1453DB630	1							
+T4-no-ledger-evidence[new-data]	0x1455EA055	RestoreRcx		0							
+T4-no-ledger-evidence[new-data]	0x1455EA059	ReportFailure		0							
+T4-no-ledger-evidence[new-data]	0x145647170	cs10		0							
+T4-no-ledger-evidence[new-data]	0x145647180	cs20		0							
+T4-no-ledger-evidence[new-data]	0x1456A1E7C	$LN18		0							
+T4-no-ledger-evidence[new-data]	0x146771DD0	TlsDirectory		0							
+T4-no-ledger-evidence[new-data]	0x146791A18	TlsCallbacks		0							
+T4-no-ledger-evidence[new-data]	0x14ABCF000	ExceptionDir		0							
+T4-no-ledger-evidence[new-data]	0x14AF3D000	TlsStart		0							
+T4-no-ledger-evidence[new-data]	0x14AF3E480	TlsEnd		0							
+T4-tag-only(no-ledger-citation)	0x1458854F0	j_FocusEntityMgr_Clear_0	sub_1458854F0	1							G-004,H-003

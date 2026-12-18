@@ -1,0 +1,13 @@
+ea	current_name	verdict	new_name	evidence_class	confidence	decisive_ids	reason
+0x1412C9A60	CBullet_Create	KEEP			behaviour-verified	high	W-003	F-035 only named it; the claim rests on W-003 (high, decompile of the pool alloc and segment init); F-035 did not re-check this function
+0x1415120B0	CClock_Update	KEEP			behaviour-verified	high	Z-002	F-032 did not decompile it (it appears only in Falsify by); rests on Z-002 (high)
+0x145828EB0	Wanted_SetPoints	KEEP			behaviour-verified	high	J-003,J-011	F-041 cites it as a setter but did not decompile it; J entries are high for the mechanics
+0x142367480	Wanted_SetLevel	KEEP			behaviour-verified	high	J-003,J-011	As for Wanted_SetPoints; J is high for the mechanics and low only for the script-native names
+0x14191D9B0	Ped_SetHealth	KEEP			behaviour-verified	high	A-041,A-042	F-037 did not decompile it; A damage fork rates the health writers high
+0x1422E06E0	Waypoint_Set	KEEP			behaviour-verified	high	M-006	F-033 left it as its Falsify step; M-006 rates the read/set/clear path high
+0x140F51CB0	camManager_PublishRenderedFrame	KEEP			behaviour-verified	high	R-entries at findings.md:4368-4424	The R entries decompile it: it runs at the end of the director update, copies the frame into the global rendered frame 0x14A02CF40 through the validated copy sub_1453AF8B0, and derives camera velocity, heading and pitch, so "publish rendered frame" is directly shown; the camManager prefix is RAGE convention
+0x142108DC0	Melee_UpdateDodgeTimeScale	KEEP			cracked-hash	high	Y-004	The writer fires the confirmed `player_meleedodge` hash and writes slot 4 (F-039 confirms the slot write)
+0x14A020540	g_WantedTuning	KEEP			parser-hash	high	J-002,J-007	J rates the root tuning object high; F-041 did not check it
+0x141A36C70	StoredVehicle_Ctor	KEEP			behaviour-verified	high	O-006,F-038	F-038 shows it constructs the freshly allocated 224-B record; O-006 details the zero/reset
+0x14ABBE2E1	g_bSystemPaused	HEDGE	g_bSystemPaused_maybe		behaviour-inferred	low	Y-003,F-039	F-039 confirms only that it is copied from byte_147446279 each frame; Y-003 rates its meaning low
+0x1498F8278	g_bScriptTimeScaleLocked	HEDGE	g_bScriptTimeScaleLocked_maybe		behaviour-verified	medium	F-039	F-039 shows that while it is set, slot 1 < 1.0 is reset to 1.0; who sets it, and why, is unknown, so "Locked" is an interpretation
