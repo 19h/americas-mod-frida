@@ -1,0 +1,227 @@
+# World task graph (qword_14A02DFB8) node creations in WorldTaskGraph_Build 0x141F128F0 code order, plus the
+# 23 descriptor nodes instantiated at seq 126. Code order is a valid serial order (all explicit deps point to
+# earlier nodes); actual concurrency comes from access-conflict edges computed at finalize (runtime probe L-016).
+# Columns: seq, call_ea, kind, hash, entry_fn, target_fn, singletons, pools, deps_by_hash, access_decls, label
+seq	call_ea	kind	hash	entry_fn	target_fn	singletons	pools	deps	access	label
+0	141f12965	task	7308098e	sub_14086DB80	sub_14086DB90		LocalPlayerPed@1		flags|=4000h	B: touches LocalPlayerPed@1
+1	141f12999	sys:sub_143E5E070	6da95ac2	sub_143E80980	sub_143E7BB40				Z W(fe) A(fe,1,0)	B: per-entity system over pool? (update sub_143E7BB40, invoke sub_143E80A40)
+2	141f12a52	task	de4b0411	sub_141B74220	sub_141B74230					?
+3	141f12b18	task	3bc4c6e5	sub_143E5E080	sub_143CECA30					?
+4	141f12bdd	task	a3ea8788	sub_145A199C0	sub_145A199D0		EntityPoolsByType@0			B: touches EntityPoolsByType@0
+5	141f12d5c	task	14015cbb	sub_143E5E090	sub_143CEC7D0					?
+6	141f12e20	task	fdc4d6e7	sub_140F26690	sub_140F266A0					?
+7	141f12f97	task	9f0104c9	sub_145808C30	sub_141A26690					?
+8	141f1311e	task	e9369668	sub_143E5E0A0	sub_145EFC990					?
+9	141f13295	task	454c07f1	sub_143E5E1E0	sub_143E5E1E0					?
+10	141f1341a	sys:sub_1427C00D0	112ac8a3,dbe3024b,8f6441f7	sub_1427C00D0	sub_1427C02C0					B: sub_1427C00D0 creates 3 nodes (hashes 112ac8a3,dbe3024b,8f6441f7)
+11	141f1345b	task	734905a8	sub_143E5E290	sub_142361420		ObjectPool@1,EntityPoolsByType@2		flags|=4000h	B: touches ObjectPool@1,EntityPoolsByType@2
+12	141f1351a	task	71546d31	sub_140F0C770	sub_140F0C790				flags|=4000h	?
+13	141f135e1	task	dfda928a	sub_14209FC60	sub_14209FC60	qword_14A02DFB8			flags|=4000h	B: join counter graph+2056 -> fire gate node graph[+2000]
+14	141f13611	marker	aade48df	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+15	141f1364f	task	8b0644bf	sub_140BA3220	sub_140BA3230					?
+16	141f13d54	sys:sub_1441166D0	49e00d8a	sub_1441166D0	sub_1413B41F0					B: per-entity system over pool? (update sub_1413B41F0, invoke sub_1420B1560)
+17	141f13d9d	task	518092c8	sub_140512890	sub_140512890				A(18,0,1) A(52,0,1) A(c0,0,1) A(c0,0,1) A(86,0,1) A(e5,0,1) A(114,0,1) A(108,0,1) A(10e,0,1) A(127,0,1) A(a7,0,1) A(a9,0,1) flags|=4400h	?
+18	141f140ee	task	7720c889	sub_140C40680	sub_140C40690		EntityPoolsByType@2		flags|=4000h	B: touches EntityPoolsByType@2
+19	141f1434e	task	a652d58f	sub_14044D9A0	sub_145282750		EntityPoolsByType@0		flags|=4000h	B: touches EntityPoolsByType@0
+20	141f1447b	task	f6966504	sub_14048A0A0	sub_14048A0B0				A(11,0,0)	?
+21	141f145b0	task	bf4a848d	sub_1400C54E0	sub_1400C54F0				Z	?
+22	141f146dd	task	6c677f0d	sub_14209FCC0	sub_14209FCC0					?
+23	141f14928	task	9a6bda15	sub_14209FD50	sub_14209FD50					?
+24	141f14b76	task2	?r9	sub_1421C3B20	sub_1421C3B20					?
+25	141f14dc5	task	ef487191	sub_140638750	sub_140638760				Z	?
+26	141f15066	task	7384e97e	sub_140AA5040	sub_140AA5060					?
+27	141f15177	task	19afaa32	sub_140165F30	sub_140165F50					?
+28	141f15300	task	b0d5d67	sub_143E5E2A0	sub_14269A0B0					?
+29	141f1548b	task	e0d68777	sub_14185D360	sub_14185D370				A(11,0,0)	?
+30	141f1561e	task	af86cab7	sub_14094E0B0	sub_14094E0C0				Z	?
+31	141f15704	sys:sub_143E5E2B0	41fc917e	sub_143E80070	sub_1455C2780		PedPool@0		Z W(101) A(101,0,0)	B: per-entity system over PedPool@0 (update sub_1455C2780, invoke sub_143E80140)
+32	141f1573a	subgraph	8c83e215	sub_1421C3290	sub_1421C3290					B: nested subgraph node sub_1421C30D0
+33	141f1574e	sys:sub_143E5E2C0	f69f8330	sub_143E7F820	sub_144E99240		PedPool@0		Z W(108) A(108,0,0) F(1)	B: per-entity system over PedPool@0 (update sub_144E99240, invoke sub_143E7F8F0)
+34	141f157aa	sys:sub_143E5E2D0	557252b0	sub_143E7EF30	sub_1455C68B0		PedPool@0		Z W(122) A(122,0,0) flags|=400h	B: per-entity system over PedPool@0 (update sub_1455C68B0, invoke sub_143E7F000)
+35	141f15b18	task	b83afa26	sub_14209FDB0	sub_140BB47E0					?
+36	141f15dd0	task	d217a16b	sub_140430460	sub_140430470	qword_149E39E10			flags|=4000h	S: mgr skel 0xD1C6A9AF
+37	141f15e2b	task	40b620a1	sub_1402A6480	sub_145172780	qword_149E39E10			flags|=4000h	S: mgr skel 0xD1C6A9AF
+38	141f1600f	task	85d87057	sub_140F44C20	sub_140F44C40	qword_149E39E10			flags|=4000h	S: mgr skel 0xD1C6A9AF
+39	141f16192	task	b2f9c3f2	sub_14027A0A0	sub_14027A0B0					?
+40	141f1620c	task	13b41abb	sub_1406B71C0	sub_1406B71E0	qword_14A02DF80			A(58,0,1)	S: mgr skel 0xB45956DD
+41	141f16253	task	71fa0087	sub_140762500	sub_140762510				flags|=4000h Z	?
+42	141f1643e	task	1b8fac26	sub_140C2DF60	sub_140C2DF70				flags|=4000h	?
+43	141f1655f	task	9acc9c01	sub_1404660E0	sub_140466100	qword_149E39E10			flags|=4000h	S: mgr skel 0xD1C6A9AF
+44	141f16773	marker	f0dd54a3	sub_140004870	sub_140004870				flags|=4000h	B: empty marker node (sub_140004870 returns 1); dependency anchor
+45	141f167e0	task	8f9c7238	sub_143E5E330	sub_140323470	qword_149FEEFC8			flags|=4000h	B: if paused/flags fire gate node, else per-frame work on qword_149FEEFC8+336
+46	141f16b74	task	6612a7a7	sub_143E5E3C0	sub_14054C640		EntityPoolsByType@1			B: touches EntityPoolsByType@1
+47	141f170ca	task	ef3395d6	sub_143E5E3F0	sub_140AA4CA0					?
+48	141f1732b	sys:sub_143E5E400	c60dbcd8	sub_143E7E5D0	sub_1455C2780		PedPool@0		Z W(101) A(101,0,0) A(58,0,1) A(28,0,1) A(11,0,0) flags|=400h	B: per-entity system over PedPool@0 (update sub_1455C2780, invoke sub_143E7E6A0)
+49	141f1758b	sync	4694703f	sub_1421C26C0	sub_1421C26C0					B: sync node sub_1421C25A0 (access id 36; flag 0x800 when dl=1)
+50	141f176a4	task	563a0720	sub_143E5E410	sub_140CDD0A0	qword_149975A40,qword_14A02DFB8,qword_14AB760A0			flags|=4000h Z	B: sub_140CDD0A0(mgr, graph, graph[+2004]) + arm graph+2064 closure (sub-schedule)
+51	141f17919	sys:sub_143E5E490	90ff19ec	sub_143E7DC80	sub_143E7DD50		PedPool@1		Z W(e2) A(e2,0,0)	B: per-entity system over PedPool@1 (update sub_143E7DD50, invoke ?)
+52	141f17aaa	task	89e8c3e2	sub_143E5E4A0	sub_1400042C0	qword_14AB760A0,qword_149975A40			flags|=4000h Z	S: mgr 0x758 B (ctor sub_145A883B0); mgr 0x8078 B (ctor sub_141C7B900)
+53	141f17b9f	marker	54058b10	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+54	141f17be3	task	76dcbb4e	sub_14032B350	sub_14032B370	qword_149975A40				S: mgr 0x8078 B (ctor sub_141C7B900)
+55	141f17d5a	task	160f1bf2	sub_143E5E4C0	sub_140B7A920	qword_149975A40,qword_14A02DFB8			flags|=4000h Z A(11,0,0)	B: sub_140B7A920(mgr 149975A40) then join graph+2072 -> fire gate graph[+2008]
+56	141f17e69	marker	85f53e57	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+57	141f17eb2	task	da0548fa	sub_143E5E500	sub_14109E7B0		EntityPoolsByType@0		A(11,0,0)	B: touches EntityPoolsByType@0
+58	141f1802e	sys:sub_143E5E520	af033f30	sub_143E7D440	sub_143961090				Z W(9e) A(9e,0,0) F(1) flags|=400h A(52,0,1) A(74,0,1)	B: per-entity system over pool? (update sub_143961090, invoke sub_143E7D500)
+59	141f184eb	task	a91aa754	sub_14044D9A0	sub_145282750		EntityPoolsByType@0			B: touches EntityPoolsByType@0
+60	141f1868a	sync	4888eb0a	sub_1421C26C0	sub_1421C26C0				A(11,0,0)	B: sync node sub_1421C25A0 (access id 36; flag 0x800 when dl=1)
+61	141f1876c	sys:sub_143E5E530	8a5a67c3	sub_143E7CBF0	sub_143930B00		PedPool@0		Z W(10f) A(10f,0,0)	B: per-entity system over PedPool@0 (update sub_143930B00, invoke sub_143E7CCC0)
+62	141f1885b	sys:sub_143E5E540	b3d26837	sub_143E7C3A0	sub_144E99240		PedPool@0		Z W(108) A(108,0,0) flags|=400h	B: per-entity system over PedPool@0 (update sub_144E99240, invoke sub_143E7C470)
+63	141f18985	sys:sub_143E5E550	5e477c9f	sub_143E7BA80	sub_143E7BB40				Z W(fe) A(fe,0,0) flags|=r14d	B: per-entity system over pool? (update sub_143E7BB40, invoke sub_143E7BB80)
+64	141f18b05	sys:sub_143E5E560	3c4d5185	sub_143E7B160	sub_143E7B220				Z W(112) A(112,0,0) flags|=r14d	B: per-entity system over pool? (update sub_143E7B220, invoke sub_143E7B260)
+65	141f18bb7	sys:sub_143E5E570	58029c98	sub_143E7A7D0	sub_143E7A8A0		PedPool@0		Z W(e6) A(e6,0,0) flags|=400h	B: per-entity system over PedPool@0 (update sub_143E7A8A0, invoke sub_143E7A920)
+66	141f18ce7	sys:sub_143E5E580	24833e6d	sub_143E79F50	sub_143E7A010				Z W(11f) A(11f,0,0) flags|=400h	B: per-entity system over pool? (update sub_143E7A010, invoke sub_143E7A050)
+67	141f18df8	sys:sub_143E5E590	e9af9b29	sub_143E795C0	sub_143E79690		VehiclePool@0		Z W(158) A(158,0,0)	B: per-entity system over VehiclePool@0 (update sub_143E79690, invoke sub_143E79710)
+68	141f18f2e	task	9ee680e	sub_143E5E5A0	sub_142F5AE20	qword_14A922BE0	ObjectPool@0,EntityPoolsByType@2		Z	S: mgr skel 0x5CC1A8AE
+69	141f18fb8	sys:sub_143E5E5D0	e07266ec	sub_143E78C70	sub_143E768A0		PedPool@0		Z W(11f) A(11f,0,0)	B: per-entity system over PedPool@0 (update sub_143E768A0, invoke sub_143E78D40)
+70	141f19175	sys:sub_143E5E670	b4811f83	sub_143E78320	sub_143E768A0		PedPool@0		Z W(11f) A(11f,0,0)	B: per-entity system over PedPool@0 (update sub_143E768A0, invoke sub_143E783F0)
+71	141f19340	sys:sub_143E5E680	a0d1444	sub_143E77A30	sub_143E768A0		PedPool@0		Z W(11f) A(11f,0,0)	B: per-entity system over PedPool@0 (update sub_143E768A0, invoke sub_143E77B00)
+72	141f1943d	sys:sub_143E5E690	bf816868	sub_143E77140	sub_143E768A0		PedPool@0		Z W(11f) A(11f,0,0)	B: per-entity system over PedPool@0 (update sub_143E768A0, invoke sub_143E77210)
+73	141f1952f	sys:sub_143E5E6A0	a7db6d51	sub_143E767D0	sub_143E768A0		PedPool@0		Z W(11f) A(11f,0,0) A(52,1,1) flags|=edi	B: per-entity system over PedPool@0 (update sub_143E768A0, invoke sub_143E76920)
+74	141f197dd	sys:sub_143E5E6B0	aed8691a	sub_143E75F50	sub_143E76010				Z W(a8) A(a8,0,0) F(1) flags|=edi	B: per-entity system over pool? (update sub_143E76010, invoke sub_143E76050)
+75	141f19874	task	3b419b04	sub_143E5E6C0	sub_145C60810		EntityPoolsByType@0,PedPool@1			B: touches EntityPoolsByType@0,PedPool@1
+76	141f199e5	sys:sub_143E5E6E0	9a471012	sub_143E75700	sub_143930B00		PedPool@0		Z W(10f) A(10f,0,0)	B: per-entity system over PedPool@0 (update sub_143930B00, invoke sub_143E757D0)
+77	141f19b5d	sys:sub_143E5E6F0	f6684128	sub_143E74EB0	sub_143519700		PedPool@0		Z W(1cf) A(1cf,0,0)	B: per-entity system over PedPool@0 (update sub_143519700, invoke sub_143E74F80)
+78	141f19fca	sys:sub_143E5E700	970a78a1	sub_143E745C0	sub_143CC8A60		PedPool@0		Z W(1cc) A(1cc,0,0)	B: per-entity system over PedPool@0 (update sub_143CC8A60, invoke sub_143E74690)
+79	141f1a177	sys:sub_143E5E710	fb6c993b	sub_143E73CD0	sub_143CC8A60		PedPool@0		Z W(1cc) A(1cc,0,0)	B: per-entity system over PedPool@0 (update sub_143CC8A60, invoke sub_143E73DA0)
+80	141f1a347	task	f7745cf0	sub_143E5E720	sub_1404F3640					?
+81	141f1a5b1	sys:sub_143E5E730	c2b7efbb	sub_143E733F0	sub_143AFA4A0				Z W(c8) A(c8,0,0) flags|=400h A(58,0,1)	B: per-entity system over pool? (update sub_143AFA4A0, invoke sub_143E734B0)
+82	141f1a8b8	sys:sub_143E5E740	1302fbc5	sub_143E72B40	sub_143E71240		PedPool@0		Z W(1c9) A(1c9,0,0)	B: per-entity system over PedPool@0 (update sub_143E71240, invoke sub_143E72C10)
+83	141f1aad2	sys:sub_143E5E750	85084c20	sub_143E72290	sub_143E71240		PedPool@0		Z W(1c9) A(1c9,0,0) flags|=400h	B: per-entity system over PedPool@0 (update sub_143E71240, invoke sub_143E72360)
+84	141f1adc7	sys:sub_143E5E760	9f817318	sub_143E71A40	sub_143CC0DA0		PedPool@0		Z W(1ca) A(1ca,0,0)	B: per-entity system over PedPool@0 (update sub_143CC0DA0, invoke sub_143E71B10)
+85	141f1ae9f	task	215f7e17	sub_143E5E770	sub_1436D65B0	qword_14A9B3E18	LocalPlayerPed@0		flags|=400h	S: mgr skel 0x26403150 (0x401B0 B)
+86	141f1b341	task	76a7a9ec	sub_143E5E7B0	sub_1436D5530	qword_14A9B3E18	LocalPlayerPed@0,EntityPoolsByType@1,PedPool@1		flags|=400h	S: mgr skel 0x26403150 (0x401B0 B)
+87	141f1b980	task	781c0fb	sub_143E5E7E0	sub_145245F90	qword_14A9B3E18	LocalPlayerPed@1		flags|=400h	S: mgr skel 0x26403150 (0x401B0 B)
+88	141f1bb6a	task	7a606442	sub_143E5E830	sub_14557BB90	qword_14A9B3E18				S: mgr skel 0x26403150 (0x401B0 B)
+89	141f1bd34	task	32d5e76a	sub_143E5E880	sub_1436DC420	qword_14A9B3E18				S: mgr skel 0x26403150 (0x401B0 B)
+90	141f1beb6	task	aff3025f	sub_143E5E8A0	sub_14557BC40	qword_14A9B3E18				S: mgr skel 0x26403150 (0x401B0 B)
+91	141f1c084	task	59c9588	sub_143E5E8F0	sub_140502DE0	qword_14A9B3E18	EntityPoolsByType@2,LocalPlayerPed@2		flags|=400h A(58,0,1)	S: mgr skel 0x26403150 (0x401B0 B)
+92	141f1c228	task	7fe8bf88	sub_143E5E910	sub_141FD4F30					?
+93	141f1c2dc	task	b64431e4	sub_143E5E930	sub_142D0F170	qword_149AA53B0				S: EDUPInterface
+94	141f1c426	sys:sub_143E5E980	f674ee6a	sub_143E71170	sub_143E71240		PedPool@0		Z W(1c9) A(1c9,0,0) A(58,0,1)	B: per-entity system over PedPool@0 (update sub_143E71240, invoke sub_143E712C0)
+95	141f1c7db	sys:sub_143E5E990	71d86eab	sub_143E70840	sub_143E70910		PedPool@0		Z W(11d) A(11d,0,0)	B: per-entity system over PedPool@0 (update sub_143E70910, invoke sub_143E70990)
+96	141f1c8ca	sys:sub_143E5E9A0	5d73b4a5	sub_143E6FFC0	sub_143E70080				Z W(96) A(96,0,0)	B: per-entity system over pool? (update sub_143E70080, invoke sub_143E700C0)
+97	141f1c9b9	sys:sub_143E5E9B0	58a551e6	sub_143E6F5A0	sub_143E6F670		VehiclePool@0		Z W(155) A(155,0,0)	B: per-entity system over VehiclePool@0 (update sub_143E6F670, invoke sub_143E6F6F0)
+98	141f1cb08	sys:sub_143E5E9C0	c28896e9	sub_143E6ED50	sub_142065F90				Z W(99) A(99,1,0) F(1)	B: per-entity system over pool? (update sub_142065F90, invoke sub_143E6EE20)
+99	141f1cc16	sys:sub_143E5E9D0	ac6247f9	sub_143E6E500	sub_143D78EF0		ObjectPool@0		Z W(d5) A(d5,0,0) flags|=400h	B: per-entity system over ObjectPool@0 (update sub_143D78EF0, invoke sub_143E6E5D0)
+100	141f1cd0e	sys:sub_143E5E9E0	e04f7eac	sub_143E6DBF0	sub_143E6DCB0				Z W(9a) A(9a,0,0) F(1) A(58,0,1) A(16,0,1)	B: per-entity system over pool? (update sub_143E6DCB0, invoke sub_143E6DCF0)
+101	141f1cec4	task	aeb95834	sub_143E5E9F0	sub_140D2E830					?
+102	141f1d4a8	task	b9cb3a46	sub_141163960	sub_141163970		LocalPlayerPed@0,EntityPoolsByType@1		flags|=4400h	B: touches LocalPlayerPed@0,EntityPoolsByType@1
+103	141f1d68b	task	10faf119	sub_140638650	sub_140638660		EntityPoolsByType@2		flags|=400h	B: touches EntityPoolsByType@2
+104	141f1d987	task	fd71bf14	sub_143E5EA10	sub_1439EFD30		EntityPoolsByType@2			B: touches EntityPoolsByType@2
+105	141f1db0f	task	f86e1caf	sub_143E5EA20	sub_1455C5360				flags|=4400h	?
+106	141f1de38	task	c17e5bb3	sub_143E5EA80	sub_1455C5430				flags|=4400h	?
+107	141f1dfc1	task	8f9e76c1	sub_140862350	sub_1453F8F60				flags|=4000h A(52,0,1) flags|=400h	?
+108	141f1e157	task	febdd2e3	sub_143E5EAA0	sub_143A92490		EntityPoolsByType@0		A(11,0,0)	B: touches EntityPoolsByType@0
+109	141f1e2d3	task	9daa9177	sub_143923020	sub_140A90880		EntityPoolsByType@1			B: touches EntityPoolsByType@1
+110	141f1e3cd	task	877fbafc	sub_1403AD9E0	sub_1403AD9F0		EntityPoolsByType@1			B: touches EntityPoolsByType@1
+111	141f1e4cc	task	1d1efb1c	sub_140FA2C30	sub_140FA2C50	qword_14ABBF348			flags|=4000h A(11,0,0)	S: physics level (Q-012)
+112	141f1e851	task2	?r9	sub_1421C3B20	sub_1421C3B20				flags|=4000h	?
+113	141f1e980	task	2fb3906	sub_143E5EAF0	sub_14072CDF0	qword_14ABBF348			flags|=4000h A(11,0,0)	S: physics level (Q-012)
+114	141f1ea99	task	8d614914	sub_1410C2680	sub_1410C26A0	qword_14A922BD8			flags|=4000h A(58,0,1)	S: CInventoryManager
+115	141f1ec35	task	5180688a	sub_143E5EB50	sub_143E6D8C0	qword_149975A40,qword_14A02DFB8	PedPool@0		Z	B: re-arm gate closures graph+2080/+2096
+116	141f1f030	sys:sub_143E5EBD0	28d83219	sub_143E6CFA0	sub_145003780				Z W(e2) A(e2,0,0) Z F(1)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E6D060)
+117	141f1f20e	task	c18bc16b	sub_143E5EBE0	sub_144D9D900	qword_149975A40,qword_14A02DFB8			Z flags|=4000h	B: (not paused) sub_144D9D900(mgr 149975A40); join counter -> gate
+118	141f1f2f0	marker	bf22148a	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+119	141f1f30b	marker	74cb20c1	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+120	141f1f34f	task	2f9e9057	sub_143D830A0	sub_140B7A920	qword_149975A40			Z flags|=4000h	S: mgr 0x8078 B (ctor sub_141C7B900)
+121	141f1f52f	task	9c7b1855	sub_143E5EC60	sub_143E5EC60	qword_14A02DFB8			Z flags|=4000h	B: re-arm gate closure graph+2112
+122	141f1f6ef	sys:sub_143E5ECA0	c4bad233	sub_143E6C6A0	sub_145003780				Z W(e2) A(e2,0,0)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E6C760)
+123	141f1f882	task	30578c68	sub_143E5ECB0	sub_143E5ECB0	qword_14A02DFB8			Z flags|=4000h	B: join graph+2120 -> fire gate graph[+2020]
+124	141f1f96c	marker	fba63065	sub_140004870	sub_140004870					B: empty marker node (sub_140004870 returns 1); dependency anchor
+125	141f1f983	sys:sub_143E5ECE0	e288ffaf	sub_143E6C5D0	sub_1455C2640		PedPool@0		Z W(114) A(114,0,0) F(1) flags|=r12d	B: per-entity system over PedPool@0 (update sub_1455C2640, invoke sub_143E6B530)
+126	141f1fbbe	sys:sub_141C1A620		sub_141C1A620	sub_141C1A620					B: instantiate 23 data-driven descriptor nodes (registry qword_1480129E8): scene-update phases + camera
+126.00	141f1fbbe	desc:type0	3abe40db	sub_14073C4A0	sub_14073C4A0					B: scene-update phase 0 (inline, sub_14073C5A0(list,0))
+126.01	141f1fbbe	desc:type1	7a65d31c	sub_14073C490	sub_14073C490					B: sub_14073C810(qword_14AB5D090)
+126.02	141f1fbbe	desc:type2	3ba628d4	sub_14073C4E0	sub_14073C4E0		LocalPlayerPed@3,EntityPoolsByType@3	7a65d31c		B: 5 serial calls 14073C520..730
+126.03	141f1fbbe	desc:type3+job	010ca09b	sub_14062EB50	sub_14062EB50			3abe40db,3ba628d4,f674ee6a		B: scene-update phase 1 parallel-for (5 chunks)
+126.04	141f1fbbe	desc:type4+job	74a07d9e	sub_140A88410	sub_140A88410			3ba628d4		B: sub_140A88430
+126.05	141f1fbbe	desc:type5	3d2de183	sub_14089B7C0	sub_14089B7C0			010ca09b,bf22148a,74a07d9e		B: uses graph+1128
+126.06	141f1fbbe	desc:type6+job	557f8772	sub_14062EB90	sub_14062EB90			010ca09b,3d2de183		B: scene-update phase 2 parallel-for (3 chunks)
+126.07	141f1fbbe	desc:type7	1f562522	sub_14031EC80	sub_14031EC80			557f8772		B: not paused: qword_149A62DF0 update
+126.08	141f1fbbe	desc:type8+job	29a98567	sub_1407D35E0	sub_1407D35E0			1f562522		B: scene-update phase 3 (1 chunk) unless +3110 flag
+126.09	141f1fbbe	desc:type9+job	e843683e	sub_1407FFA40	sub_1407FFA40			29a98567,1f562522		B: scene-update phase 4 parallel-for (3 chunks)
+126.10	141f1fbbe	desc:type10	6dc0de46	sub_14013EEB0	sub_14013EEB0			29a98567,e843683e		B: sub_144FFF4D0
+126.11	141f1fbbe	desc:type11+job	10c694cf	sub_140977620	sub_140977620			6dc0de46		B: scene-update phase 6 parallel-for (10 chunks) after sub_145431420
+126.12	141f1fbbe	desc:type12	c6d8e289	sub_14594AF20	sub_14594AF20		EntityPoolsByType@2			B: sub_141C728D0 (sub_142009510 -> sub_141F95B30)
+126.13	141f1fbbe	desc:type13+job	d81c6e52	sub_140BA31B0	sub_140BA31B0			c6d8e289,10c694cf		B: parallel job sub_145487FF0
+126.14	141f1fbbe	desc:type14+job	ddb0ddb9	sub_14082C4B0	sub_14082C4B0			d81c6e52		B: parallel job sub_1453F1760
+126.15	141f1fbbe	desc:type15+job	8fbb1e84	sub_140BAABA0	sub_140BAABA0			d81c6e52		B: parallel job sub_145488690
+126.16	141f1fbbe	desc:type16+job	1717201e	sub_1407FFAC0	sub_1407FFAC0			d81c6e52,8fbb1e84		B: scene-update phase 7 parallel-for (5 chunks)
+126.17	141f1fbbe	desc:type17	0f43c28e	sub_140356730	sub_140356730			1717201e		B: sub_1452102E0: pool walk qword_149A631F0 unless +3110
+126.18	141f1fbbe	desc:type18	0ff7848c	sub_140737730	sub_140737730			0f43c28e,ddb0ddb9,6c677f0d		B: vfn+64 over list qword_148012930
+126.19	141f1fbbe	desc:type19+job	6fdb0ce0	sub_14082C4F0	sub_14082C4F0			0ff7848c		B: parallel job sub_1453F1820
+126.20	141f1fbbe	desc:type20	97cf1cdb	sub_140C6C5A0	sub_140C6C5A0			6fdb0ce0		B: CAMERA A: vfn+72 over qword_148012930 list, sub_14089B8F0, camManager_Update(1)
+126.21	141f1fbbe	desc:type21	fe1a91a4	sub_143238A80	sub_143238A80			97cf1cdb		B: CAMERA B: camManager_Update(0)
+126.22	141f1fbbe	desc:type22	3ea94f62	sub_140A811E0	sub_140A811E0		ObjectPool@1,LocalPlayerPed@2,VehiclePool@3,EntityPoolsByType@3	97cf1cdb,fe1a91a4		B: CAMERA C: rendered-camera snapshot (sub_140A81940/270/200/3F0)
+127	141f1fc45	sys:sub_143E5ECF0	aac557b3	sub_143E6BCF0	sub_1450038F0				Z W(8b) A(8b,0,0) A(d5,1,1) F(1) A(61,0,1) A(8b,0,1) flags|=r12d	B: per-entity system over pool? (update sub_1450038F0, invoke sub_143E6BDB0)
+128	141f1fd9b	task	ab6087d6	sub_14044D9A0	sub_145282750		EntityPoolsByType@0			B: touches EntityPoolsByType@0
+129	141f1fe7c	sys:sub_143E5ED00	8677ce4a	sub_143E6B460	sub_1455C2640		PedPool@0		Z W(114) A(114,0,0) F(1) flags|=400h	B: per-entity system over PedPool@0 (update sub_1455C2640, invoke sub_143E6B530)
+130	141f20112	task	82fbc998	sub_143E5ED90	sub_140196CE0	qword_14AB56E30	EntityPoolsByType@2		Z A(2e,0,0)	S: mgr skel 0x9B18E81E (next to g_LocalPlayerPed)
+131	141f201f6	task	5c227fa3	sub_143E5EDD0	sub_141FCD370	qword_14A210CB0	PedPool@0,EntityPoolsByType@2		A(f,1,0)	S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+132	141f2066f	task	7b80500e	sub_143E5EDF0	sub_1435CB090					?
+133	141f20b0e	task	d612202c	sub_143E5EE00	sub_141FCD4C0	qword_14A210CB0	PedPool@0,EntityPoolsByType@2			S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+134	141f20d44	task	7301c5c4	sub_143E5EE20	sub_140C8C030				A(122,0,1) A(108,0,1) A(101,0,1)	?
+135	141f20ed7	task	4e53af70	sub_143E5EE40	sub_142671DB0	qword_1498F6A00,qword_149975A40			flags|=4000h A(11,0,0)	S: task graph #2 (0xBB0 B, ctor sub_145C47210); mgr 0x8078 B (ctor sub_141C7B900)
+136	141f21192	task	5c1fa2b	sub_14049B970	sub_14049B980		EntityPoolsByType@1		A(11,0,0)	B: touches EntityPoolsByType@1
+137	141f2125a	task	79850375	sub_143E5EE60	sub_142097980	qword_1498F6A00				B: sub_142097980(task graph #2)
+138	141f215ac	sys:sub_143E5EE80	f85e40a2	sub_143E6AC10	sub_143930B00		PedPool@0		Z W(10f) A(10f,0,0)	B: per-entity system over PedPool@0 (update sub_143930B00, invoke sub_143E6ACE0)
+139	141f21696	sys:sub_143E5EE90	6935bb11	sub_143E6A3B0	sub_145003780				Z W(e2) A(e2,1,0) F(1)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E6A470)
+140	141f21817	sys:sub_143E5EEA0	e0e286b5	sub_143E69B50	sub_1455C6930				Z W(131) A(131,1,0)	B: per-entity system over pool? (update sub_1455C6930, invoke sub_143E69C10)
+141	141f2197c	sys:sub_143E5EEB0	7e4a974e	sub_143E692F0	sub_143D7E330				Z W(be) A(be,1,0)	B: per-entity system over pool? (update sub_143D7E330, invoke sub_143E693B0)
+142	141f21b25	task	1cac32f	sub_143E5EEC0	sub_1410E4230				A(0,0,1)	?
+143	141f21d8d	sys:sub_143E5EEE0	68592a32	sub_143E68AC0	sub_145003780				Z W(e2) A(e2,0,0) F(1)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E68B80)
+144	141f21f38	sys:sub_143E5EEF0	47256bd2	sub_143E68290	sub_1455C6930				Z W(131) A(131,0,0) F(1)	B: per-entity system over pool? (update sub_1455C6930, invoke sub_143E68350)
+145	141f220bf	sys:sub_143E5EF00	9fc13096	sub_143E67A60	sub_143D7E330				Z W(be) A(be,0,0) F(1)	B: per-entity system over pool? (update sub_143D7E330, invoke sub_143E67B20)
+146	141f22274	task	8bb1f56c	sub_143E5EF10	sub_141FCC7A0				A(0,0,1)	?
+147	141f223c8	sys:sub_143E5EF30	d88d81f7	sub_143E67210	sub_145003780				Z W(e2) A(e2,0,0) F(1)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E672D0)
+148	141f22574	sys:sub_143E5EF40	99683e53	sub_143E66990	sub_143E66A50				Z W(127) A(127,0,0)	B: per-entity system over pool? (update sub_143E66A50, invoke sub_143E66A90)
+149	141f22671	sys:sub_143E5EF50	86f7b1c7	sub_143E660A0	sub_1455C68B0		PedPool@0		Z W(122) A(122,0,0) F(1) flags|=400h A(16,0,1)	B: per-entity system over PedPool@0 (update sub_1455C68B0, invoke sub_143E66170)
+150	141f228e8	sys:sub_143E5EF60	fa03eb8d	sub_143E657C0	sub_143D89430				Z W(d5) A(d5,0,0) flags|=400h	B: per-entity system over pool? (update sub_143D89430, invoke sub_143E65880)
+151	141f22a5b	sys:sub_143E5EF70	dc08001d	sub_143E64F80	sub_143D7E330				Z W(be) A(be,0,0)	B: per-entity system over pool? (update sub_143D7E330, invoke sub_143E65040)
+152	141f22c98	sys:sub_143E5EF80	8ee4139c	sub_143E646A0	sub_143D7E330				Z W(be) A(be,0,0) F(1) flags|=4000h	B: per-entity system over pool? (update sub_143D7E330, invoke sub_143E64760)
+153	141f23238	task	611038d7	sub_144E7C8A0	sub_144E7C920	qword_149FEEFC8				S: mgr skel 0x6CAFA949
+154	141f23308	sys:sub_143E5EF90	e46162ac	sub_143E63D70	sub_143CC5D20				Z W(101) A(101,0,0) A(11,0,0)	B: per-entity system over pool? (update sub_143CC5D20, invoke sub_143E63E30)
+155	141f2346a	sys:sub_143E5EFA0	f71efc6d	sub_143E63500	sub_143CC5D20				Z W(101) A(101,0,0)	B: per-entity system over pool? (update sub_143CC5D20, invoke sub_143E635C0)
+156	141f23920	sys:sub_143E5EFB0	ced567b5	sub_143E62CB0	sub_14394EEA0				Z W(10e) A(10e,0,0)	B: per-entity system over pool? (update sub_14394EEA0, invoke sub_143E62D70)
+157	141f23de6	sys:sub_143E5EFC0	ff9f86f9	sub_143E62470	sub_145003780				Z W(e2) A(e2,0,0) flags|=4000h F(1)	B: per-entity system over pool? (update sub_145003780, invoke sub_143E62530)
+158	141f2412c	sync	4fd8f2cd	sub_1421C26C0	sub_1421C26C0				flags|=4000h	B: sync node sub_1421C25A0 (access id 36; flag 0x800 when dl=1)
+159	141f2415a	sys:sub_143E5EFD0	c18612dc	sub_143E61BA0	sub_145003780				Z W(e2) A(e2,0,0) flags|=4400h	B: per-entity system over pool? (update sub_145003780, invoke sub_143E61C60)
+160	141f2484f	sys:sub_143E5EFE0	f76edd0a	sub_143E61200	sub_143E612D0		PedPool@0		Z W(e3) A(e3,1,0) F(1)	B: per-entity system over PedPool@0 (update sub_143E612D0, invoke sub_143E61350)
+161	141f248b5	sys:sub_143E5EFF0	eb3b1ae5	sub_143E609C0	sub_1421F7820				Z W(136) A(136,1,0) F(1)	B: per-entity system over pool? (update sub_1421F7820, invoke sub_143E60A80)
+162	141f249d0	sys:sub_143E5F000	5100022b	sub_143E600A0	sub_143E60160				Z W(155) A(155,0,0) F(1)	B: per-entity system over pool? (update sub_143E60160, invoke sub_143E601A0)
+163	141f24b3f	sys:sub_143E5F010	14271968	sub_143E5F860	sub_1455C6930				Z W(131) A(131,0,0) F(1)	B: per-entity system over pool? (update sub_1455C6930, invoke sub_143E5F920)
+164	141f25080	task	8448a241	sub_14209FDF0	sub_14209FDF0	qword_1498F6A00				B: fire task-graph#2 gate node qword_1498F6A00[+2068]
+165	141f253fc	task	4c291d4	sub_143E5F020	sub_141F7F910					?
+166	141f254f4	task	3ad81966	sub_143E5F030	sub_143E5F030	qword_14A922F98			flags|=4000h	S: CStatsMgr
+167	141f2567b	task	8e4d62a7	sub_143E5F060	sub_1433237D0	qword_14A922F98	LocalPlayerPed@1		flags|=4000h	S: CStatsMgr
+168	141f25993	task	26cd7022	sub_143E5F090	sub_1407C0BD0		LocalPlayerPed@2		flags|=4400h	B: touches LocalPlayerPed@2
+169	141f25c3c	task	a01445f8	sub_143E5F0A0	sub_1400548C0	qword_14A210CB0			flags|=4400h	S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+170	141f25d63	task	1e2e474c	sub_14067B7D0	sub_14067B7E0		LocalPlayerPed@2		flags|=4400h	B: touches LocalPlayerPed@2
+171	141f25e85	task	5cea7236	sub_140BDA5B0	sub_140BDA5C0		EntityPoolsByType@2,LocalPlayerPed@2		A(1a,1,0) A(7a,1,0) A(c7,1,0) A(10e,1,1) A(123,1,0) A(12a,1,1) A(156,1,0)	B: touches EntityPoolsByType@2,LocalPlayerPed@2
+172	141f260b1	task	a73c830b	sub_143E5F190	sub_1421FE5A0	qword_14A210CB0	EntityPoolsByType@0,LocalPlayerPed@0			S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+173	141f26208	task	4e9a1fd3	sub_143E5F1A0	sub_141F669E0					?
+174	141f26377	task	74d3195c	sub_143E5F1C0	sub_1421FF7D0	qword_14A210CB0	EntityPoolsByType@0			S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+175	141f264d0	task	8587406c	sub_143E5F1D0	sub_141F66C60					?
+176	141f26657	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+177	141f26679	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+178	141f2669e	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+179	141f266c0	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+180	141f266e2	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+181	141f26704	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+182	141f26726	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+183	141f26748	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+184	141f2676a	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+185	141f26791	sys:sub_143E5F1F0		sub_143E5F1F0	sub_143E5F750					B: per-entity system over pool? (update sub_143E5F750, invoke sub_143E5F830)
+186	141f267da	task	9e5690a0	sub_143E5F5D0	sub_1400548C0	qword_14A210CB0				S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+187	141f26961	task	9e5690a0	?rbp	?rbp					?
+188	141f26ae4	task	59fd0e18	sub_140004870	sub_140004870				flags|=4000h	?
+189	141f26e40	task	dbc1d9db	sub_143E5F6A0	sub_14550AC60					?
+190	141f27194	task	9bd42cf	sub_143E5F6C0	sub_1452F41B0		EntityPoolsByType@1			B: touches EntityPoolsByType@1
+191	141f27334	task	ef45fb3a	sub_143E5F6E0	sub_144E7BB10	qword_14A210CB0	EntityPoolsByType@2			S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+192	141f2759f	task	60df726b	sub_143E5F6F0	sub_14555ACB0	qword_14A210CB0	EntityPoolsByType@2			S: mgr written by skel 0x3D331E4D / CRoadNetwork paths (ambiguous; ctor sub_145B7AF40)
+193	141f27807	task	415d92b1	sub_143E5F710	sub_140F49C80		EntityPoolsByType@1			B: touches EntityPoolsByType@1
+194	141f2797d	sync	f846ada3	sub_1421C26C0	sub_1421C26C0					B: sync node sub_1421C25A0 (access id 36; flag 0x800 when dl=1)
+195	141f279e7	task	d3ea6f43	sub_140004870	sub_140004870				flags|=4000h	?
+196	141f27dc3	task	1a13fcab	sub_14088ADD0	sub_14088ADE0		EntityPoolsByType@1,ObjectPool@2,LocalPlayerPed@2,VehiclePool@2		flags|=esi	B: touches EntityPoolsByType@1,ObjectPool@2,LocalPlayerPed@2,VehiclePool@2
+197	141f27faa	task	d0e6083e	sub_143E5F730	sub_140A69070				flags|=esi	?
+198	141f27fce	sys:sub_1421C2730		sub_1421C2730	sub_1421C2E00					B: final node of the graph (sub_1421C2730; work sub_1421C2E00/E20)

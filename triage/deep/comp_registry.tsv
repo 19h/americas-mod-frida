@@ -1,0 +1,189 @@
+etype	typeId	manager	pool	pool_name	hash	conf	regfunc
+2	0	qword_149933F50					141D35540
+2	1	qword_149934298	qword_1499AAE20	fwAttachmentComponent	786998d9	plausible	141D35540
+2	2	qword_149934928					141D35540
+2	4	qword_1499345E0	qword_149974908	fwSceneUpdateComponent	c70015e8	plausible	141D35540
+2	5	qword_149934C70	qword_1499AAE28				141D35540
+2	6	qword_149934FB8	qword_149974910				141D35540
+2	7	qword_149935300	qword_1499AAE30				141D35540
+2	8	qword_149935648					141D35540
+2	9	qword_149935990	qword_1499AAE38				141D35540
+2	11	qword_149931160	qword_1499AAE48				141D35540
+2	12	qword_149932858	qword_1499AAE50	CASsEtcoMpOnent	5edea8c8	plausible	141D35540
+2	13	qword_149935CD8	qword_1499AAE58	CatTACHBoundComponent	dc4fb0df	plausible	141D35540
+2	14	qword_149936020	qword_1499AAE60	CatTACHMenTsLoTcoMpOnent	f2d15ff9	plausible	141D35540
+2	15	qword_149936368					141D35540
+2	16	qword_1499366B0	qword_1499AAE68	CAVoidAncEcoMpOnent	ae924aa0	plausible	141D35540
+2	17	qword_1499369F8	qword_1499AAE70	CbLipComponent	40e7294b	plausible	141D35540
+2	18	qword_149936D40	qword_1499AAE78				141D35540
+2	19	qword_149937088	qword_1499AAE80	CbuoyAncyComponent	53e25753	plausible	141D35540
+2	20	qword_1499373D0	qword_1499AAE88	CContainerVolumeComponent	0f97414e	plausible	141D35540
+2	21	qword_149937718	qword_1499AB138	CDamageComponent	b8db9475	plausible	141D35540
+2	22	qword_149937A60	qword_1499AAE90	CDamageTrackingComponent	d3191e6b	plausible	141D35540
+2	23	qword_149937DA8	qword_1499AAE98				141D35540
+2	24	qword_1499380F0	qword_1499AAEA0				141D35540
+2	25	qword_149938438	qword_1499AAEA8	CDispatchComponent	54ecebb8	plausible	141D35540
+2	27	qword_149938780	qword_1499AAEB8	CentItyTrackerComponent	d5b0f0ee	plausible	141D35540
+2	29	qword_149938AC8	qword_1499AAEC8	CfoCuStarGetComponent	80d4db9a	plausible	141D35540
+2	30	qword_149938E10	qword_1499AAED0	CgAmeOwnershipComponent	4ede32e6	plausible	141D35540
+2	31	qword_149939158	qword_1499AAED8	CHeAlthComponent	b0febb16	plausible	141D35540
+2	32	qword_1499394A0	qword_1499AAEE0				141D35540
+2	33	qword_1499397E8	qword_1499AAEE8	CInteractionGameplayComponent	77541b22	plausible	141D35540
+2	34	qword_149939B30	qword_1499AAEF0				141D35540
+2	35	qword_149932EE8	qword_1499AAEF8	CInventoryComponent	1b2bacbe	plausible	141D35540
+2	36	qword_149939E78	qword_1499AAF00	CInvisibleStorageComponent	fafa5d92	plausible	141D35540
+2	37	qword_14993A1C0	qword_1499AAF08	CKinematicComponent	ba3c312b	plausible	141D35540
+2	38	qword_14993A508	qword_14A024608	CLabelComponent	fed1445a	plausible	141D35540
+2	39	qword_149931B38	qword_1499AAF10	CLightAnimationComponent	366c625e	plausible	141D35540
+2	40	qword_1499317F0	qword_1499AAF18	CLightParentComponent	3f5372bf	plausible	141D35540
+2	41	qword_14993A850	qword_1499AAF20	CmoDelComponent	4a782a63	plausible	141D35540
+2	42	qword_14993AB98	qword_1499AAF28				141D35540
+2	43	qword_14993AEE0	qword_1499AAFE0				141D35540
+2	44	qword_14993B228	qword_1499AAFE8				141D35540
+2	45	qword_14993B570	qword_1499AB278	CpeRsIsTencEcoMpOnent	7b1d82b1	plausible	141D35540
+2	46	qword_14993B8B8					141D35540
+2	48	qword_14993BC00	qword_1499AB010	CpOrTALtRAckeRCoMpOnent	b75ef727	plausible	141D35540
+2	49	qword_14993BF48	qword_1499AB280				141D35540
+2	50	qword_14993C290	qword_1499AB020	CproMpTcoMpOnent	06d96bef	plausible	141D35540
+2	51	qword_149931E80	qword_14AAD4598	CprOpContainerComponent	a0171876	plausible	141D35540
+2	52	qword_14993E9F0	qword_1499AB028	CrAilComponent	5dd03d94	plausible	141D35540
+2	53	qword_14993C5D8	qword_1499AB288	CrELAtIonShipComponent	5b9cdd48	plausible	141D35540
+2	54	qword_149933578	qword_1499AB030				141D35540
+2	55	qword_1499321C8	qword_1499AB038	CscEnaRioComponent	da140c85	plausible	141D35540
+2	56	qword_14993C920	qword_1499AB040	CsCriPtaUdIoComponent	efb4ccbd	plausible	141D35540
+2	57	qword_14993CC68	qword_1499AB048				141D35540
+2	58	qword_14993CFB0	qword_149974918				141D35540
+2	59	qword_14993D2F8	qword_1499AB370	CtArgEtcoMpOnent	4612a63c	plausible	141D35540
+2	60	qword_1499338C0					141D35540
+2	61	qword_149932510	qword_1499AB7A0	CtImeEntityComponent	d8123fd5	plausible	141D35540
+2	62	qword_149933C08	qword_1499AB7A8				141D35540
+2	63	qword_14993E6A8	qword_1499AB7B0	CtRanSportComponent	8f4f6074	plausible	141D35540
+2	64	qword_14993D640					141D35540
+2	65	qword_149930E18	qword_1499AB828	CVfxComponent	c1cdf52f	plausible	141D35540
+2	66	qword_14993D988	qword_1499F7228	CVisibilityComponent	cb1a5f1c	plausible	141D35540
+2	67	qword_14993DCD0	qword_1499F7248	CWaterStatusComponent	6149156c	plausible	141D35540
+3	0	qword_149933F50					141D344E0
+3	1	qword_149934298	qword_1499AAE20	fwAttachmentComponent	786998d9	plausible	141D344E0
+3	2	qword_149934928					141D344E0
+3	3	qword_14993E018					141D344E0
+3	4	qword_1499345E0	qword_149974908	fwSceneUpdateComponent	c70015e8	plausible	141D344E0
+3	5	qword_149934C70	qword_1499AAE28				141D344E0
+3	6	qword_149934FB8	qword_149974910				141D344E0
+3	7	qword_149935300	qword_1499AAE30				141D344E0
+3	8	qword_149935648					141D344E0
+3	9	qword_149935990	qword_1499AAE38				141D344E0
+3	10	qword_14993E360	qword_1499AAE40				141D344E0
+3	11	qword_149931160	qword_1499AAE48				141D344E0
+3	13	qword_149935CD8	qword_1499AAE58	CatTACHBoundComponent	dc4fb0df	plausible	141D344E0
+3	14	qword_149936020	qword_1499AAE60	CatTACHMenTsLoTcoMpOnent	f2d15ff9	plausible	141D344E0
+3	15	qword_149936368					141D344E0
+3	16	qword_1499366B0	qword_1499AAE68	CAVoidAncEcoMpOnent	ae924aa0	plausible	141D344E0
+3	17	qword_1499369F8	qword_1499AAE70	CbLipComponent	40e7294b	plausible	141D344E0
+3	18	qword_149936D40	qword_1499AAE78				141D344E0
+3	19	qword_149937088	qword_1499AAE80	CbuoyAncyComponent	53e25753	plausible	141D344E0
+3	20	qword_1499373D0	qword_1499AAE88	CContainerVolumeComponent	0f97414e	plausible	141D344E0
+3	21	qword_149937718	qword_1499AB138	CDamageComponent	b8db9475	plausible	141D344E0
+3	22	qword_149937A60	qword_1499AAE90	CDamageTrackingComponent	d3191e6b	plausible	141D344E0
+3	23	qword_149937DA8	qword_1499AAE98				141D344E0
+3	24	qword_1499380F0	qword_1499AAEA0				141D344E0
+3	25	qword_149938438	qword_1499AAEA8	CDispatchComponent	54ecebb8	plausible	141D344E0
+3	27	qword_149938780	qword_1499AAEB8	CentItyTrackerComponent	d5b0f0ee	plausible	141D344E0
+3	29	qword_149938AC8	qword_1499AAEC8	CfoCuStarGetComponent	80d4db9a	plausible	141D344E0
+3	30	qword_149938E10	qword_1499AAED0	CgAmeOwnershipComponent	4ede32e6	plausible	141D344E0
+3	31	qword_149939158	qword_1499AAED8	CHeAlthComponent	b0febb16	plausible	141D344E0
+3	32	qword_1499394A0	qword_1499AAEE0				141D344E0
+3	33	qword_1499397E8	qword_1499AAEE8	CInteractionGameplayComponent	77541b22	plausible	141D344E0
+3	34	qword_149939B30	qword_1499AAEF0				141D344E0
+3	36	qword_149939E78	qword_1499AAF00	CInvisibleStorageComponent	fafa5d92	plausible	141D344E0
+3	37	qword_14993A1C0	qword_1499AAF08	CKinematicComponent	ba3c312b	plausible	141D344E0
+3	38	qword_14993A508	qword_14A024608	CLabelComponent	fed1445a	plausible	141D344E0
+3	39	qword_149931B38	qword_1499AAF10	CLightAnimationComponent	366c625e	plausible	141D344E0
+3	40	qword_1499317F0	qword_1499AAF18	CLightParentComponent	3f5372bf	plausible	141D344E0
+3	41	qword_14993A850	qword_1499AAF20	CmoDelComponent	4a782a63	plausible	141D344E0
+3	42	qword_14993AB98	qword_1499AAF28				141D344E0
+3	43	qword_14993AEE0	qword_1499AAFE0				141D344E0
+3	44	qword_14993B228	qword_1499AAFE8				141D344E0
+3	45	qword_14993B570	qword_1499AB278	CpeRsIsTencEcoMpOnent	7b1d82b1	plausible	141D344E0
+3	46	qword_14993B8B8					141D344E0
+3	47	qword_149933230	qword_1499AB008	CpOrTableComponent	2e7b3d74	plausible	141D344E0
+3	48	qword_14993BC00	qword_1499AB010	CpOrTALtRAckeRCoMpOnent	b75ef727	plausible	141D344E0
+3	49	qword_14993BF48	qword_1499AB280				141D344E0
+3	50	qword_14993C290	qword_1499AB020	CproMpTcoMpOnent	06d96bef	plausible	141D344E0
+3	51	qword_149931E80	qword_14AAD4598	CprOpContainerComponent	a0171876	plausible	141D344E0
+3	53	qword_14993C5D8	qword_1499AB288	CrELAtIonShipComponent	5b9cdd48	plausible	141D344E0
+3	55	qword_1499321C8	qword_1499AB038	CscEnaRioComponent	da140c85	plausible	141D344E0
+3	56	qword_14993C920	qword_1499AB040	CsCriPtaUdIoComponent	efb4ccbd	plausible	141D344E0
+3	57	qword_14993CC68	qword_1499AB048				141D344E0
+3	58	qword_14993CFB0	qword_149974918				141D344E0
+3	59	qword_14993D2F8	qword_1499AB370	CtArgEtcoMpOnent	4612a63c	plausible	141D344E0
+3	60	qword_1499338C0					141D344E0
+3	61	qword_149932510	qword_1499AB7A0	CtImeEntityComponent	d8123fd5	plausible	141D344E0
+3	63	qword_14993E6A8	qword_1499AB7B0	CtRanSportComponent	8f4f6074	plausible	141D344E0
+3	64	qword_14993D640					141D344E0
+3	65	qword_149930E18	qword_1499AB828	CVfxComponent	c1cdf52f	plausible	141D344E0
+3	66	qword_14993D988	qword_1499F7228	CVisibilityComponent	cb1a5f1c	plausible	141D344E0
+3	67	qword_14993DCD0	qword_1499F7248	CWaterStatusComponent	6149156c	plausible	141D344E0
+4	0	qword_149933F50					141D36660
+4	1	qword_149934298	qword_1499AAE20	fwAttachmentComponent	786998d9	plausible	141D36660
+4	2	qword_149934928					141D36660
+4	4	qword_1499345E0	qword_149974908	fwSceneUpdateComponent	c70015e8	plausible	141D36660
+4	5	qword_149934C70	qword_1499AAE28				141D36660
+4	6	qword_149934FB8	qword_149974910				141D36660
+4	7	qword_149935300	qword_1499AAE30				141D36660
+4	8	qword_149935648					141D36660
+4	9	qword_149935990	qword_1499AAE38				141D36660
+4	11	qword_149931160	qword_1499AAE48				141D36660
+4	12	qword_149932858	qword_1499AAE50	CASsEtcoMpOnent	5edea8c8	plausible	141D36660
+4	13	qword_149935CD8	qword_1499AAE58	CatTACHBoundComponent	dc4fb0df	plausible	141D36660
+4	14	qword_149936020	qword_1499AAE60	CatTACHMenTsLoTcoMpOnent	f2d15ff9	plausible	141D36660
+4	15	qword_149936368					141D36660
+4	16	qword_1499366B0	qword_1499AAE68	CAVoidAncEcoMpOnent	ae924aa0	plausible	141D36660
+4	17	qword_1499369F8	qword_1499AAE70	CbLipComponent	40e7294b	plausible	141D36660
+4	18	qword_149936D40	qword_1499AAE78				141D36660
+4	19	qword_149937088	qword_1499AAE80	CbuoyAncyComponent	53e25753	plausible	141D36660
+4	20	qword_1499373D0	qword_1499AAE88	CContainerVolumeComponent	0f97414e	plausible	141D36660
+4	21	qword_149937718	qword_1499AB138	CDamageComponent	b8db9475	plausible	141D36660
+4	22	qword_149937A60	qword_1499AAE90	CDamageTrackingComponent	d3191e6b	plausible	141D36660
+4	23	qword_149937DA8	qword_1499AAE98				141D36660
+4	24	qword_1499380F0	qword_1499AAEA0				141D36660
+4	25	qword_149938438	qword_1499AAEA8	CDispatchComponent	54ecebb8	plausible	141D36660
+4	26	qword_149932BA0	qword_1499AAEB0				141D36660
+4	27	qword_149938780	qword_1499AAEB8	CentItyTrackerComponent	d5b0f0ee	plausible	141D36660
+4	28	qword_1499314A8	qword_1499AAEC0	CfAkeDoorComponent	e3c124a8	plausible	141D36660
+4	29	qword_149938AC8	qword_1499AAEC8	CfoCuStarGetComponent	80d4db9a	plausible	141D36660
+4	30	qword_149938E10	qword_1499AAED0	CgAmeOwnershipComponent	4ede32e6	plausible	141D36660
+4	31	qword_149939158	qword_1499AAED8	CHeAlthComponent	b0febb16	plausible	141D36660
+4	32	qword_1499394A0	qword_1499AAEE0				141D36660
+4	33	qword_1499397E8	qword_1499AAEE8	CInteractionGameplayComponent	77541b22	plausible	141D36660
+4	34	qword_149939B30	qword_1499AAEF0				141D36660
+4	35	qword_149932EE8	qword_1499AAEF8	CInventoryComponent	1b2bacbe	plausible	141D36660
+4	36	qword_149939E78	qword_1499AAF00	CInvisibleStorageComponent	fafa5d92	plausible	141D36660
+4	37	qword_14993A1C0	qword_1499AAF08	CKinematicComponent	ba3c312b	plausible	141D36660
+4	38	qword_14993A508	qword_14A024608	CLabelComponent	fed1445a	plausible	141D36660
+4	39	qword_149931B38	qword_1499AAF10	CLightAnimationComponent	366c625e	plausible	141D36660
+4	40	qword_1499317F0	qword_1499AAF18	CLightParentComponent	3f5372bf	plausible	141D36660
+4	41	qword_14993A850	qword_1499AAF20	CmoDelComponent	4a782a63	plausible	141D36660
+4	42	qword_14993AB98	qword_1499AAF28				141D36660
+4	43	qword_14993AEE0	qword_1499AAFE0				141D36660
+4	44	qword_14993B228	qword_1499AAFE8				141D36660
+4	45	qword_14993B570	qword_1499AB278	CpeRsIsTencEcoMpOnent	7b1d82b1	plausible	141D36660
+4	46	qword_14993B8B8					141D36660
+4	47	qword_149933230	qword_1499AB008	CpOrTableComponent	2e7b3d74	plausible	141D36660
+4	48	qword_14993BC00	qword_1499AB010	CpOrTALtRAckeRCoMpOnent	b75ef727	plausible	141D36660
+4	49	qword_14993BF48	qword_1499AB280				141D36660
+4	50	qword_14993C290	qword_1499AB020	CproMpTcoMpOnent	06d96bef	plausible	141D36660
+4	51	qword_149931E80	qword_14AAD4598	CprOpContainerComponent	a0171876	plausible	141D36660
+4	53	qword_14993C5D8	qword_1499AB288	CrELAtIonShipComponent	5b9cdd48	plausible	141D36660
+4	54	qword_149933578	qword_1499AB030				141D36660
+4	55	qword_1499321C8	qword_1499AB038	CscEnaRioComponent	da140c85	plausible	141D36660
+4	56	qword_14993C920	qword_1499AB040	CsCriPtaUdIoComponent	efb4ccbd	plausible	141D36660
+4	57	qword_14993CC68	qword_1499AB048				141D36660
+4	58	qword_14993CFB0	qword_149974918				141D36660
+4	59	qword_14993D2F8	qword_1499AB370	CtArgEtcoMpOnent	4612a63c	plausible	141D36660
+4	60	qword_1499338C0					141D36660
+4	61	qword_149932510	qword_1499AB7A0	CtImeEntityComponent	d8123fd5	plausible	141D36660
+4	62	qword_149933C08	qword_1499AB7A8				141D36660
+4	64	qword_14993D640					141D36660
+4	65	qword_149930E18	qword_1499AB828	CVfxComponent	c1cdf52f	plausible	141D36660
+4	66	qword_14993D988	qword_1499F7228	CVisibilityComponent	cb1a5f1c	plausible	141D36660
+4	67	qword_14993DCD0	qword_1499F7248	CWaterStatusComponent	6149156c	plausible	141D36660

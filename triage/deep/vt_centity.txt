@@ -1,0 +1,1080 @@
+### 142742700
+// --- Function: sub_142742700 (0x142742700) ---
+void *__fastcall sub_142742700(void *a1, int a2)
+{
+  sub_1451F24D0(a1);
+  if ( a2 != 0 )
+    operator delete(a1, a2: 0xE0u);
+  return a1;
+}
+### 142742730
+// --- Function: sub_142742730 (0x142742730) ---
+bool __fastcall sub_142742730(__int64 a1, int a2)
+{
+  bool result; // al
+  result = true;
+  if ( a2 != -1321691628 )
+    return a2 == -1809592869 || a2 == -2013983947;
+  return result;
+}
+### 1427420a0
+// --- Function: sub_1427420A0 (0x1427420A0) ---
+_DWORD *__fastcall sub_1427420A0(__int64 a1, _DWORD *a2)
+{
+  *a2 = -1321691628;
+  return a2;
+}
+### 1426787c0
+// --- Function: sub_1426787C0 (0x1426787C0) ---
+_DWORD *__fastcall sub_1426787C0(__int64 a1, _DWORD *a2)
+{
+  *a2 = -1809592869;
+  return a2;
+}
+### 14265d810
+// --- Function: sub_14265D810 (0x14265D810) ---
+_UNKNOWN **sub_14265D810()
+{
+  return &off_146B55CA0;
+}
+### 140a5dde0
+// --- Function: sub_140A5DDE0 (0x140A5DDE0) ---
+unsigned __int64 __fastcall sub_140A5DDE0(__m128 *a1, __int64 a2, __int64 a3, unsigned __int32 a4, __int64 a5)
+{
+  int v9; // ecx
+  __int64 v10; // rdx
+  __int64 v11; // r8
+  __int32 v12; // eax
+  __int32 v13; // r14d
+  __int64 v14; // rax
+  __int64 v15; // rbx
+  __int64 v16; // rax
+  __int64 v17; // r14
+  __int64 v18; // rax
+  __m128i v19; // xmm0
+  __m128i *v20; // rcx
+  __int64 v21; // r15
+  char *v22; // r12
+  __int64 v23; // rax
+  __int64 v24; // rax
+  __int64 v25; // rax
+  __int64 v26; // r15
+  __int64 v27; // rdx
+... (truncated)
+### 14526fea0
+// --- Function: sub_14526FEA0 (0x14526FEA0) ---
+__int64 __fastcall sub_14526FEA0(__int64 a1, __int64 a2, __int64 a3, int a4)
+{
+  unsigned __int16 v4; // r10
+  unsigned __int64 i; // r14
+  __int64 v6; // r15
+  __int64 v7; // rsi
+  __int64 v8; // rdi
+  int v9; // ebx
+  __int64 result; // rax
+  v4 = *(_WORD *)(a2 + 48);
+  if ( v4 != 0 )
+  {
+    for ( i = 0; i < v4; ++i )
+    {
+      if ( *(_QWORD *)(*(_QWORD *)(a2 + 40) + 8 * i) != 0 )
+      {
+        v6 = a2;
+        v7 = a1;
+        v8 = a3;
+        v9 = a4;
+        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)a1 + 64LL))(
+... (truncated)
+### 14043a7c0
+// --- Function: sub_14043A7C0 (0x14043A7C0) ---
+__int64 __fastcall sub_14043A7C0(__int64 a1, __int64 a2, __int64 a3, int a4)
+{
+  __int64 result; // rax
+  __int64 v8; // rax
+  unsigned int v9; // eax
+  unsigned int v10; // ebx
+  __int64 v11; // rdx
+  __int64 v12; // rbx
+  __int64 v13; // rax
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a1: a2);
+  if ( result != qword_1468FE3E0 )
+  {
+    v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a1: a2);
+    v9 = sub_14043A880(a1: *(unsigned int *)(v8 + 104));
+    v10 = a4 & 0x3FFFFF;
+    v11 = 0xFFFFFFFFLL;
+    if ( v10 != 0x3FFFFF )
+      v11 = v10;
+    result = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)qword_14999EF40 + v9) + 8LL))(
+               a1: *((_QWORD *)qword_14999EF40 + v9),
+               a2: v11);
+... (truncated)
+### 1451256d0
+// --- Function: sub_1451256D0 (0x1451256D0) ---
+// attributes: thunk
+__int64 __fastcall sub_1451256D0(__int64 a1, __int64 a2)
+{
+  return sub_1451256E0(a1, a2);
+}
+### 1424de590
+// --- Function: sub_1424DE590 (0x1424DE590) ---
+bool __fastcall sub_1424DE590(__int64 a1)
+{
+  return (*(_DWORD *)(a1 + 180) & 0x3E) == 30;
+}
+### 1424de5a0
+// --- Function: sub_1424DE5A0 (0x1424DE5A0) ---
+void __fastcall sub_1424DE5A0(__int64 a1, __int16 a2)
+{
+  *(_WORD *)(a1 + 208) = a2;
+}
+### 1424de5b0
+// --- Function: sub_1424DE5B0 (0x1424DE5B0) ---
+void __fastcall sub_1424DE5B0(__int64 a1, int a2)
+{
+  *(_DWORD *)(a1 + 212) = a2;
+}
+### 1424de5c0
+// --- Function: sub_1424DE5C0 (0x1424DE5C0) ---
+_DWORD *__fastcall sub_1424DE5C0(__int64 a1, _DWORD *a2)
+{
+  *a2 = *(_DWORD *)(a1 + 212);
+  return a2;
+}
+### 1413d6a10
+// --- Function: sub_1413D6A10 (0x1413D6A10) ---
+__int64 __fastcall sub_1413D6A10(__int64 a1)
+{
+  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 480LL))(a1);
+}
+### 1452cac70
+// --- Function: sub_1452CAC70 (0x1452CAC70) ---
+__int64 __fastcall sub_1452CAC70(__int64 a1, __int64 a2)
+{
+  int v2; // eax
+  __int64 v4; // rsi
+  __int64 v5; // rax
+  __int64 v6; // rax
+  int v7; // eax
+  __int64 v8; // r8
+  __int64 v10; // rsi
+  *(_OWORD *)a2 = 0;
+  if ( (~*(_DWORD *)(a1 + 156) & 0x1FFFF) != 0 )
+  {
+    *(_QWORD *)a2 = *(_QWORD *)(a1 + 168);
+    v2 = (*(_DWORD *)(a1 + 180) >> 1) & 0x1F;
+    if ( v2 == 15 )
+    {
+      v4 = a2;
+      v5 = sub_144EE58E0(a1: *(unsigned __int16 *)(a1 + 208));
+      a2 = v4;
+      if ( v5 != 0 )
+      {
+... (truncated)
+### 144f24000
+// --- Function: sub_144F24000 (0x144F24000) ---
+__int64 __fastcall sub_144F24000(__int64 a1)
+{
+  __int64 v1; // rax
+  v1 = sub_144F24030(a1: *(unsigned int *)(a1 + 156));
+  if ( v1 != 0 )
+    return v1 + 16;
+  else
+    return 0;
+}
+### 144f48560
+// --- Function: sub_144F48560 (0x144F48560) ---
+__int64 __fastcall sub_144F48560(__int64 a1)
+{
+  __int64 (*v1)(void); // rax
+  __int64 v2; // rax
+  v1 = *(__int64 (**)(void))(*(_QWORD *)a1 + 256LL);
+  if ( (char *)v1 == (char *)sub_1452A2420 )
+    v2 = sub_144E258F0(a1);
+  else
+    v2 = v1();
+  if ( v2 != 0 )
+    return sub_144F485A0(a1: v2);
+  else
+    return 0;
+}
+### 144da4a20
+// --- Function: sub_144DA4A20 (0x144DA4A20) ---
+__int64 __fastcall sub_144DA4A20(__int64 a1)
+{
+  __int64 (*v1)(void); // rax
+  __int64 v2; // rax
+  v1 = *(__int64 (**)(void))(*(_QWORD *)a1 + 256LL);
+  if ( (char *)v1 == (char *)sub_1452A2420 )
+    v2 = sub_144E258F0(a1);
+  else
+    v2 = v1();
+  if ( v2 != 0 )
+    return sub_144DA4A60(a1: v2);
+  else
+    return 0;
+}
+### 1426787f0
+// --- Function: sub_1426787F0 (0x1426787F0) ---
+__int64 __fastcall sub_1426787F0(__int64 a1)
+{
+  __int64 v1; // rax
+  v1 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 256LL))(a1);
+  if ( v1 != 0 )
+    return sub_1451E6D40(a1: *(_QWORD *)(v1 + 368), a2: *(_QWORD *)(v1 + 416));
+  else
+    return 0;
+}
+### 145161c00
+// --- Function: sub_145161C00 (0x145161C00) ---
+__int64 __fastcall sub_145161C00(__int64 a1)
+{
+  __int64 (*v1)(void); // rax
+  __int64 v2; // rax
+  v1 = *(__int64 (**)(void))(*(_QWORD *)a1 + 256LL);
+  if ( (char *)v1 == (char *)sub_1452A2420 )
+    v2 = sub_144E258F0(a1);
+  else
+    v2 = v1();
+  if ( v2 != 0 )
+    return sub_144E25940(a1: *(_QWORD **)(v2 + 368), a2: *(_QWORD *)(v2 + 416));
+  else
+    return 0;
+}
+### 142678820
+// --- Function: sub_142678820 (0x142678820) ---
+__int64 __fastcall sub_142678820(_QWORD *a1)
+{
+  __int64 v2; // rax
+  _QWORD *v3; // rsi
+  int v4; // edx
+  v2 = (*(__int64 (__fastcall **)(_QWORD *))(*a1 + 256LL))(a1);
+  v3 = a1 + 5;
+  v4 = 0;
+  if ( v2 != 0 )
+    v3 = (_QWORD *)(v2 + 424);
+  LOBYTE(v4) = v2 != 0;
+  return *(_QWORD *)(*(_QWORD *)(*v3 + (unsigned int)(16 * v4) + 8LL) + 24LL);
+}
+### 14265d820
+// --- Function: sub_14265D820 (0x14265D820) ---
+__int64 __fastcall sub_14265D820(__int64 a1, unsigned int a2, __int64 a3)
+{
+  __int64 result; // rax
+  __int64 v7; // rax
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 144LL))(a1);
+  if ( result != 0 )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 144LL))(a1);
+    return sub_144E2AA00(a1: v7, a2, a3);
+  }
+  return result;
+}
+### 14265d870
+// --- Function: sub_14265D870 (0x14265D870) ---
+__int64 __fastcall sub_14265D870(__int64 a1, unsigned int a2, __int64 a3)
+{
+  __int64 result; // rax
+  __int64 v7; // rax
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+  if ( result != 0 )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+    return sub_144EC0A70(a1: v7, a2, a3);
+  }
+  return result;
+}
+### 14265d8c0
+// --- Function: sub_14265D8C0 (0x14265D8C0) ---
+__int64 __fastcall sub_14265D8C0(__int64 a1, unsigned int a2, __int64 a3)
+{
+  __int64 result; // rax
+  __int64 v7; // rax
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+  if ( result != 0 )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+    return sub_144EC07B0(a1: v7, a2, a3);
+  }
+  return result;
+}
+### 14265d910
+// --- Function: sub_14265D910 (0x14265D910) ---
+__int64 __fastcall sub_14265D910(__int64 a1, unsigned int a2, __int64 a3)
+{
+  __int64 result; // rax
+  __int64 v7; // rax
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+  if ( result != 0 )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 168LL))(a1);
+    return sub_145026220(a1: v7, a2, a3);
+  }
+  return result;
+}
+### 1418fa2b0
+// --- Function: sub_1418FA2B0 (0x1418FA2B0) ---
+__int64 __fastcall sub_1418FA2B0(__int64 a1)
+{
+  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 216LL))(a1);
+}
+### 1400c3f00
+// --- Function: sub_1400C3F00 (0x1400C3F00) ---
+__int64 __fastcall sub_1400C3F00(__int64 a1)
+{
+  return *(_QWORD *)(a1 + 56);
+}
+### 1452a2420
+// --- Function: sub_1452A2420 (0x1452A2420) ---
+// attributes: thunk
+__int64 __fastcall sub_1452A2420(__int64 a1)
+{
+  return sub_144E258F0(a1);
+}
+### 1406b7c10
+// --- Function: sub_1406B7C10 (0x1406B7C10) ---
+__int64 __fastcall sub_1406B7C10(__int64 a1, __int64 a2, __int64 *a3, __int64 a4)
+{
+  __int64 v4; // r14
+  __int64 v7; // rax
+  unsigned int v8; // edx
+  __int64 v9; // rdi
+  unsigned __int64 v10; // rax
+  int v11; // ecx
+  __int64 v12; // rdx
+  unsigned int v13; // r8d
+  unsigned int v14; // r9d
+  __m128i v15; // xmm0
+  __int64 v16; // r9
+  __m128i v17; // xmm1
+  __m128i v18; // xmm2
+  __int32 v19; // r8d
+  unsigned int _EBX; // ebx
+  unsigned int v21; // r8d
+  char _ZF; // zf
+  __m128i v27; // xmm1
+  unsigned int v28; // r8d
+... (truncated)
+### 1406b87f0
+// --- Function: sub_1406B87F0 (0x1406B87F0) ---
+__int64 __fastcall sub_1406B87F0(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
+{
+  __int64 result; // rax
+  __int64 v5; // r8
+  unsigned __int64 v6; // r9
+  char v7; // r8
+  __int64 v8; // rdx
+  bool v9; // cl
+  unsigned __int64 v11; // rdi
+  __int64 v12; // rcx
+  __int64 v13; // rcx
+  result = a2;
+  v5 = (unsigned int)*(unsigned __int8 *)(a3 + 341) - 3;
+  if ( (unsigned int)v5 > 1 )
+    goto LABEL_2;
+  v11 = a4;
+  v12 = sub_144E525D0(a1: *(unsigned int *)(a1 + 156), a2, a3: v5, a4);
+  a4 = v11;
+  result = a2;
+  if ( v12 == 0 )
+    goto LABEL_2;
+... (truncated)
+### 1427420b0
+// --- Function: sub_1427420B0 (0x1427420B0) ---
+_DWORD *__fastcall sub_1427420B0(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4, unsigned __int8 a5)
+{
+  __int64 v6; // rbx
+  unsigned int v7; // edi
+  __int64 v9; // rax
+  __int64 v10; // r12
+  __int64 v11; // r15
+  __int64 v12; // r13
+  __int64 v13; // rcx
+  unsigned __int64 v14; // rax
+  unsigned __int64 v16[9]; // [rsp+20h] [rbp-48h] BYREF
+  v6 = a4;
+  v7 = a3;
+  v9 = sub_144E525D0(a1: *(unsigned int *)(a1 + 156), a2, a3, a4);
+  if ( (a5 | (v9 == 0)) == 0 && *(_BYTE *)(v9 + 146) == 1 && *(_DWORD *)(v9 + 28) != 0 )
+  {
+    v10 = *(_QWORD *)(v9 + 32);
+    v11 = 8LL * *(unsigned int *)(v9 + 28);
+    v12 = 0;
+    while ( 1 )
+    {
+... (truncated)
+### 142678930
+// --- Function: sub_142678930 (0x142678930) ---
+void *sub_142678930()
+{
+  return &unk_1499AA720;
+}
+### 1456ed6d0
+// --- Function: sub_1456ED6D0 (0x1456ED6D0) ---
+__m128 *__fastcall sub_1456ED6D0(__int64 a1, __m128 *a2)
+{
+  __m128i v4; // [rsp+20h] [rbp-18h] BYREF
+  v4 = *(__m128i *)(a1 + 112);
+  sub_144DC3790(a1: &v4, a2);
+  return a2;
+}
+### 141827630
+// --- Function: sub_141827630 (0x141827630) ---
+char __fastcall sub_141827630(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v5; // rax
+  _QWORD *v6; // rbx
+  __int64 v7; // rdi
+  __int64 v8; // rax
+  unsigned int v9; // ebp
+  __int64 v10; // rax
+  __int64 v11; // rax
+  unsigned __int16 v12; // r12
+  unsigned int v13; // r14d
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rcx
+  __int64 v17; // r13
+  __int64 v18; // r15
+  unsigned int v19; // eax
+  __int64 v20; // r15
+  unsigned int v21; // eax
+  __int64 v22; // rax
+  __int64 v23; // r14
+... (truncated)
+### 140604bf0
+// --- Function: sub_140604BF0 (0x140604BF0) ---
+__int64 __fastcall sub_140604BF0(__int64 a1, __int64 a2, __int64 a3, unsigned __int8 a4)
+{
+  char v5; // al
+  __int64 v7; // r9
+  __int64 v8; // rdi
+  unsigned __int8 v9; // cl
+  __int64 v10; // r8
+  __int64 v11; // rcx
+  unsigned int v12; // ebp
+  unsigned __int8 v13; // r14
+  __int64 v14; // rax
+  __int64 v15; // rax
+  __int64 v16; // r15
+  __int64 v17; // r14
+  __int64 v18; // r12
+  __int64 *v19; // rcx
+  __int64 v20; // rcx
+  __int64 result; // rax
+  v5 = *(_BYTE *)(a1 + 48);
+  v7 = 0;
+  v8 = 2293760;
+... (truncated)
+### 14018ab70
+// --- Function: sub_14018AB70 (0x14018AB70) ---
+_DWORD *__fastcall sub_14018AB70(__int64 a1, _DWORD *a2)
+{
+  *a2 = 0;
+  return a2;
+}
+### 142742180
+// --- Function: sub_142742180 (0x142742180) ---
+__int64 sub_142742180()
+{
+  return sub_1402A23D0(a1: 0x16A8D84u, a2: 0x6F0783F5u);
+}
+### 144dd3030
+// --- Function: sub_144DD3030 (0x144DD3030) ---
+__int64 __fastcall sub_144DD3030(__int64 a1)
+{
+  int v1; // eax
+  unsigned int v3; // esi
+  __int64 v4; // rax
+  __int64 v5; // rax
+  v1 = *(unsigned __int8 *)(a1 + 48);
+  switch ( v1 )
+  {
+    case 2:
+      return sub_144DD3120(a1: *(unsigned int *)(a1 + 156));
+    case 3:
+      return sub_144DD30B0(a1: *(unsigned int *)(a1 + 156));
+    case 4:
+      v3 = *(_DWORD *)(a1 + 156);
+      v4 = sub_144EAA5C0(a1: v3);
+      if ( v4 == 0 )
+        return sub_144DD9BA0(a1: v3);
+      v5 = *(_QWORD *)(v4 + 7944);
+      if ( v5 != 0 )
+        return v5 + 848;
+... (truncated)
+### 1452cd700
+// --- Function: sub_1452CD700 (0x1452CD700) ---
+__int64 __fastcall sub_1452CD700(__int64 a1, unsigned __int8 a2)
+{
+  int v2; // eax
+  __int64 result; // rax
+  unsigned int v4; // esi
+  unsigned int v6; // esi
+  __int64 v8; // rax
+  __int64 v9; // rax
+  __int64 v10; // rax
+  __int64 v11; // rax
+  v2 = *(unsigned __int8 *)(a1 + 48);
+  switch ( v2 )
+  {
+    case 2:
+      v4 = *(_DWORD *)(a1 + 156);
+      result = sub_1404CBA40(a1: v4);
+      if ( ((result != 0) | a2 ^ 1) != 0 )
+        return result;
+      v11 = sub_144EC34B0(a1: v4);
+      if ( v11 != 0 )
+        return sub_1404CEA20(a1: v11);
+... (truncated)
+### 14011d0a0
+// --- Function: sub_14011D0A0 (0x14011D0A0) ---
+__int64 __fastcall sub_14011D0A0(__int64 a1, __int64 a2, char a3)
+{
+  __int64 result; // rax
+  __m256i v4; // 0:ymm0.32
+  v4 = *(__m256i *)a2;
+  *(__m256 *)(a1 + 96) = *(__m256 *)(a2 + 32);
+  *(__m256i *)(a1 + 64) = v4;
+  if ( a3 != 0 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 416LL))(a1);
+  return result;
+}
+### 14265d960
+// --- Function: sub_14265D960 (0x14265D960) ---
+__int64 __fastcall sub_14265D960(__m128i *a1, __m128 *a2, char a3)
+{
+  __m128 v3; // xmm1
+  __m128 v4; // xmm3
+  __m128 v5; // xmm2
+  __m128 v6; // xmm3
+  __m128 v7; // xmm3
+  __m128 v8; // xmm2
+  __m128 v9; // xmm2
+  __m128 v10; // xmm1
+  __m128i v11; // xmm0
+  __m128i v12; // xmm1
+  __m128i v13; // kr10_16
+  __int64 result; // rax
+  v3 = _mm_set1_ps(32.0);
+  v4 = _mm_set1_ps(1.0);
+  v5 = _mm_rcp_ps(v3);
+  v6 = _mm_fnmadd_ps(v5, v3, v4);
+  v7 = _mm_fmadd_ps(v6, v5, v5);
+  v8 = _mm_mul_ps(v7, *a2);
+  v9 = _mm_round_ps(v8, 3);
+... (truncated)
+### 14265d9c0
+// --- Function: sub_14265D9C0 (0x14265D9C0) ---
+__int64 __fastcall sub_14265D9C0(__int64 a1, float a2)
+{
+  __m128 v2; // xmm4
+  __m128 v3; // xmm7
+  __m128 v4; // xmm8
+  __m128 v5; // xmm9
+  __m128 v6; // xmm10
+  __m128i v7; // xmm0
+  __m128i v8; // kr10_16
+  __m128 v9; // xmm2
+  __m128 v10; // xmm1
+  unsigned __int128 v11; // xmm3
+  __m128 v12; // xmm2
+  __m128i v13; // xmm3
+  __m128i v14; // xmm2
+  __m128 v15; // xmm6
+  __m128i v16; // xmm3
+  __m128 v17; // xmm7
+  __m128 v18; // xmm4
+  __m128 v19; // xmm4
+  __m128 v20; // xmm6
+... (truncated)
+### 144e89130 not found
+### 14555f510
+// --- Function: sub_14555F510 (0x14555F510) ---
+__m128 *__fastcall sub_14555F510(__int64 a1, __m128 *a2)
+{
+  __m128i v4; // [rsp+20h] [rbp-18h] BYREF
+  v4 = *(__m128i *)(a1 + 112);
+  sub_144DC3790(a1: &v4, a2);
+  return a2;
+}
+### 142742190
+// --- Function: sub_142742190 (0x142742190) ---
+void __fastcall sub_142742190(_DWORD *a1)
+{
+  int v1; // eax
+  __int64 v2; // rax
+  unsigned int v3; // eax
+  __int64 v5; // r10
+  __int64 v6; // rcx
+  v3 = a1[41];
+  if ( (~v3 & 0x7FFE) != 0
+    && ((v3 & 1) != 0 ? (v5 = qword_1498E6408) : (v5 = qword_1498E6400),
+        (*(unsigned __int8 *)(*(_QWORD *)(v5 + 40) + (((v3 >> 1) & 0x3FFF) >> 3)) & (1 << ((v3 >> 1) & 7))) != 0
+     && (v6 = *(_QWORD *)v5 + *(_DWORD *)(v5 + 8) * ((v3 >> 1) & 0x3FFF)) != 0) )
+  {
+    sub_1450B2310(a1: v6, a2: a1);
+  }
+  else if ( (v3 & 0x8000u) != 0 )
+  {
+    v1 = a1[41];
+    if ( v1 >= 0 )
+    {
+      v2 = HIWORD(v1);
+... (truncated)
+### 144eafe00
+// --- Function: sub_144EAFE00 (0x144EAFE00) ---
+void __fastcall sub_144EAFE00(__int64 a1)
+{
+  _QWORD *ThreadLocalStoragePointer; // rcx
+  unsigned int v3; // edi
+  unsigned int v4; // ebx
+  __int64 v5; // rax
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // rax
+  __int64 v9; // r14
+  unsigned int v10; // ecx
+  unsigned int v11; // eax
+  int v12; // r8d
+  __int64 v13; // rcx
+  __int64 v14; // rax
+  __int64 v15; // rbx
+  int v16; // ecx
+  __int64 v17; // rdx
+  __m128i v18; // [rsp+30h] [rbp-48h] BYREF
+  __m128i v19[3]; // [rsp+40h] [rbp-38h] BYREF
+  if ( byte_14909074C == 0 )
+... (truncated)
+### 140608360
+// --- Function: sub_140608360 (0x140608360) ---
+// attributes: thunk
+__int64 sub_140608360()
+{
+  return sub_140608370();
+}
+### 142742210
+// --- Function: sub_142742210 (0x142742210) ---
+// attributes: thunk
+__int64 sub_142742210()
+{
+  return sub_142742520();
+}
+### 145082f60
+// --- Function: sub_145082F60 (0x145082F60) ---
+__int64 __fastcall sub_145082F60(__int64 a1)
+{
+  return sub_144E4C850(a1: *(_DWORD *)(*(_QWORD *)(a1 + 32) + 88LL), a2: *(_BYTE *)(*(_QWORD *)(a1 + 32) + 132LL));
+}
+### 1401df970
+// --- Function: sub_1401DF970 (0x1401DF970) ---
+__int64 __fastcall sub_1401DF970(__int64 a1, __int64 a2, char a3)
+{
+  __int64 result; // rax
+  __int64 v4; // rcx
+  __m128i v5; // xmm1
+  __m128 v6; // xmm4
+  __m128i v7; // xmm2
+  __m128i v8; // xmm2
+  __m128d v9; // xmm2
+  __m128 v10; // xmm2
+  __m128 v11; // xmm2
+  __m128 v12; // xmm1
+  __m128 v13; // xmm3
+  __m128 v14; // xmm4
+  __m128 v15; // xmm4
+  __m128 v16; // xmm3
+  __m128 v17; // xmm3
+  __m128 v18; // xmm1
+  __m128i v19; // xmm1
+  __m128i v20; // xmm2
+  __m128i v21; // kr10_16
+... (truncated)
+### 140c9ace0
+// --- Function: sub_140C9ACE0 (0x140C9ACE0) ---
+void __fastcall sub_140C9ACE0(__int64 a1, char a2)
+{
+  *(_BYTE *)(a1 + 184) += (a2 - 1) | 1;
+}
+### 1424de5d0
+// --- Function: sub_1424DE5D0 (0x1424DE5D0) ---
+bool __fastcall sub_1424DE5D0(__int64 a1)
+{
+  return *(_BYTE *)(a1 + 184) != 0;
+}
+### 144f40ac0
+// --- Function: sub_144F40AC0 (0x144F40AC0) ---
+__int64 __fastcall sub_144F40AC0(__int64 a1)
+{
+  unsigned int v1; // eax
+  int v3; // ecx
+  int v4; // ecx
+  int v5; // edx
+  unsigned int v6; // ecx
+  __int16 v7; // cx
+  __int16 v8; // cx
+  bool v9; // al
+  __int16 v10; // cx
+  __int16 v11; // cx
+  bool v12; // al
+  __int16 v13; // cx
+  __int16 v14; // cx
+  int v15; // ecx
+  __int64 result; // rax
+  v1 = *(unsigned __int8 *)(a1 + 48);
+  if ( v1 <= 0xD && (v3 = 13580, _bittest(&v3, (unsigned __int8)v1))
+    || (v15 = *(_DWORD *)(a1 + 180) & 0x3E) == 54
+    || v15 == 46
+... (truncated)
+### 140b19cc0
+// --- Function: sub_140B19CC0 (0x140B19CC0) ---
+__int64 __fastcall sub_140B19CC0(__int64 a1, unsigned int a2, unsigned int a3, char a4)
+{
+  unsigned int v4; // ebp
+  __int64 v9; // rax
+  __int64 result; // rax
+  int v11; // r12d
+  int v12; // ecx
+  int v13; // ecx
+  __int64 v14; // r15
+  __int64 v15; // rax
+  unsigned int v16; // r12d
+  __int64 v17; // rax
+  __int64 v18; // rax
+  unsigned int v19; // r15d
+  __int64 v20; // rax
+  __int64 v21; // rax
+  char v22; // r15
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  unsigned __int64 v25; // rax
+  _DWORD *v26; // r14
+... (truncated)
+### 141b6f160
+// --- Function: sub_141B6F160 (0x141B6F160) ---
+char __fastcall sub_141B6F160(__int64 a1, char a2, int a3, __int64 a4)
+{
+  __int64 v4; // rax
+  int v5; // eax
+  char v6; // al
+  int v7; // eax
+  switch ( a3 )
+  {
+    case 0:
+      v5 = *(_DWORD *)(a1 + 52);
+      if ( a2 != 0 )
+        LODWORD(v4) = v5 | 0x20000;
+      else
+        LODWORD(v4) = v5 & 0xFFFDFFFF;
+      goto LABEL_14;
+    case 1:
+      v7 = *(_DWORD *)(a1 + 52);
+      if ( a2 != 0 )
+        LODWORD(v4) = v7 | 0x40000;
+      else
+        LODWORD(v4) = v7 & 0xFFFBFFFF;
+... (truncated)
+### 144f3fde0
+// --- Function: sub_144F3FDE0 (0x144F3FDE0) ---
+bool __fastcall sub_144F3FDE0(__int64 a1, char a2)
+{
+  __int64 v2; // rdi
+  char v4; // dl
+  __int64 v6; // rax
+  __int64 v7; // rax
+  __int16 v8; // cx
+  char v9; // al
+  void (***v10)(); // rcx
+  void (*v11)(); // rax
+  int v12; // eax
+  __int64 v14; // rax
+  _QWORD *m256_f32; // r14
+  unsigned int v16; // ecx
+  void (__fastcall *v17)(__int64); // rax
+  __int16 v18; // ax
+  __int16 v19; // ax
+  char v20; // al
+  int v21; // ecx
+  int v22; // ecx
+  unsigned int v23; // ecx
+... (truncated)
+### 140151bb0
+// --- Function: sub_140151BB0 (0x140151BB0) ---
+__int64 __fastcall sub_140151BB0(__int64 a1, char a2)
+{
+  if ( (a2 & 1) != 0 && *(_QWORD *)(a1 + 40) != 0 )
+  {
+    sub_1451F2E80(a1);
+    sub_145567F70(a1: *(_QWORD *)(a1 + 40), a2: *(_BYTE *)(a1 + 48));
+    sub_142616990(a1);
+    (*(void (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 40) + 40LL))(a1: *(_QWORD *)(a1 + 40), a2: a1);
+    *(_QWORD *)(a1 + 40) = 0;
+    if ( (*(_BYTE *)(a1 + 52) & 0x40) != 0 )
+      sub_142625D10(a1);
+    if ( (unsigned __int8)sub_144F404E0(a1) != 0 && *(_QWORD *)(a1 + 56) != 0 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 680LL))(a1);
+      sub_1451F3530(a1);
+    }
+  }
+  return sub_1455B06F0(a1);
+}
+### 144fa1230
+// --- Function: sub_144FA1230 (0x144FA1230) ---
+__m128 *__fastcall sub_144FA1230(__int64 a1, __m128 *a2)
+{
+  __m128i *(__fastcall *v4)(__int64, __m128i *); // rax
+  __m128i v5; // xmm0
+  __m128 v6; // xmm2
+  __m128 v7; // xmm3
+  __m128i v9; // xmm1
+  __m128i v10; // xmm1
+  __m128d v11; // xmm1
+  __m128 v12; // xmm1
+  __m128 v13; // xmm1
+  __m128 v14; // xmm0
+  __m128 v15; // xmm0
+  __m128 v16; // xmm0
+  __m128 v17; // xmm0
+  __m128 v18; // [rsp+20h] [rbp-28h] BYREF
+  v4 = *(__m128i *(__fastcall **)(__int64, __m128i *))(*(_QWORD *)a1 + 552LL);
+  if ( v4 == sub_144E7D4A0 )
+    sub_144E7D4A0(a1, a2: (__m128i *)&v18);
+  else
+    v4(a1, a2: (__m128i *)&v18);
+... (truncated)
+### 144f2b490
+// --- Function: sub_144F2B490 (0x144F2B490) ---
+float __fastcall sub_144F2B490(__int64 a1)
+{
+  return *(float *)(*(_QWORD *)(a1 + 32) + 44LL);
+}
+### 144e7d3e0
+// --- Function: sub_144E7D3E0 (0x144E7D3E0) ---
+__int64 __fastcall sub_144E7D3E0(__int64 a1, __m128 *a2)
+{
+  __int64 (__fastcall *v4)(__int64, __m128 *); // rax
+  __int64 result; // rax
+  __m128i v6; // xmm0
+  __m128 v7; // xmm2
+  __m128 v8; // xmm3
+  __m128i v9; // xmm1
+  __m128i v10; // xmm1
+  __m128d v11; // xmm1
+  __m128 v12; // xmm1
+  __m128 v13; // xmm1
+  __m128 v14; // xmm0
+  __m128 v15; // xmm0
+  __m128 v16; // xmm0
+  __m128 v17; // xmm0
+  __m128 v18; // [rsp+20h] [rbp-28h] BYREF
+  v4 = *(__int64 (__fastcall **)(__int64, __m128 *))(*(_QWORD *)a1 + 552LL);
+  if ( (char *)v4 == (char *)sub_144E7D4A0 )
+  {
+    result = (__int64)sub_144E7D4A0(a1, a2: (__m128i *)&v18);
+... (truncated)
+### 144ed48c0
+// --- Function: sub_144ED48C0 (0x144ED48C0) ---
+__m128i *__fastcall sub_144ED48C0(__int64 a1, __m128 *a2)
+{
+  __m128i *(__fastcall *v4)(__int64, __m128i *); // rax
+  __m128i *result; // rax
+  __m128i v6; // xmm0
+  __m128 v7; // xmm2
+  __m128 v8; // xmm3
+  __m128i v9; // xmm1
+  __m128i v10; // xmm1
+  __m128d v11; // xmm1
+  __m128 v12; // xmm1
+  __m128 v13; // xmm1
+  __m128 v14; // xmm0
+  __m128 v15; // xmm0
+  __m128 v16; // xmm0
+  __m128 v17; // xmm0
+  __m128i v18[2]; // [rsp+20h] [rbp-28h] BYREF
+  v4 = *(__m128i *(__fastcall **)(__int64, __m128i *))(*(_QWORD *)a1 + 552LL);
+  if ( v4 == sub_144E7D4A0 )
+  {
+    result = sub_144E7D4A0(a1, a2: v18);
+... (truncated)
+### 144e7d4e0
+// --- Function: sub_144E7D4E0 (0x144E7D4E0) ---
+__m128i *__fastcall sub_144E7D4E0(__int64 a1, __m128i *a2)
+{
+  *a2 = *(__m128i *)(*(_QWORD *)(a1 + 32) + 32LL);
+  return a2;
+}
+### 144f2b260
+// --- Function: sub_144F2B260 (0x144F2B260) ---
+__m128i *__fastcall sub_144F2B260(__int64 a1, __m128i *a2)
+{
+  __m128i *v2; // rcx
+  v2 = *(__m128i **)(a1 + 32);
+  *a2 = v2[3];
+  a2[1] = v2[4];
+  return a2;
+}
+### 144f2b110
+// --- Function: sub_144F2B110 (0x144F2B110) ---
+__m128 *__fastcall sub_144F2B110(_OWORD *a1, __m128 *a2)
+{
+  __m128i *(__fastcall *v4)(__int64, __m128i *); // rax
+  __m128 v5; // xmm0
+  __m128i v6; // xmm3
+  __m128 v7; // xmm5
+  __m128 v8; // xmm7
+  __m128 v9; // xmm1
+  __m128 v10; // xmm2
+  __m128i v12; // xmm4
+  __m128i v13; // xmm4
+  __m128d v14; // xmm4
+  __m128 v15; // xmm4
+  __m128 v16; // xmm4
+  __m128 v17; // xmm6
+  __m128 v18; // xmm3
+  __m128 v19; // xmm6
+  __m128 v20; // xmm3
+  __m128 v21; // xmm8
+  __m128 v22; // xmm9
+  __m128 v23; // xmm6
+... (truncated)
+### 14503f490
+// --- Function: sub_14503F490 (0x14503F490) ---
+__int64 sub_14503F490()
+{
+  return 0;
+}
+### 1455b1e60
+// --- Function: sub_1455B1E60 (0x1455B1E60) ---
+bool __fastcall sub_1455B1E60(__int64 a1, __int64 a2)
+{
+  return *(_QWORD *)(a1 + 56) == a2;
+}
+### 142742220
+// --- Function: sub_142742220 (0x142742220) ---
+__int64 __fastcall sub_142742220(__int64 a1)
+{
+  __int64 v1; // rax
+  unsigned int v2; // ecx
+  __int64 v3; // rsi
+  v1 = sub_144E258F0(a1);
+  v3 = v1;
+  if ( v1 != 0 )
+    LOBYTE(v1) = sub_140C95A30(a1: *(_QWORD *)(v1 + 368), a2: *(_QWORD *)(v1 + 416));
+  LOBYTE(v2) = v1 & (v3 != 0);
+  return v2;
+}
+### 14501d6a0
+// --- Function: sub_14501D6A0 (0x14501D6A0) ---
+__int64 __fastcall sub_14501D6A0(__int64 a1)
+{
+  __int64 v2; // rax
+  __int64 v3; // rax
+  __int64 v5; // rdi
+  v2 = sub_144E258F0(a1);
+  if ( v2 != 0 )
+  {
+    v5 = v2;
+    if ( sub_144E25940(a1: *(_QWORD **)(v2 + 368), a2: *(_QWORD *)(v2 + 416)) != 0 )
+    {
+      v3 = *(_QWORD *)(*(_QWORD *)(v5 + 424) + 24LL);
+      return *(_QWORD *)(v3 + 24);
+    }
+  }
+  v3 = sub_144E91330(a1: *(_QWORD *)(a1 + 32));
+  if ( v3 != 0 )
+    return *(_QWORD *)(v3 + 24);
+  return 0;
+}
+### 1400b7250
+// --- Function: sub_1400B7250 (0x1400B7250) ---
+__int64 __fastcall sub_1400B7250(__int64 a1)
+{
+  __int64 v1; // rdi
+  char v3; // bl
+  __int64 v4; // rcx
+  signed __int64 v5; // rax
+  __int64 v6; // r9
+  int v7; // edx
+  signed __int64 v8; // rtt
+  __int64 v9; // rax
+  __int64 v10; // rdi
+  __m128i v11; // xmm0
+  __m128i v12; // xmm1
+  __m128i v13; // xmm1
+  __m128d v14; // xmm1
+  __m128 v15; // xmm1
+  __int64 v16; // r14
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  _BYTE *v21; // rbx
+... (truncated)
+### 14509c850
+// --- Function: sub_14509C850 (0x14509C850) ---
+void __fastcall sub_14509C850(__int64 *a1, __int64 a2, __int64 a3)
+{
+  __int64 v3; // rsi
+  __int64 v5; // r8
+  __int64 v6; // r9
+  __int64 v7; // rax
+  _BYTE v8[20]; // [rsp+24h] [rbp-14h] BYREF
+  v3 = a1[7];
+  if ( v3 != 0 && *(_QWORD *)(v3 + 8) != 0 && *(_DWORD *)(v3 + 16) == 0 )
+  {
+    LOBYTE(a3) = 1;
+    (*(void (__fastcall **)(__int64 *, __int64, __int64))(*a1 + 448))(a1, a2: 2, a3);
+    sub_140A846C0(a1: (__int64)v8, a2: v3, a3: v5, a4: v6);
+    v7 = *a1;
+    if ( (*((_BYTE *)a1 + 49) & 2) != 0 )
+      (*(void (__fastcall **)(__int64 *, _QWORD, char, _QWORD))(v7 + 320))(a1, a2: 0, a3: 1, a4: 0);
+    else
+      (*(void (__fastcall **)(__int64 *, _QWORD, char, char))(v7 + 328))(a1, a2: 0, a3: 1, a4: 4);
+  }
+}
+### 1451d8a30
+// --- Function: sub_1451D8A30 (0x1451D8A30) ---
+__int64 __fastcall sub_1451D8A30(__int64 a1)
+{
+  __int64 v1; // rcx
+  __int64 result; // rax
+  v1 = *(_QWORD *)(a1 + 56);
+  if ( v1 != 0 && *(_DWORD *)(v1 + 16) != 0 )
+    return sub_1454352A0(a1: v1);
+  return result;
+}
+### 140c65c20
+// --- Function: sub_140C65C20 (0x140C65C20) ---
+__int64 __fastcall sub_140C65C20(__int64 a1, __int64 a2, int *a3, int a4, __int64 a5, __int64 a6, __int64 a7)
+{
+  __int64 result; // rax
+  __int64 v8; // rcx
+  result = a7;
+  if ( a7 != 0 )
+  {
+    v8 = *a3;
+    if ( (int)v8 < a4 )
+    {
+      *a3 = v8 + 1;
+      *(_QWORD *)(a2 + 8 * v8) = a7;
+    }
+  }
+  return result;
+}
+### 142742260
+// --- Function: sub_142742260 (0x142742260) ---
+__int64 __fastcall sub_142742260(__int64 a1)
+{
+  __int64 result; // rax
+  __int64 v3; // rdx
+  __int64 v4; // r8
+  __int64 v5; // r9
+  result = *(unsigned int *)(a1 + 176);
+  if ( (result & 0x800) == 0 )
+  {
+    *(_DWORD *)(a1 + 176) = result | 0x800;
+    sub_142549730(a1);
+    return sub_140F96B70(a1, a2: v3, a3: v4, a4: v5);
+  }
+  return result;
+}

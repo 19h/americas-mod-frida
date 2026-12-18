@@ -1,0 +1,79 @@
+registrar	rows	named	class_keys	module	sample_names
+0x141eaa310	211	41	21C308508B7B3B75	a1	Align,AngularVelocity,BodyMass,BodyTransform,BoneId,BoundCount,BoundHandle,BoundId,BoundLocal,BoundName,BoundObject,BoundShape,BoundWorld,Chain,Com,Controlling,Default,DrawBone,DrawBound,FindPart,Gravity,Init,IsPhysical,Length,LinearVelocity
+0x141ea3650	166	4	E3E29B3C12E878F6	a1	GetPriority,GetTime,MainGpu,SetPriority
+0x141d7b380	129	37		a1	Abort,CanSkip,Detach,GetBool,GetColor,GetDuration,GetFloat,GetInt,GetObject,GetOrigin,GetPed,GetPhase,GetRate,GetTime,GetVehicle,IsAttached,IsEntityInVolume,IsFinished,IsLoaded,IsLoading,IsPaused,IsPointInVolume,IsRunning,Load,RemoveEntity
+0x141e9eeb0	109	16	B30B53CAF6C4E2A4	a1	Assert,Create,Debug1,Debug2,Debug3,Directional_Component,Find,GetTuning,HoldExponent,InRagdoll,NewBody,NewFrame,NewTag,RequestClipSet,Stop,Warning
+0x141e88420	107	16	48363E46BAB4388F	a1	GetBool,GetFloat,GetGuid,GetHash,GetInt,GetPed,RemoveBool,RemoveFloat,RemoveGuid,RemoveHash,RemoveInt,SetBool,SetFloat,SetGuid,SetHash,SetInt
+0x141e8ef60	83	12	6E72842D5DA22BFD	a1	ReadBool,ReadFloat,ReadInt,ReadObject,RemoveBool,RemoveFloat,RemoveInt,RemoveObject,WriteBool,WriteFloat,WriteInt,WriteObject
+0x141ed5120	66	27		a1	Access,Add,AddArray,ArrayLength,Check,ComplexQuery,Extend,Has,IsLoaded,IsLoading,IsRegistered,IsValid,Load,LoadAsync,Next,Query,Read,Reduce,Register,Release,Remove,ResetManager,Unload,Write
+0x141e9c760	60	1	BFAA5CE9E7A13A42	a1	GetType
+0x143eda340	58	19		a1	AddBool,AddFloat,AddGuid,AddInt,AddLabel,AddString,AddTime,AddTransform,GetBool,GetFloat,GetGuid,GetInt,GetKey,GetLabel,GetName,GetString,GetTime,GetTransform,RemoveAttribute
+0x143edf300	58	19		a1	AddBool,AddFloat,AddGuid,AddInt,AddLabel,AddString,AddTime,AddTransform,GetBool,GetFloat,GetGuid,GetInt,GetKey,GetLabel,GetName,GetString,GetTime,GetTransform,RemoveAttribute
+0x143ee19b0	58	19		a1	AddBool,AddFloat,AddGuid,AddInt,AddLabel,AddString,AddTime,AddTransform,GetBool,GetFloat,GetGuid,GetInt,GetKey,GetLabel,GetName,GetString,GetTime,GetTransform,RemoveAttribute
+0x145dcc250	53	8		a1	Add,Blend,GetFloat,GetFrame,Merge,Set,SetFloat,Subtract
+0x141e8cef0	49	2	50621B2D39BD71EA	a1	AddObject,SetupAttachment
+0x145d310b0	49	5		a1	GetBlackboard,GetLod,GetRain,GetScale,GetWindDirection
+0x145d32f90	49	5		a1	GetBlackboard,GetLod,GetRain,GetScale,GetWindDirection
+0x145d34e70	49	5		a1	GetBlackboard,GetLod,GetRain,GetScale,GetWindDirection
+0x145d36d50	49	5		a1	GetBlackboard,GetLod,GetRain,GetScale,GetWindDirection
+0x145c90e40	48	2	25DD810413DFF0DA	a1	GetValue,HistoryPressed
+0x145d39d40	46	0		a1	
+0x141e9ab20	43	1	C02921656C019449	a1	Copy
+0x145dc86d0	34	0		a1	
+0x145dcacd0	34	0		a1	
+0x145dced50	33	17		a1	CreateTag,GetBool,GetEvent,GetFlag,GetFloat,GetFrame,GetInt,GetTag,RemoveBool,RemoveFlag,RemoveFloat,RemoveInt,RemoveTag,SetBool,SetFlag,SetFloat,SetInt
+0x145dc65d0	26	1		a1	HasBone
+0x145dc7650	26	1		a1	HasBone
+0x145dc9c50	26	1		a1	HasBone
+0x145dc55e0	25	7		a1	Add,Blend,GetFloat,Merge,Set,SetFloat,Subtract
+0x141e99b20	24	12	009914FA3C573CB2	a1	SetBool,SetClip,SetEvent,SetFilter,SetFlag,SetFloat,SetFrame,SetHash,SetInt,SetMotion,SetRequest,SetTag
+0x145dd0260	23	2		a1	Delete,GetTag
+0x141d84340	22	6		a1	ReadBool,ReadFloat,ReadInt,WriteBool,WriteFloat,WriteInt
+0x142e12220	18	6		a1	HasFinished,HasStarted,IsRegistered,SetFinished,SetStarted,Unregister
+0x141e87890	17	0	A77B4D7EF771B0C5,E73A61A8529DA7ED	a1	
+0x141e98fc0	17	9	87BBB97303D3F9DD	a1	GetBool,GetEvent,GetFlag,GetFloat,GetFrame,GetHash,GetInt,GetRequest,GetTag
+0x142e0fed0	17	3		a1	IsLoaded,IsRequested,Unload
+0x143218760	15	1		a1	DisableInput
+0x143219f50	14	1		a1	LoadLocation
+0x141cbd840	13	0	8D9FCAE49342FD98	a1	
+0x141e98700	13	3	EB7D61BFCDD00BBA	a1	Clone,GetFloat,SetFloat
+0x1444cf5e0	12	4		a1	EndGame,Pressed,StartGame,UpdateControl
+0x145bdcdb0	11	2	DA7C2A51027CAE27	a1	Initialize,Shutdown
+0x145dc4ed0	11	1		a1	Equals
+0x143214460	9	0		a1	
+0x143215d10	9	0		a1	
+0x141e872e0	8	0	1208307922461A8D,E73A61A8529DA7ED	a1	
+0x145c1ca10	8	5	E1618648135722AA	a1	Close,IsActive,IsRunning,Launch,RequestTransition
+0x141e97d60	7	4	835A7FD32BAFC0A4	a1	GetBool,GetFloat,GetHash,GetInt
+0x141e98230	7	4	44740FC8C0FE8C94	a1	AddBool,AddFloat,AddHash,AddInt
+0x145d396a0	7	1		a1	NewBody
+0x145dce400	7	0		a1	
+0x145dce890	7	0		a1	
+0x145dd13a0	7	6		a1	GetObject,GetPed,GetVehicle,IsObject,IsPed,IsVehicle
+0x143216950	6	1		a1	IsRunning
+0x141b50be0	5	5	AAA7E6EBA356DC53	a1	IsLoaded,IsRunning,Load,Start,Stop
+0x143212d10	5	1		a1	IsRunning
+0x143213b50	5	3		a1	Hide,IsRunning,Show
+0x145d392a0	5	1		a1	GetThrottle
+0x141e86fc0	4	0	A306A81E6F0AC3CA,E73A61A8529DA7ED	a1	
+0x145d38e70	4	0		a1	
+0x145dd10f0	4	2		a1	GetId,IsValid
+0x1418344a0	3	1	E5125CB6FB927BAA	a1	ActivateContext
+0x141e86d60	3	0	A7F270C4500F80A4,DEEAFF1E956BBDF0	a1	
+0x1429ce340	3	2		a1	SetState,Update
+0x14321c0f0	3	3		a1	IsRunning,Start,Stop
+0x145b57d60	3	3	95E63C46CCE02C8C	a1	IsRunning,StartHint,StopHint
+0x145d39b30	3	1		a1	GetVelocity
+0x1458c4b60	2	1	030E7899F42F7876	a1	Equals
+0x145dbef30	2	1		a1	MoveNext
+0x145dbf130	2	1		a1	MoveNext
+0x141aa6b40	1	0		a1	
+0x141e86b60	1	0	7356463E1D7D5508	a1	
+0x141e86c50	1	0	A7F270C4500F80A4,BA9B5CBAF033F1CD	a1	
+0x1429cc910	1	0		a1	
+0x145d38c30	1	0		a1	
+0x145d38cf0	1	0		a1	
+0x145d38db0	1	0		a1	
+0x145d39120	1	0		a1	
+0x145d391e0	1	1		a1	FixDoor
+0x145d395e0	1	0		a1	

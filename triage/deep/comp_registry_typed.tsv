@@ -1,0 +1,159 @@
+map	slot	manager	pool	pool_name	hash	conf	pool_init
+ped	0	qword_1499452F0	qword_1499AB258				143F37910,145B09E50
+ped	1	qword_149945638	qword_1499AB070				143F37910,145B09F30
+ped	2	qword_149945980	qword_1499AB058	CPedAIBehaviourComponent	f3b227dc	plausible	143F37910,145B0A010
+ped	3	qword_149945CC8	qword_1499AB060	CPedAilodComponent	e13a33a5	plausible	141D47FA0,143F37910
+ped	4	qword_149946010	qword_1499AB148				143F37910,145B0A0F0
+ped	5	qword_149946358	qword_1499AB068	CPedAnimalComponent	06585462	plausible	143F37910,145B0A1D0
+ped	6	qword_1499466A0	qword_1499AB078	CPedAnimationComponent	78608ed4	plausible	141D46490,143F37910
+ped	7	qword_1499469E8	qword_1499AB080	CPedAppearanceComponent	191841ee	plausible	141D48020,143F37910
+ped	8	qword_149946D30	qword_1499AB088	CPedAttributeComponent	23f5b860	plausible	143F37910,145B0A2B0
+ped	9	qword_149947078	qword_1499AB090	CPedAudioComponent	caeb2935	plausible	143F37910,145B03350
+ped	10	qword_1499473C0	qword_1499AB098	CPedAvoidanceComponent	561a0866	plausible	143F37910,145ABDC10
+ped	11	qword_149947708	qword_1499AB0A0	CPedAwarenessComponent	3b8abd91	plausible	143F37910,145B0A390
+ped	12	qword_149947A50	qword_1499AB0A8	CPedBlackboardComponent	e83e1908	plausible	143F37910,145B0A470
+ped	13	qword_149947D98	qword_1499AB0B0	CPedBreatheComponent	addaf0c8	plausible	143F37910,145B0A550
+ped	14	qword_1499480E0	qword_1499AB0B8	CPedBuddyComponent	a5db42f1	plausible	143F37910,145B0A630
+ped	15	qword_149948428	qword_1499AB220	CPedCombatComponent	0720fd0b	plausible	143F37910,145B0A710
+ped	16	qword_149948770	qword_1499AB0C0	CscEnEcuRry'sRegistry	97e1910f	weak	143F37910,145B0A7F0
+ped	17	qword_149948AB8	qword_1499AB0C8	CPedConversationComponent	71d37caf	plausible	143F37910,145B0A8D0
+ped	18	qword_149948E00	qword_149974C88	CPedCoreComponent	45d8a764	plausible	141D480A0,143F37910
+ped	19	qword_149949148	qword_14A21B6A8	CPedCoverComponent	0bdfbfe1	plausible	143F37910,145B0A9B0
+ped	20	qword_149949490	qword_1499AB0D0	CPedCreatureComponent	4d066124	plausible	141D26CF0,143F37910
+ped	21	qword_1499497D8	qword_1499AB0D8	CPedCrowdComponent	baa4e08e	plausible	141D48120,143F37910
+ped	22	qword_149949B20	qword_1499AB0E0	CPedDistRACtIonComponent	7645176c	weak	143F37910,145B0AA90
+ped	23	qword_149949E68	qword_1499AB0E8	CPedDrivingComponent	48ca9f13	plausible	143F37910,145B0AB70
+ped	24	qword_14994A1B0	qword_1499AB0F0	CPedDummyComponent	d165c4d8	plausible	143F37910,145B0AC50
+ped	25	qword_14994A4F8	qword_1499AB0F8	CPedEquipmentComponent	fe911e89	plausible	141D481A0,143F37910
+ped	26	qword_14994A840	qword_149C3B738	CPedEventComponent	931d9bba	plausible	141D4A2D0,143F37910
+ped	27	qword_14994AB88	qword_1499AB100	CPedFacialComponent	c10fbf14	plausible	141D48220,143F37910
+ped	28	qword_14994AED0	qword_1499AB108	CPedFacialAnimComponent	87a07e0e	plausible	143F37910,145B0AD90
+ped	29	qword_14994B218	qword_1499AB228	CPedFleeComponent	f65f2a14	plausible	143F37910,145B0AE70
+ped	30	qword_14994B560	qword_1499AB110	CPedFootstepComponent	9a4225ac	plausible	143F37910,145B0AF50
+ped	31	qword_14994B8A8	qword_1499AB118	CPedGadgetComponent	e03ddd81	plausible	143F37910,145B0B030
+ped	32	qword_14994BBF0	qword_1499AB120	CPedGameplayComponent	ed67fe5f	plausible	143F37910,145B0B110
+ped	33	qword_14994BF38	qword_1499AB128	CPedGestureComponent	fc2b9c5e	plausible	143F37910,145B0B1F0
+ped	34	qword_14994C280	qword_1499AB130	CPedGraphicsComponent	b5157896	plausible	141D482A0,143F37910
+ped	35	qword_14994C5C8	qword_1499FD280	CPedGroupComponent	5be76dc9	plausible	143F37910,145B0B2D0
+ped	36	qword_14994C910	qword_14A4ACA80	CPedHorseComponent	d51713c9	plausible	143F37910,145B0B3B0
+ped	37	qword_14994CC58	qword_1499AB140	CPedIntELliGencEcoMpOnent	bc3caf19	weak	143F37910,145B0B490
+ped	38	qword_14994CFA0	qword_1499AB150	CPedInventoryComponent	4e53207a	plausible	141D48320,143F37910
+ped	39	qword_14994D2E8	qword_1499AB158	CPedItemInteractionComponent	d34184a6	plausible	143F37910,145B0B570
+ped	40	qword_14994D630	qword_1499AB260				143F37910,145B0B650
+ped	41	qword_14994D978	qword_1499AB250	CPedLookatComponent	35a59956	plausible	143F37910,145B0B730
+ped	42	qword_14994DCC0	qword_1499AB160	CPedMeleeComponent	c765e951	plausible	143F37910,145B0B810
+ped	43	qword_14994E008	qword_1499AB168	CPedMemoryComponent	7cfe3eb8	plausible	143F37910,145B0B8F0
+ped	44	qword_14994E350	qword_1499AB170	CPedMotionComponent	b8204649	plausible	141D4A350,143F37910
+ped	45	qword_14994E698	qword_1499AB178	CPedMotivationComponent	b6d14f67	plausible	143F37910,145B0BA30
+ped	46	qword_14994E9E0	qword_1499AB180	CPedNavigationComponent	97a9fe90	plausible	141D483A0,143F37910
+ped	47	qword_14994ED28	qword_1499AB188	CPedObjectiveComponent	bf26e590	plausible	143F37910,145B0BB10
+ped	48	qword_14994F070	qword_1499AAD50	CPedPerscharComponent	3924fd3a	plausible	143F37910,145B0BBF0
+ped	49	qword_14994F3B8	qword_1499AAFF0	CPedPersonalStateComponent	0f8359a8	weak	143F37910,145B0BCD0
+ped	50	qword_14994F700	qword_1499AB190	CPedPhysicsComponent	bd9acb30	plausible	143F37910,145ABDD40
+ped	51	qword_14994FA48	qword_1499AAFF8	CPedPlayerComponent	147ba514	plausible	143F37910,145B12520
+ped	52	qword_14994FD90	qword_1499AB198	CPedPopulationComponent	639f616b	plausible	141D48420,143F37910
+ped	53	qword_1499500D8	qword_1499AB1A0	CPedBackgroundNextComponent	96e0b1ea	plausible	143F37910,145B0BDB0
+ped	54	qword_149950420	qword_1499AB1A8	CPedProjDecalComponent	1a4fd767	weak	143F37910,145ABDE70
+ped	55	qword_149950768	qword_1499AB1B0				143F37910,145B0BE90
+ped	56	qword_149950AB0	qword_1499AB1B8	CPedRagdollComponent	3f0f5ebb	plausible	143F37910,145B0BF70
+ped	57	qword_149950DF8	qword_1499AB1C0	CPedHostAgeComponent	8b30e90e	weak	143F37910,145B0C050
+ped	58	qword_149951140	qword_1499AB1D0	CPedRobBeRCoMpOnent	3bf4161e	plausible	143F37910,145B0C130
+ped	59	qword_149951488	qword_1499AB1D8	CPedRoleComponent	aac20528	plausible	143F37910,145B0C210
+ped	60	qword_1499517D0	qword_1499AB1E0	CPedScenarioComponent	36ed32ef	plausible	141D484A0,143F37910
+ped	61	qword_149951B18	qword_1499AB000	CPedScenarioPropComponent	4fe42942	plausible	141D48520,143F37910
+ped	62	qword_149951E60	qword_1499AB1E8	CPedScheduleComponent	00b30f73	plausible	143F37910,145B0C2F0
+ped	63	qword_1499521A8	qword_1499AB1F0				143F37910,145B0C3D0
+ped	64	qword_1499524F0	qword_1499AB1F8	CPedScriptDataComponent	a0bebb44	plausible	143F37910,145B0C4B0
+ped	65	qword_149952838	qword_149975A48	CPedSpecialAbilityComponent	2c9ab9b5	plausible	143F37910,145B0C590
+ped	66	qword_149952B80	qword_1499AB1C8	CPedSpeechOverrideComponent	d3f062fd	plausible	143F37910,145B0C670
+ped	67	qword_149952EC8	qword_1499AB200	CPedSportsComponent	bc7ee44d	plausible	143F37910,145B0C750
+ped	68	qword_149953210	qword_1499AB208	CPedStaminaComponent	fe3d112b	plausible	143F37910,145B0C830
+ped	69	qword_149953558	qword_1499AB210	CPedTargetingComponent	f0885a65	plausible	143F37910,145B0C910
+ped	70	qword_1499538A0	qword_1499AB218	CPedTaskComponent	ce093d3d	plausible	143F37910,145ABDFA0
+ped	71	qword_149953BE8	qword_1499AB230	CPedTransportUserComponent	9c2ba349	plausible	143F37910,145B0C9F0
+ped	72	qword_149953F30	qword_1499AB238	CPedUpperbodyIdleComponent	f20cf112	weak	141D485A0,143F37910
+ped	73	qword_149954278	qword_1499AB240	CPedVfxComponent	ee2874c2	plausible	143F37910,145B0CAD0
+ped	74	qword_1499545C0	qword_1499AB248	CPedWantedComponent	2affdc85	plausible	143F37910,145B0CBB0
+ped	75	qword_149954908	qword_1499AB268	CPedWeaponComponent	7d94effb	plausible	143F37910,145B0CC90
+ped	76	qword_149954C50	qword_1499AB270	CPedWitnessComponent	9ce999b3	plausible	143F37910,145B0CD70
+vehicle	0	qword_1499552E0	qword_1499AAD98	CVehiclePhysicsComponent	21b2178e	plausible	143F37910,145B1A910
+vehicle	1	qword_149954F98	qword_1499AAD88	CtRainCarriageComponent	3e9e67c8	plausible	143F37910,145B07B50
+vehicle	3	qword_149955970	qword_1499AAD90	CtRainEngineComponent	6b66864f	plausible	143F37910,145B07C30
+vehicle	4	qword_149955CB8	qword_1499FED00	CtRainSetComponent	e289c7d8	plausible	143F37910,145B07D10
+vehicle	5	qword_149956000	qword_1499AB050	CtRainSignalComponent	805b9c98	plausible	143F37910,145B07DF0
+vehicle	6	qword_149956348	qword_14A21B6A0	CVehicleAilodComponent	436b79ba	plausible	143F37910,145B07ED0
+vehicle	7	qword_149956690	qword_1499AB290				143F37910,145B07FB0
+vehicle	8	qword_1499569D8	qword_1499AAD80	CVehicleAnimationComponent	69244913	plausible	143F37910,145B030B0
+vehicle	9	qword_149956D20	qword_1499AB298	CVehicleAudioComponent	10bd2238	plausible	143F37910,145B03200
+vehicle	10	qword_149957068	qword_1499AB2A0	CVehicleAvoidanceControllerComponent	f39e9fa9	plausible	143F37910,145B08090
+vehicle	11	qword_1499573B0	qword_1499AADE0	CVehicleCargoComponent	69c9b4cf	plausible	143F37910,145B08170
+vehicle	12	qword_1499576F8	qword_1499AB2A8	CVehicleControlComponent	a56cdd69	plausible	143F37910,145B08250
+vehicle	13	qword_149957A40	qword_149974DB0	CVehicleCoreComponent	fa73fb6b	plausible	141D25180,143F37910
+vehicle	14	qword_149957D88	qword_1499AB2B0				143F37910,145B08330
+vehicle	15	qword_1499580D0	qword_1499AADA8	CVehicleDoorComponent	15afbc3c	plausible	143F37910,145B08410
+vehicle	16	qword_149958418	qword_1499AADB0	CVehicleDrivetrainComponent	8cfde3c3	plausible	143F37910,145B084F0
+vehicle	17	qword_149958760	qword_14A4B9C48	CVehicleDrivingComponent	b82edf62	plausible	143F37910,145B085D0
+vehicle	18	qword_149958AA8	qword_1499AADB8	CVehicleEngineComponent	5253577d	plausible	143F37910,145B086B0
+vehicle	19	qword_149958DF0	qword_1499AB2B8	CVehicleFlightControllerComponent	da3e2cd2	plausible	143F37910,145B08790
+vehicle	20	qword_149959138	qword_1499AADA0	CVehicleFlightModelComponent	a449ac7d	plausible	143F37910,145B08870
+vehicle	21	qword_149959480	qword_14A4B9970	CVehicleGadgetComponent	2d389282	plausible	143F37910,145B08950
+vehicle	22	qword_1499597C8	qword_1499AB2C0	CVehicleGraphicsComponent	256fe741	plausible	141D251E0,143F37910
+vehicle	23	qword_149959B10	qword_1499AB2C8	CVehicleHandlingDataComponent	38967e91	plausible	141D25240,143F37910
+vehicle	24	qword_149959E58	qword_1499AB2D0	CVehicleInstrUmEntComponent	cbdf36f4	plausible	143F37910,145B08A30
+vehicle	25	qword_14995A1A0	qword_1499AB2D8	CVehicleInteriorComponent	fc5f349f	plausible	143F37910,145B08B10
+vehicle	26	qword_14995A4E8	qword_1499AADC0	CVehicleLandinggearComponent	5a47f635	plausible	143F37910,145B08BF0
+vehicle	27	qword_14995A830	qword_1499AAD68	CVehicleLeanComponent	c21b9b87	plausible	143F37910,145B08CD0
+vehicle	28	qword_14995AB78	qword_1499AB2E0	CVehicleLightComponent	6f1a6e50	plausible	141D252A0,143F37910
+vehicle	29	qword_14995AEC0	qword_1499AB2E8	CVehicleMemoryComponent	d5412988	plausible	143F37910,145B08DB0
+vehicle	30	qword_14995B208	qword_1499AB2F0	CVehicleModComponent	4d571335	plausible	143F37910,145ABD9B0
+vehicle	31	qword_14995B550	qword_1499AB300	CVehicleMovablePartsComponent	cae30206	weak	143F37910,145B08E90
+vehicle	32	qword_14995B898	qword_1499AB308	CVehicleNavmeshComponent	d68f1bbb	plausible	143F37910,145B08F70
+vehicle	33	qword_14995BBE0	qword_1499AADC8	CVehicleoArcoMpOnent	72257c88	weak	143F37910,145B09050
+vehicle	34	qword_14995BF28	qword_1499AB310	CVehicleOccUpAnTcoMpOnent	e806f218	weak	143F37910,145B09130
+vehicle	35	qword_14995C270	qword_1499AB318	CVehicleParkedComponent	1b9c4147	plausible	143F37910,145B09210
+vehicle	36	qword_14995C5B8	qword_1499AAD60	CVehiclePerscharComponent	d4706be7	plausible	143F37910,145B092F0
+vehicle	37	qword_14995C900	qword_1499AB320	CVehiclePlacementComponent	e1e75e66	plausible	143F37910,145B093D0
+vehicle	38	qword_14995CC48	qword_1499AB328	CVehiclePopulationComponent	02d45150	plausible	141D25300,143F37910
+vehicle	39	qword_14995CF90	qword_1499AB330	CVehiclePropellerComponent	a94e9c80	plausible	143F37910,145B094B0
+vehicle	40	qword_14995D2D8	qword_1499AB338	CVehiclePropsetComponent	8b6f5ada	plausible	143F37910,145B09590
+vehicle	41	qword_14995D620	qword_1499AB340	CVehiclePublicTransportComponent	e847e23e	weak	143F37910,145B09670
+vehicle	42	qword_14995D968	qword_1499AADD0	CVehicleSubmersibleComponent	31008d58	plausible	143F37910,145B09750
+vehicle	43	qword_14995DCB0	qword_1499AB348	CVehicleSuspensionComponent	83e07ec6	plausible	143F37910,145B09830
+vehicle	44	qword_14995DFF8	qword_1499AB350	CVehicleTaskComponent	b6ca0c94	plausible	143F37910,145ABDAE0
+vehicle	45	qword_14995E340	qword_1499AADD8	CVehicleTowingComponent	59eed46e	plausible	143F37910,145B09910
+vehicle	46	qword_14995E688	qword_1499AB358	CVehicleVfxComponent	a12e0867	plausible	143F37910,145B099F0
+vehicle	47	qword_14995E9D0	qword_1499AB360	CVehicleVfxTrailComponent	220d3184	plausible	143F37910,145B09AD0
+vehicle	48	qword_14995ED18	qword_1499AAD70	CVehicleWaterCraftComponent	766780b6	plausible	143F37910,145B09BB0
+vehicle	49	qword_14995F060	qword_1499AB368	CVehicleWeaponComponent	96315dfd	plausible	143F37910,145B09C90
+vehicle	50	qword_14995F3A8	qword_1499AADE8	CVehicleWheelComponent	0eb20303	plausible	143F37910,145B09D70
+object	0	qword_14993ED38	qword_1499AADF8	CDoorInteractionComponent	2522ad15	plausible	143F37910,145B0CE50
+object	1	qword_14993F080	qword_1499AAF30	CobjEcTaniMatIonComponent	fead7089	plausible	143F37910,145B034A0
+object	2	qword_14993F3C8	qword_1499AAF38	CobjEcTAUdIoComponent	1ccb72b2	plausible	143F37910,145B035F0
+object	3	qword_14993F710	qword_1499AAF40				143F37910,145B0CF30
+object	4	qword_14993FA58	qword_1499AAF48	CobjEctDamageComponent	7b592544	plausible	143F37910,145B0D010
+object	5	qword_14993FDA0	qword_1499AADF0	CobjEctDoorComponent	baac5786	plausible	143F37910,145B0D0F0
+object	6	qword_1499400E8	qword_14AAD4590	CobjEctDynamicComponent	8e728156	plausible	143F37910,145B0D1D0
+object	7	qword_149940430	qword_1499AAF50	CobjEctElevatorComponent	a9dc0d4a	plausible	143F37910,145B0D2B0
+object	8	qword_149940778	qword_1499AAF58	CobjEctGraphicsComponent	88ef480b	plausible	143F37910,145B0D390
+object	9	qword_149940AC0	qword_1499AAF60				143F37910,145B0D470
+object	10	qword_149940E08	qword_1499AAE10	CobjEctPhysicsComponent	be05802b	plausible	143F37910,145ABE0D0
+object	11	qword_149941150	qword_14AAD4560	CobjEctPickupComponent	fc0986a5	plausible	143F37910,145B0D550
+object	12	qword_149941498	qword_1499AAF68	CobjEctPopulationComponent	90cb8203	plausible	143F37910,145B0D630
+object	13	qword_1499417E0	qword_1499AAF70	CobjEctProjectileComponent	f377874e	plausible	143F37910,145B0D710
+object	14	qword_149941B28	qword_1499AAF78				143F37910,145B0D7F0
+object	15	qword_149941E70	qword_1499AAE00	CobjEctPropsetComponent	ccde729d	plausible	143F37910,145B0D8D0
+object	16	qword_1499421B8	qword_1499AAFA0				143F37910,145B0D9B0
+object	17	qword_149942500	qword_1499AAF80	CobjEctRobberyComponent	8bae8f63	plausible	143F37910,145B0DA90
+object	18	qword_149942848	qword_1499AAF88	CobjEctRocketComponent	0e55b0e8	plausible	143F37910,145B0DB70
+object	19	qword_149942B90	qword_1499AAE08	CobjEctRopeComponent	75b1aefb	plausible	143F37910,145B0DC50
+object	20	qword_149942ED8	qword_1499AAF90				143F37910,145B0DD30
+object	21	qword_149943220	qword_1499AAF98				143F37910,145B0DE10
+object	22	qword_149943568	qword_1499AAFA8	CobjEcTsPrinkleRCoMpOnent	c9c59fc2	plausible	143F37910,145B0DEF0
+object	23	qword_1499438B0	qword_1499AAFB0	CobjEcTsWayAbleComponent	9db9109d	plausible	143F37910,145B0DFD0
+object	24	qword_149943BF8	qword_1499AAFB8	CobjEcTtAskComponent	efe93058	plausible	143F37910,145ABE200
+object	25	qword_149943F40	qword_1499AAFC0	CobjEcTtRAfFicLightComponent	e81869c8	plausible	143F37910,145B0E0B0
+object	26	qword_149944288	qword_1499AAFC8	CobjEcTtRAjEcToRyComponent	0e4d144a	plausible	143F37910,145B0E190
+object	27	qword_1499445D0	qword_1499AB2F8				143F37910,145ABE330
+object	28	qword_149944918	qword_1499AAFD0	CobjEcTvFxComponent	0ef3d9ee	plausible	143F37910,145B0E270
+object	29	qword_149944C60	qword_1499AAFD8	CobjEctWeaponComponent	585b2c0f	plausible	143F37910,145B0E350
+object	30	qword_149944FA8	qword_1499AB018	CprojEcTilePhysicsComponent	51a1ea49	plausible	143F37910,145B0E430

@@ -1,0 +1,4 @@
+hash	name	mode	registrar	type	impl
+EE7DA7E1	GetEntityCount	case	0x141D7B380		sub_144C02370
+228AF479	ComputeObjectDistance	case	0x145DC86D0		sub_143EE8D70
+228AF479	ComputeObjectDistance	case	0x145DCACD0		sub_143EE8D70
