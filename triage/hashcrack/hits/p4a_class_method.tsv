@@ -1,0 +1,16 @@
+1ce84e75	ccontrolmgr::shutdown
+30b2faf0	cscene::shutdown
+4583ac6a	population::init
+9ffc646f	population::shutdown
+ccdf883a	cainodestore::shutdown
+1ce84e75	ccontrolmgr::shutdown
+e6654255	ccovermanager::shutdown
+21ba2d30	ccovermanager::initsession
+bc0623f5	cmodelinfomanager::init
+29cbcd90	cpedutilitymanager::shutdown
+87d7c25d	cpedutilitymanager::initsession
+3c733043	cpropsethandler::shutdownsession
+30b2faf0	cscene::shutdown
+00b6c5ed	cweaponconductor::shutdown
+4583ac6a	population::init
+9ffc646f	population::shutdown

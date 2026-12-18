@@ -1,0 +1,9 @@
+e6654255	ccovermanager::shutdown
+21ba2d30	ccovermanager::initsession
+1ce84e75	ccontrolmgr::shutdown
+30b2faf0	cscene::shutdown
+4583ac6a	population::init
+9ffc646f	population::shutdown
+29cbcd90	cpedutilitymanager::shutdown
+87d7c25d	cpedutilitymanager::initsession
+09a2b81e	cvehiclequadrupeddatamanager::update
