@@ -1,0 +1,19 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "toolchainFile": "${sourceDir}/cmake/mingw-w64.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CROSSCOMPILING_EMULATOR": "env;-u;DISPLAY;-u;WAYLAND_DISPLAY;WINEDEBUG=-all;__EGL_VENDOR_LIBRARY_FILENAMES=/dev/null;VK_DRIVER_FILES=/dev/null;WINEPREFIX=${sourceDir}/../../runtime/prefix_tools;${sourceDir}/../../work/wine-build/wine"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "release", "configurePreset": "release" }],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } }
+  ]
+}
