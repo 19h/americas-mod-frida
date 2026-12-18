@@ -1,0 +1,13 @@
+DataHash
+InfoHash
+Data
+Info
+Hash
+Name
+Ref
+Set
+Settings
+Tuning
+Params
+Config
+Type

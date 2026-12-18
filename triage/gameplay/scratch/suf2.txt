@@ -1,0 +1,8 @@
+infomanager
+manager
+infos
+info
+store
+registry
+datamanager
+mgr

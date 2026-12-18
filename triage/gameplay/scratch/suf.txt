@@ -1,0 +1,6 @@
+modifier
+multiplier
+scale
+mult
+mod
+scalar
