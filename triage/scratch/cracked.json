@@ -1,0 +1,498 @@
+{
+ "total": 512,
+ "cracked": 123,
+ "map": {
+  "0x273a78d": [
+   "CClipDictionaryStoreInterface",
+   "joaat_lower"
+  ],
+  "0x2b33261": [
+   "CCoverManager",
+   "joaat_lower"
+  ],
+  "0x5bb25da": [
+   "CLadderMetadataManager",
+   "joaat_lower"
+  ],
+  "0x5eee381": [
+   "CPostScan",
+   "joaat_lower"
+  ],
+  "0x744e0c2": [
+   "CHandlingDataMgr",
+   "joaat_lower"
+  ],
+  "0x9413bb7": [
+   "CPortalTracker",
+   "joaat_lower"
+  ],
+  "0xd468d8d": [
+   "CATCManager",
+   "joaat_lower"
+  ],
+  "0xe4c9fbc": [
+   "CGameWorld",
+   "joaat_lower"
+  ],
+  "0x10951fd5": [
+   "CgestureManager",
+   "joaat_lower"
+  ],
+  "0x113f50c8": [
+   "CTexLod",
+   "joaat_lower"
+  ],
+  "0x1204952b": [
+   "CRestart",
+   "joaat_lower"
+  ],
+  "0x1715fd90": [
+   "CExplosionManager",
+   "joaat_lower"
+  ],
+  "0x1de3e03f": [
+   "PedMotionDataManager",
+   "joaat_lower"
+  ],
+  "0x1f713cf3": [
+   "CAmbientModelSetManager",
+   "joaat_lower"
+  ],
+  "0x21b66612": [
+   "CLoadingScreens",
+   "joaat_lower"
+  ],
+  "0x249760f7": [
+   "CTheScripts",
+   "joaat_lower"
+  ],
+  "0x251d35bf": [
+   "LIGHTEMITTERSystem",
+   "joaat_lower"
+  ],
+  "0x2714201f": [
+   "CConversationManager",
+   "joaat_lower"
+  ],
+  "0x28a11fdd": [
+   "ChallengeManager",
+   "joaat_lower"
+  ],
+  "0x2c82d4b7": [
+   "CInventoryManager",
+   "joaat_lower"
+  ],
+  "0x336e8884": [
+   "CexitHelper",
+   "joaat_lower"
+  ],
+  "0x34d90761": [
+   "pEd",
+   "joaat_lower"
+  ],
+  "0x36860703": [
+   "CTrain",
+   "joaat_lower"
+  ],
+  "0x37bfe263": [
+   "CSprite2d",
+   "joaat_lower"
+  ],
+  "0x3b808b60": [
+   "CbaitinfoManager",
+   "joaat_lower"
+  ],
+  "0x426cc533": [
+   "CunlockManager",
+   "joaat_lower"
+  ],
+  "0x43198286": [
+   "fwTIMER",
+   "joaat_lower"
+  ],
+  "0x481538de": [
+   "CScriptDebug",
+   "joaat_lower"
+  ],
+  "0x495e2a6b": [
+   "CObjectPopulation",
+   "joaat_lower"
+  ],
+  "0x53ba7867": [
+   "CUserDisplay",
+   "joaat_lower"
+  ],
+  "0x5417f27f": [
+   "CScriptEntities",
+   "joaat_lower"
+  ],
+  "0x54f8bb2c": [
+   "CClock",
+   "joaat_lower"
+  ],
+  "0x567a3dfd": [
+   "CStaticBoundsStore",
+   "joaat_lower"
+  ],
+  "0x57a6dac6": [
+   "CPhotoModeManager",
+   "joaat_lower"
+  ],
+  "0x5a875d9d": [
+   "CRoadNetwork",
+   "joaat_lower"
+  ],
+  "0x62a4aedc": [
+   "CTVPlaylistManager",
+   "joaat_lower"
+  ],
+  "0x667fb370": [
+   "GameModeManager",
+   "joaat_lower"
+  ],
+  "0x66ef616b": [
+   "CLiveManager",
+   "joaat_lower"
+  ],
+  "0x66f6e894": [
+   "CAssistedMovementRouteStore",
+   "joaat_lower"
+  ],
+  "0x670737c4": [
+   "CVehicleCombatAvoidanceArea",
+   "joaat_lower"
+  ],
+  "0x6d709337": [
+   "lightPopulation",
+   "joaat_lower"
+  ],
+  "0x6e413d11": [
+   "postfx",
+   "joaat_lower"
+  ],
+  "0x6ec4812b": [
+   "CPickupDataManager",
+   "joaat_lower"
+  ],
+  "0x70e3b51a": [
+   "CPopulationHelpers",
+   "joaat_lower"
+  ],
+  "0x74599d94": [
+   "CPedModelInfo",
+   "joaat_lower"
+  ],
+  "0x7731e590": [
+   "CScenarioManager",
+   "joaat_lower"
+  ],
+  "0x77366627": [
+   "CPedAILodManager",
+   "joaat_lower"
+  ],
+  "0x782937ba": [
+   "CPhysics",
+   "joaat_lower"
+  ],
+  "0x7840472b": [
+   "CPortal",
+   "joaat_lower"
+  ],
+  "0x7c23df44": [
+   "EDUPInterface",
+   "joaat_exact"
+  ],
+  "0x7c352747": [
+   "CWarpManager",
+   "joaat_lower"
+  ],
+  "0x7d65b3e8": [
+   "CCombatInfoMgr",
+   "joaat_lower"
+  ],
+  "0x7df9e5f9": [
+   "CAmbientAnimationManager",
+   "joaat_lower"
+  ],
+  "0x7e5bc866": [
+   "CCheat",
+   "joaat_lower"
+  ],
+  "0x7e653152": [
+   "CCombatDirector",
+   "joaat_lower"
+  ],
+  "0x806a092f": [
+   "CScriptPeds",
+   "joaat_lower"
+  ],
+  "0x83698af8": [
+   "CSituationalClipSetStreamer",
+   "joaat_lower"
+  ],
+  "0x855bdf6c": [
+   "CScenarioActionManager",
+   "joaat_lower"
+  ],
+  "0x882ca002": [
+   "CTaskClassInfoManager",
+   "joaat_lower"
+  ],
+  "0x8aec7a02": [
+   "decoration",
+   "joaat_lower"
+  ],
+  "0x8de55e30": [
+   "CLadderManager",
+   "joaat_lower"
+  ],
+  "0x8f569024": [
+   "CGenericGameStorage",
+   "joaat_lower"
+  ],
+  "0x9148e96d": [
+   "CbehaviorManager",
+   "joaat_lower"
+  ],
+  "0x923c98a5": [
+   "CGarageManager",
+   "joaat_lower"
+  ],
+  "0x93bb2bb2": [
+   "Cwatersystemheightmap",
+   "joaat_lower"
+  ],
+  "0x99a20455": [
+   "CShaderLib",
+   "joaat_lower"
+  ],
+  "0x9a0892b1": [
+   "CStreaming",
+   "joaat_lower"
+  ],
+  "0x9eaf5465": [
+   "CRenderer",
+   "joaat_lower"
+  ],
+  "0xa258fab4": [
+   "CScriptCars",
+   "joaat_lower"
+  ],
+  "0xa330dcde": [
+   "CGameWorldHeightMap",
+   "joaat_lower"
+  ],
+  "0xa37fd148": [
+   "CWitnessInformationManager",
+   "joaat_lower"
+  ],
+  "0xa478703e": [
+   "lights",
+   "joaat_lower"
+  ],
+  "0xa571eef5": [
+   "cammanager",
+   "joaat_lower"
+  ],
+  "0xa64a7aa5": [
+   "InstanceStore",
+   "joaat_lower"
+  ],
+  "0xa69ecc96": [
+   "CPickupManager",
+   "joaat_lower"
+  ],
+  "0xa7a2930c": [
+   "CRenderTargetMgr",
+   "joaat_lower"
+  ],
+  "0xa8b63f65": [
+   "CTuningManager",
+   "joaat_lower"
+  ],
+  "0xaa046da1": [
+   "CAnimBlackboard",
+   "joaat_lower"
+  ],
+  "0xab533b92": [
+   "CVehiclePopulation",
+   "joaat_lower"
+  ],
+  "0xac566460": [
+   "CPedGeometryAnalyser",
+   "joaat_lower"
+  ],
+  "0xb1bd3841": [
+   "Network",
+   "joaat_lower"
+  ],
+  "0xb1c90505": [
+   "CWeaponManager",
+   "joaat_lower"
+  ],
+  "0xb27b108c": [
+   "CModelInfoManager",
+   "joaat_lower"
+  ],
+  "0xb5da66b1": [
+   "CPLATFORM",
+   "joaat_lower"
+  ],
+  "0xb6331929": [
+   "CNetwork",
+   "joaat_lower"
+  ],
+  "0xb770cd4f": [
+   "WantedManager",
+   "joaat_lower"
+  ],
+  "0xb80c6ae8": [
+   "audio",
+   "joaat_lower"
+  ],
+  "0xbc186f00": [
+   "CVisualEffects",
+   "joaat_lower"
+  ],
+  "0xc09bae66": [
+   "CpEdPopulation",
+   "joaat_lower"
+  ],
+  "0xc2471be7": [
+   "CExtraContentWrapper",
+   "joaat_lower"
+  ],
+  "0xc2f04b3a": [
+   "CVehicleMetadataMgr",
+   "joaat_lower"
+  ],
+  "0xc33dc8b6": [
+   "ElevatorManager",
+   "joaat_lower"
+  ],
+  "0xc5d4866b": [
+   "CScene",
+   "joaat_lower"
+  ],
+  "0xc7155016": [
+   "CFocusEntityMgr",
+   "joaat_lower"
+  ],
+  "0xcadd9676": [
+   "Water",
+   "joaat_lower"
+  ],
+  "0xcc6d84e1": [
+   "CVehicleModelInfo",
+   "joaat_lower"
+  ],
+  "0xcd86c3fe": [
+   "CGameLogic",
+   "joaat_lower"
+  ],
+  "0xd02171e7": [
+   "CPlayerSwitch",
+   "joaat_lower"
+  ],
+  "0xd2cfbc62": [
+   "CAnimSceneManager",
+   "joaat_lower"
+  ],
+  "0xd2f56334": [
+   "CVehicleChaseDirector",
+   "joaat_lower"
+  ],
+  "0xd6761487": [
+   "CcontrolMgr",
+   "joaat_lower"
+  ],
+  "0xd7da0cc0": [
+   "Population",
+   "joaat_lower"
+  ],
+  "0xda84b2ea": [
+   "CRandomEventManager",
+   "joaat_lower"
+  ],
+  "0xdbbe8dac": [
+   "Terrain",
+   "joaat_lower"
+  ],
+  "0xdffc5283": [
+   "CTask",
+   "joaat_lower"
+  ],
+  "0xe0d4eb99": [
+   "CInteriorProxy",
+   "joaat_lower"
+  ],
+  "0xe20944c5": [
+   "CNetworkTelemetryMgr",
+   "joaat_lower"
+  ],
+  "0xe2156445": [
+   "CScriptHud",
+   "joaat_lower"
+  ],
+  "0xe7c56e9c": [
+   "Misc",
+   "joaat_lower"
+  ],
+  "0xe7de7e92": [
+   "CWaypointRecording",
+   "joaat_lower"
+  ],
+  "0xe905ee7e": [
+   "CRenderThreadInterface",
+   "joaat_lower"
+  ],
+  "0xe9b96fae": [
+   "CStreamingRequestList",
+   "joaat_lower"
+  ],
+  "0xea9c8516": [
+   "CRenderPhaseCascadeShadowsInterface",
+   "joaat_lower"
+  ],
+  "0xebc4e679": [
+   "CStuntJumpManager",
+   "joaat_lower"
+  ],
+  "0xef740ff9": [
+   "CDispatchDataManager",
+   "joaat_lower"
+  ],
+  "0xf3bcaf9d": [
+   "CEventDataManager",
+   "joaat_lower"
+  ],
+  "0xf72cc701": [
+   "CRoadBlock",
+   "joaat_lower"
+  ],
+  "0xf820aaa9": [
+   "CVEHICLE",
+   "joaat_lower"
+  ],
+  "0xf88bdac8": [
+   "CAnimManager",
+   "joaat_lower"
+  ],
+  "0xf94a04df": [
+   "CScriptAreas",
+   "joaat_lower"
+  ],
+  "0xf9c93f03": [
+   "fwTxdStore",
+   "joaat_lower"
+  ],
+  "0xfe7a308b": [
+   "CStatsMgr",
+   "joaat_lower"
+  ],
+  "0xff7be48f": [
+   "CSettingsManager",
+   "joaat_lower"
+  ]
+ }
+}
