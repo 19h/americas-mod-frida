@@ -1,0 +1,10 @@
+923c98a5	skel_init	F-014: registered init fn sub_145A2CE50 -> sub_145A2CEA0 -> loads common:/data/garages
+923c98a5	skel_shutdown	F-014 (same system hash as the init registration)
+87f50b35	classid	E-007 IsClassId hierarchy (root of the chain)
+9423cddb	classid	E-007 IsClassId hierarchy, fwEntity_ctor 0x144F15270
+b1389614	classid	E-007 IsClassId hierarchy, CEntity_ctor 0x1402A8460
+291dd2f1	classid	E-006/E-007 IsClassId hierarchy
+94821659	classid	E-007 IsClassId; CPed_GetFromHandle accepts type 3 only
+f820aaa9	classid	E-007 IsClassId
+9cec50b6	classid	E-007 IsClassId
+42e01ba3	classid	E-007 IsClassId

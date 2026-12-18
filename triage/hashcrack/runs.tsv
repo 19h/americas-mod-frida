@@ -1,0 +1,28 @@
+# hitsfile	method	space	targetlist
+hits/p1_ident_lower.tsv	p1 direct identifier dictionary (dicts/ident.txt), joaat_lower	207893	tl/all.txt
+hits/p1_ident_case.tsv	p1 direct identifier dictionary (dicts/ident.txt), joaat case-preserved	207893	tl/all.txt
+hits/p1_fivem.tsv	p1 FiveM gameSkeleton name list (dl/fivem_skel_names.txt), joaat_lower	313	tl/all.txt
+hits/p1_prior.tsv	p1 names from prior E-workstream ledger entries (slots/prior_names.txt), joaat_lower	21	tl/all.txt
+hits/p1_prior2.tsv	p1 names from G-workstream scratch/cracked.json (dl/prior_cracked_names.txt), joaat_lower	128	tl/all.txt
+hits/p3_thread2.tsv	p3 parts x parts x slots/thread_suf.txt on thread targets, joaat_lower	1809655869	tl/thread.txt
+hits/p3_thread1.tsv	p3 pre x parts x thread_suf on thread targets, joaat_lower	13646010	tl/thread.txt
+hits/p2a_pre_parts_suf.tsv	p2a slots/pre.txt x dicts/parts.txt x slots/suf.txt, joaat_lower	53934230	tl/small.txt	strat=1	sizes=70,9283,83
+hits/p4a_class_method.tsv	p4a slots/classes.txt x slots/methods.txt (Class::Method), joaat_lower	163248	tl/snap_p4_small_all.txt
+hits/p4b_parts_method.tsv	p4b slots/pre_cls.txt x dicts/parts.txt x slots/suf_cls.txt x slots/methods_top.txt, joaat_lower	7352136	tl/snap_p4_small_all.txt
+hits/p4c_eng.tsv	p4c slots/pre.txt x american-english(raw) x slots/suf.txt, joaat_lower	606180540	tl/snap_p4_small_all.txt
+hits/p4d_tpl_eng.tsv	p4d slots/tpl_pre.txt x slots/english.txt x slots/tpl_suf.txt, joaat_lower	15211664	tl/snap_p4_small_all.txt
+hits/p4e_tpl2.tsv	p4e slots/tpl2_pre.txt x dicts/parts.txt x dicts/parts_top2000.txt x slots/tpl2_suf.txt, joaat_lower	111396000	tl/snap_p4_small_all.txt	strat=1,2	sizes=3,9283,2000,2
+hits/p5_eng_lower.tsv	p5 slots/english.txt single words, joaat_lower	73133	tl/all.txt
+hits/p5_parts_case.tsv	p5 dicts/parts.txt single parts, case-preserved	9283	tl/all.txt
+hits/p5_parts_lower.tsv	p5 dicts/parts.txt single parts, joaat_lower	9283	tl/all.txt
+hits/p6_thread_a.tsv	p6 slots/thread_pre.txt x parts x slots/thread_sep.txt x parts x slots/thread_suf2.txt, joaat_lower	29471538438	tl/thread.txt
+hits/p6_thread_b.tsv	p6 slots/thread_pre.txt x slots/english.txt x slots/thread_suf2.txt, joaat_lower	12505743	tl/thread.txt
+hits/p6_thread_c.tsv	p6 slots/rageaudio.txt x parts x parts x slots/thread_suf2.txt, joaat_lower	6549230764	tl/thread.txt
+hits/p6_thread_d.tsv	p6 slots/rageaudio.txt x slots/english.txt x slots/thread_suf2.txt, joaat_lower	5558108	tl/thread.txt
+hits/p7_skel_2w.tsv	p7 slots/pre_c.txt x parts x parts x slots/suf_c.txt, joaat_lower	689392712	tl/snap_p7_skel_all.txt	strat=1,2	sizes=2,9283,9283,4
+hits/p8_nested.tsv	p8 slots/nest_base.txt x slots/nest_suf.txt (Base__Tail), case-preserved	549222	tl/snap_p8_reflect.txt
+hits/p8_refl_eng.tsv	p8 slots/refl_pre.txt x slots/english_cap.txt x slots/task_tail.txt, case-preserved	13163940	tl/snap_p8_reflect.txt
+hits/p8_refl_parts.tsv	p8 slots/refl_pre.txt x dicts/parts.txt x slots/task_tail.txt, case-preserved	1670940	tl/snap_p8_reflect.txt	strat=1	sizes=18,9283,10
+hits/p9_2w_lower.tsv	p9 parts_top2000 x slots/thread_sep.txt(<e>,space,_) x parts_top2000, joaat_lower	8000000	tl/snap_p9_apicmp.txt	strat=0,2	sizes=2000,3,2000
+hits/p9_2w_case.tsv	p9 parts_top2000 x parts_top2000, case-preserved	4000000	tl/snap_p9_apicmp.txt	strat=0,1	sizes=2000,2000
+hits/p9_pool_3w.tsv	p9 tpl2_pre x parts_top2000 x parts_top2000 x tpl2_suf, joaat_lower	24000000	tl/snap_p9_pool.txt	strat=1,2	sizes=3,2000,2000,2
