@@ -1,0 +1,13 @@
+Component
+Manager
+Mgr
+System
+DataManager
+DataMgr
+Director
+Store
+Info
+InfoManager
+Population
+Helper
+Interface

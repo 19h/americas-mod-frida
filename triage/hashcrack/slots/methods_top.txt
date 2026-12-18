@@ -1,0 +1,11 @@
+::Init
+::Shutdown
+::InitSession
+::ShutdownSession
+::Update
+::InitLevel
+::ShutdownLevel
+::InitCore
+::ShutdownCore
+::ClassInit
+::ClassShutdown
