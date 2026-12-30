@@ -9,7 +9,7 @@ profile=${KBM_PROFILE:-play}
 [[ $profile =~ ^[a-zA-Z0-9]+$ && $profile != test ]] || { echo "Invalid KBM_PROFILE" >&2; exit 1; }
 run=$root/runtime/kbm-$profile
 build=$root/work/wine-build
-diagnostics=${KBM_DIAGNOSTICS:-2}
+diagnostics=${KBM_DIAGNOSTICS:-1}
 reporter=$root/work/wine/tools/xs-replay/xs-fault-report.py
 backend=dlls/wined3d/x86_64-windows/wined3d.dll
 win32u=dlls/win32u/win32u.so
@@ -24,17 +24,35 @@ unset DISPLAY WAYLAND_SOCKET
 mode=play
 case ${1:-} in
     --help|-h)
-        echo "Usage: $0 [--check | --test | --] [title arguments]"
+        echo "Usage: $0 [--check | --test | --replay | --] [title arguments]"
+        echo "F7 saves two frames and shader evidence. --replay adds a Vulkan capture (no DLSS-G)."
+        echo "KBM_CAPTURE=frames|replay|off. Default frames. Full replay needs --replay before launch."
         echo "F6 toggles driving. F8 releases or restores keyboard and mouse controls."
-        echo "KBM_DIAGNOSTICS=2 records commands in groups of 16, 1 tracks lists, 0 disables the launcher diagnostics."
+        echo "Defaults: XS_DLSSG=1 XS_PRESENT_SYNC=0 XS_TESS_MESH_1D=1 KBM_DIAGNOSTICS=1 VKD3D_REPORT_BINDINGS=0"
+        echo "Experimental hardware ray tracing defaults on for the RTX 4090 in normal play. XS_HW_RT=0 restores screen lighting."
+        echo "The first run compiles hundreds of material pipelines. XS_RT_STATS=1 logs GPU counters."
+        echo "Diagnostics 2 records commands in groups of 16, 1 tracks lists, 0 disables launcher diagnostics."
+        echo "Run mod/stop-kbm.sh with the same KBM_PROFILE to stop the game."
         echo "VKD3D_CHECKPOINT_STRIDE=1 requests individual GPU command markers at level 2 (higher overhead)."
         echo "WINE_GAMEINPUT_MOUSE_SPEED=100 (1..1000 percent), WINE_GAMEINPUT_INVERT_Y=1"
         exit 0 ;;
     --check) mode=check; shift ;;
     --test) mode=test; shift ;;
+    --replay) KBM_CAPTURE=replay; XS_DLSSG=0; shift ;;
     --) shift ;;
 esac
 fail() { echo "$*" >&2; exit 1; }
+capture=${KBM_CAPTURE:-frames}
+case $capture in
+    off|frames) XS_DLSSG=${XS_DLSSG:-1} ;;
+    replay)
+        [[ ${XS_DLSSG:-0} != 1 ]] || fail "Use --replay to launch without frame generation."
+        XS_DLSSG=0
+        layer=$root/runtime/window-replay/native-work/layer
+        rd=$root/runtime/victory_title_oracle/renderdoc/build-wayland/lib/librenderdoc.so
+        ;;
+    *) fail "Use KBM_CAPTURE=frames, replay or off." ;;
+esac
 [[ $diagnostics =~ ^[012]$ ]] || fail "KBM_DIAGNOSTICS must be 0, 1 or 2."
 stride=0
 if [[ $diagnostics == 2 ]]; then
@@ -74,6 +92,41 @@ if [[ $mode == test ]]; then
     export KBM_TEST_BUILD="$run/build"
     exec bash "$root/mod/test-kbm.sh"
 fi
+if [[ -z ${XS_HW_RT:-} && $capture != replay ]] && command -v nvidia-smi >/dev/null &&
+        [[ $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null) == "NVIDIA GeForce RTX 4090" ]]; then
+    XS_HW_RT=1
+fi
+export XS_HW_RT="${XS_HW_RT:-0}"
+[[ $XS_HW_RT == 0 || $XS_HW_RT == 1 ]] || fail "XS_HW_RT must be 0 or 1."
+if [[ $capture != off || $XS_HW_RT == 1 ]]; then
+    xs=dlls/d3d12_xs/x86_64-windows/d3d12_xs.dll
+    dxgi=dlls/dxgi/x86_64-windows/dxgi.dll
+    bridge=dlls/d3d12_xs/d3d12_xs.so
+    grep -aq XS_CAPTURE_PRESENT_ONLY "$build/$xs" && grep -aq 'F7 capture requested' "$build/$dll" ||
+        fail "Build dlls/d3d12_xs/all and dlls/gameinput/all first."
+    modules=("$xs")
+    if [[ $XS_HW_RT == 1 ]]; then
+        grep -aq RT_BUILDER "$build/$xs" && grep -aq vkCmdBuildAccelerationStructuresKHR "$build/$backend" ||
+            fail "Build dlls/d3d12_xs/all and dlls/wined3d/all for hardware ray tracing."
+        modules+=("$backend")
+        export XS_AMBIENT=off
+    fi
+    if [[ $capture == replay ]]; then
+        [[ -r $rd && -d $layer && -f $build/$bridge ]] && grep -aq WineDXGIWaitForPresentSubmission "$build/$dxgi" ||
+            fail "Replay needs the local RenderDoc layer, d3d12_xs.so and rebuilt DXGI."
+        modules+=("$bridge" "$dxgi")
+    fi
+    for module in "${modules[@]}"; do
+        if ! cmp -s "$build/$module" "$run/build/$module"; then
+            if [[ -f $run/build/$module ]]; then
+                mkdir -p "$run/pre-capture/$(dirname "$module")"
+                cp -an "$run/build/$module" "$run/pre-capture/$module"
+            fi
+            install -m 755 "$build/$module" "$run/build/$module.new"
+            mv -T "$run/build/$module.new" "$run/build/$module"
+        fi
+    done
+fi
 if [[ $diagnostics != 0 ]]; then
     if ! grep -aq VKFAULT_NATIVE "$run/build/$backend"; then
         if grep -aq VKFAULT_NATIVE "$build/$backend"; then
@@ -84,7 +137,7 @@ if [[ $diagnostics != 0 ]]; then
         fi
     fi
     export VKD3D_REPORT_FAULT=1 VKD3D_QUEUE_CHECKPOINTS="$diagnostics"
-    export VKD3D_REPORT_BINDINGS="${VKD3D_REPORT_BINDINGS:-1}"
+    export VKD3D_REPORT_BINDINGS="${VKD3D_REPORT_BINDINGS:-0}"
     if [[ $diagnostics == 2 ]]; then
         if ! grep -aq VKD3D_CHECKPOINT_STRIDE "$run/build/$backend"; then
             echo "This backend only supports individual GPU markers." >&2
@@ -113,7 +166,16 @@ if [[ $diagnostics != 0 ]]; then export WINEDEBUG="$WINEDEBUG,trace+vkmemory"; f
 export XS_SHADER_CACHE_DIR="$run/sc" __GL_SHADER_DISK_CACHE_PATH="$run/nv"
 export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1 __GL_SHADER_DISK_CACHE_SIZE="${__GL_SHADER_DISK_CACHE_SIZE:-8589934592}"
 export XS_DYNAMIC_QUAD_MASK=1 XS_LINEAR_READBACK=1 XS_LOCAL_RAW_SRV_MB=0 XS_VRAM_BUDGET_MB=16200
-export XS_HUD=1 XS_PSO_WAIT_MS=0 XS_DLSSG="${XS_DLSSG:-0}"
+if [[ $XS_HW_RT == 1 ]]; then
+    export XS_VRAM_BUDGET_MB=14000 XS_RT_COMPILE_WORKERS="${XS_RT_COMPILE_WORKERS:-12}"
+    if [[ -d $run/rt-nv ]]; then export __GL_SHADER_DISK_CACHE_PATH="$run/rt-nv"; fi
+    if [[ -d $run/rt-sc ]]; then export XS_SHADER_CACHE_DIR="$run/rt-sc"; fi
+    echo "Hardware ray tracing enabled. Initial material pipeline compilation can take several minutes."
+fi
+export XS_HUD=1 XS_PSO_WAIT_MS=0 XS_DLSSG XS_PRESENT_SYNC="${XS_PRESENT_SYNC:-0}"
+# Expand compact tessellation dispatches so nearby terrain writes its material.
+export XS_TESS_MESH_1D="${XS_TESS_MESH_1D:-1}"
+export XS_AMBIENT="${XS_AMBIENT:-screen}"
 export MALLOC_ARENA_MAX=4 MALLOC_MMAP_THRESHOLD_=131072 MALLOC_TRIM_THRESHOLD_=131072
 if [[ $XS_DLSSG == 1 ]]; then
     export XS_STREAMLINE_DIR="$root/runtime/dlss45/sdk_bundle"
@@ -166,6 +228,8 @@ silent)
 *) fail "KBM_AUDIO must be desktop or silent." ;;
 esac
 if [[ $mode == check ]]; then
+    echo "Hardware RT=$XS_HW_RT"
+    echo "DLSS-G=$XS_DLSSG present_sync=$XS_PRESENT_SYNC tess_mesh_1d=$XS_TESS_MESH_1D ambient=$XS_AMBIENT diagnostics=$diagnostics bindings=${VKD3D_REPORT_BINDINGS:-0} capture=$capture"
     "$run/build/wine" --version
     echo "Private build, prefix and audio ready. No title started."
     exit 0
@@ -192,6 +256,29 @@ echo "F6 toggles driving, F8 releases or restores controls. Log at $log"
 cd "$run"
 unit=gta6-kbm-$$
 command=("$run/build/wine" "$title" -skipToIIS "$@")
+if [[ $capture != off ]]; then
+    mkdir -p "$run/captures"
+    shot=$(mktemp -d "$run/captures/$(basename "$log" .log).XXXXXX")
+    mkdir "$shot/corpus"
+    export XS_DUMP_TARGETS=trigger XS_DUMP_DIR="Z:$shot" XS_DUMP_TRIGGER="Z:$shot/now"
+    export WINE_GAMEINPUT_CAPTURE="$XS_DUMP_TRIGGER" XS_CAPTURE_PRESENT_ONLY=1 XS_CORPUS_DIR="Z:$shot/corpus"
+    export WINEDEBUG="$WINEDEBUG,warn+d3d12_xs"
+    if [[ $capture == replay ]]; then
+        # RenderDoc changes driver pipeline keys. Keep its writes out of
+        # the ordinary play cache, including on an interrupted capture.
+        export __GL_SHADER_DISK_CACHE_PATH="$run/replay-nv"
+        mkdir -p "$__GL_SHADER_DISK_CACHE_PATH"
+        export VK_ADD_IMPLICIT_LAYER_PATH="$layer${VK_ADD_IMPLICIT_LAYER_PATH:+:$VK_ADD_IMPLICIT_LAYER_PATH}"
+        export ENABLE_VULKAN_RENDERDOC_CAPTURE=1 XS_CAPTURE_LAYER="$rd"
+        export RENDERDOC_TEMP="$shot" RENDERDOC_DEBUG_LOG_FILE="$shot/rd.log" RENDERDOC_CAPFILE="$shot/frame"
+        export XS_HOLD_MAX_MS=180000
+    fi
+    echo "F7 capture ($capture) at $shot"
+    ln -s "../../$(basename "$log")" "$shot/title.log"
+    printf '%s\n' "$capture" >"$shot/mode"
+    (cd "$run/build" && sha256sum "$dll" "${modules[@]}" "$backend" dlls/ntdll/ntdll.so) >"$shot/modules.sha256"
+    if [[ $capture == replay ]]; then sha256sum "$rd" >>"$shot/modules.sha256"; fi
+fi
 if [[ $diagnostics != 0 ]]; then
     # Keep the identities of the selected build with the log, even after a
     # rebuild. These are hash inputs only. No shader or title data is copied.
@@ -217,8 +304,16 @@ else
     : >"$log"
 fi
 status=0
+if [[ $capture != off ]]; then
+    nice -n 15 python3 -B "$root/work/wine/tools/xs-replay/capture-index.py" "$shot" --follow "$$" 9>&- &
+    index_pid=$!
+fi
 systemd-run --user --scope --expand-environment=no --unit="$unit" -p MemoryMax=44G -p MemorySwapMax=4G \
     "${command[@]}" >>"$log" 2>&1 || status=$?
+if [[ $capture != off ]]; then
+    touch "$shot/finished"
+    wait "$index_pid" || echo "Capture indexing failed. Raw files retained at $shot." >&2
+fi
 if [[ $diagnostics != 0 ]]; then
     wait "$monitor_pid" || echo "Memory sampling ended early." >&2
     # A missing journal or partial log must never mask the game's exit code.

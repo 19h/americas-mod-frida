@@ -78,7 +78,7 @@ Accessors (Y-006):
 | `fwTimer_GameSecondsSince(t)` `0x1406D1EE0` | `(game_ms − t)/1000` | 26 |
 | `sub_14163C290(t)` | `game_ms − t < 3000` | 20 |
 
-## Time scale and slow motion (Y-004, Y-005)
+## Time scale and slow motion (Y-004, Y-005, Y-009)
 
 - **Effective scale.** `g_fTimeScale` `0x146DF5B80` = **min** of the 7 floats at `g_TimeScaleSlots` `0x146DD88F0`. It becomes the **max** when `g_bTimeScaleUseMax` `0x14AB778B0` is non-zero.
 - **When it is recomputed.** Every slot writer recomputes it immediately, and `fwTimer_Update` recomputes it again each frame.
@@ -88,9 +88,9 @@ Accessors (Y-006):
 | 0 | camera frame (`camManager_PublishRenderedFrame`, `frame+92`) | per camera | medium |
 | 1 | script (`TimeScale_SetScriptSlot` `0x143E957B0`, from handler `scrHandler_SetTimeScale_cand` `0x143E91720` and a component-system callback `sub_142B1C7F0`) | any | high |
 | 2 | HUD expand UI (`sub_142259160` cases 4/5, ramp `sub_141F68ED0`) | 0.1 / 1.0 | medium |
-| 3 | entity/animation-driven (`sub_140C4A7F0`) | ≤ 1 | low-medium |
+| 3 | special ability: focus vision and deadeye (`sub_140C4A7F0` asks the active ability object, vtable `+0xB8`; A-052) | ≤ 1 | high |
 | 4 | melee dodge (`Melee_UpdateDodgeTimeScale` `0x142108DC0`, hash `player_meleedodge`) | ≤ 1 | high |
-| 5 | ability-like curve (`sub_140F88DE0`) | ≤ 1 | low |
+| 5 | vehicle slow motion on `INPUT_VEH_SLOWMO_UD` (`sub_140F88DE0`); not the on-foot ability | ≤ 1 | high for the input, owner feature open |
 | 6 | event/clip enter/exit (`sub_144C3F050` / `sub_144C3F160`) | [0.2, 1] | low |
 
 **Propagation**
@@ -153,6 +153,7 @@ Paused = `g_bGamePaused` (`0x14ABBE2E0`) **or** `fwTimer_IsPausedByToken()` (any
   - Call `TimeScale_SetScriptSlot(0.3f)` (`0x143E957B0`); restore with `1.0f`. The lowest slot wins, so game slow-mo stacks.
   - To go faster than 1.0, call `TimeScale_SetUseMax(1)`, then set the script slot to more than 1. Restore with `TimeScale_SetUseMax(0)`. Note that `sub_142B1CA30` toggles this mode too.
   - The step is capped at 1/15 s after scaling, so very high scales are limited by frame time.
+  - To make the game's own focus/deadeye slow motion endless, leave the slots alone and set the ability's infinite flag (`actor_stats.md` §4.1).
 - **Freeze / unfreeze.**
   - Hold a token: `h = PauseToken_Acquire(1)`, then `PauseToken_Release(&h)`. Tokens stack with the game's own pauses and take effect at the next `fwTimer_Update`.
   - Or use `fwTimer_RequestGamePause()` / `fwTimer_RequestGameUnpause()`. These share one flag with scripts.
@@ -168,9 +169,10 @@ Paused = `g_bGamePaused` (`0x14ABBE2E0`) **or** `fwTimer_IsPausedByToken()` (any
 | Pause sources and token mechanics | high |
 | Pause-token holders' identities | medium |
 | Time-scale aggregation | high |
-| Slot owners 1 and 4 | high |
+| Slot owners 1, 3 and 4 | high |
+| Slot owner 5 | high for the vehicle input, feature unknown |
 | Slot owners 0 and 2 | medium |
-| Slot owners 3, 5 and 6 | low |
+| Slot owner 6 | low |
 | Script handler identities | medium |
 | Audio clock independence | high (formula), medium (48 kHz/256 interpretation) |
 | No accumulator in timer layer | high |
@@ -179,7 +181,7 @@ Paused = `g_bGamePaused` (`0x14ABBE2E0`) **or** `fwTimer_IsPausedByToken()` (any
 ## Open items
 
 - How a script that set the game pause clears it, given that scripts do not tick while paused. Candidates are `sub_140BB47E0(4)` and a non-script path.
-- Owners of slots 3, 5 and 6 and of the reflected type 0x23E1EFF2 (`TimeScale`, `BlendOut`, `Duration`). Also the owner system of the slot-1 component callback `sub_142B1C7F0` and its max-mode toggle.
+- The vehicle feature behind slot 5, and the owners of slot 6 and of the reflected type 0x23E1EFF2 (`TimeScale`, `BlendOut`, `Duration`). Also the owner system of the slot-1 component callback `sub_142B1C7F0` and its max-mode toggle.
 - The meaning of `g_bSystemPaused` (`sub_145071940`, `sub_142234800` status) and of `0x14856C6B4`.
 - Physics substepping and render interpolation (agent X / render pass).
 - Network time and wall-clock uses of `_time64`.

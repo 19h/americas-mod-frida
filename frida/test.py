@@ -14,6 +14,7 @@ import build
 HERE = Path(__file__).resolve().parent
 PED = 1 | (3 << 17) | (900 << 22)
 RESPAWNED = PED + (1 << 22)
+OTHER_PED = 2 | (3 << 17) | (7 << 22)
 CAR = 2 | (2 << 17) | (5 << 22)
 TRAFFIC = 25
 
@@ -507,13 +508,33 @@ def fixture():
             put(stealth_tracker+233, "BB", 1, 1)
             put(inventory+1100, "BBB", 0x4b, 0x5a, 0)
             ped_proof, car_proof, obj_proof = alloc(32), alloc(32), alloc(32)
-            script_data, equip_comp = alloc(696), alloc(464)
+            script_data, equip_comp, ability_comp = alloc(696), alloc(464), alloc(256)
+            def ability(slot, kind, salt, infinite=False, shared=False, data_flags=0, who=0):
+                # Offsets are literal so the fixture also checks the header layout.
+                obj, data = alloc(784), alloc(240)
+                k = (salt << 3 | salt >> 5) & 255
+                turn = (k & 3) + 4
+                raw = 0xef if infinite else 0xff
+                put(obj+0x40, "f", 112)
+                put(obj+0x48, "f", 30 - 10*slot)
+                pointer(obj+0x60, data)
+                put(obj+0x68, "i", kind)
+                put(obj+0xa8, "BBBBB", slot, 2 if slot == 0 else 0,
+                    k ^ ((raw >> turn | raw << (8 - turn)) & 255), salt, 0x10 if shared else 0)
+                put(obj+0xc0, "If", 0xdceca4a2, 4.5)
+                pointer(obj+0x108, ped + 0x110*who)
+                put(data+0xd8, "I", data_flags)
+                pointer(ability_comp+128*who+0x70+8*slot, obj)
+                return obj
+            ability(0, 9, 0x5a)
+            ability(1, 2, 0xc7, shared=True)
             components(3, 1, {21:(damage, 0x900), 46:ped_motion, 23:(ped_proof, 32)})
             components(2, 2, {21:(dmg, 0x900), 63:(seats, 0x200), 41:(model_component, 512),
                               46:motion(car, collider+208), 23:(car_proof, 32)})
-            components(3, 1, {71:(transport, 0x900), 68:(stamina, 512), 74:(wanted, 0xd000),
-                              38:(inventory_component, 176), 51:(player_comp, 13248),
-                              64:(script_data, 696), 25:(equip_comp, 464)}, True)
+            ped_slots, ped_count = components(3, 1, {
+                71:(transport, 0x900), 68:(stamina, 512), 74:(wanted, 0xd000),
+                38:(inventory_component, 176), 51:(player_comp, 13248),
+                64:(script_data, 696), 25:(equip_comp, 464), 65:(ability_comp, 128)}, True)
             prop_handle = 1 | (4 << 17) | (1 << 22)
             weap_handle = 2 | (4 << 17) | (1 << 22)
             prop_obj, _ = pool(4, prop_handle, 1)
@@ -543,6 +564,29 @@ def fixture():
             put(weapon+4555, "B", 2)
             put(wholder+24, "I", weap_handle)
             components(4, 2, {29:(wcomp, 8288)}, True)
+        elif line.strip() == "ability-switch":
+            # The other protagonist takes over while the first ped stays alive.
+            other = ped + 0x110
+            buf[other:other+0x110] = buf[ped:ped+0x110]
+            put(other+0x9c, "I", OTHER_PED)
+            put(word+4, "I", ((OTHER_PED >> 22) << 17) | 0x1ffff)
+            put(ped_slots + 2*(2*ped_count+65), "H", 2)
+            ability(0, 9, 0x77, who=1)
+            ability(1, 2, 0x12, infinite=True, who=1)
+            pointer(root("g_LocalPlayerPed"), other)
+        elif line.strip() == "ability-switch-back":
+            pointer(root("g_LocalPlayerPed"), ped)
+        elif line.strip() == "ability-remove-other":
+            put(word+4, "I", 0)
+        elif line.strip() == "ability-replace":
+            ability(1, 2, 0x31)
+        elif line.strip() == "ability-native":
+            # Slot 0 set by the game itself, slot 1 infinite through its data flags.
+            ability(0, 6, 0xe4, infinite=True)
+            ability(1, 2, 0x31, data_flags=0x20000)
+        elif line.strip() == "ability-foreign":
+            pointer(ability(0, 9, 0x5a)+0x108, car)
+            put(ability_comp+0x78, "Q", 0)
         elif line.strip() == "combat-weapon":
             pointer(equip_comp+144, wholder)
         elif line.strip() == "combat-unarm":
@@ -1809,6 +1853,101 @@ def check(child):
         cmd.ammo_freeze(True)
         assert cmd.ammo_freeze(False)["ammoFreeze"] is False
         cmd.refill_stamina()
+        cmd.stop()
+
+        # Infinite focus/deadeye: both slots, frame upkeep, object replacement and exact restore.
+        def infinite():
+            return [a["infinite"] for a in cmd.focus_status()["abilities"]]
+        fs = cmd.focus_status()
+        assert fs["handle"] == cur_ped and fs["enabled"] is False
+        assert [(a["slot"], a["id"], a["name"], a["active"], a["infinite"]) for a in fs["abilities"]] == [
+            (0, 9, "focus", True, False), (1, 2, "deadeye", False, False)]
+        # Slot 1 uses slot 0's meter when its shared bit is set.
+        assert [a["meter"] for a in fs["abilities"]] == [{"current":30, "max":112}] * 2
+        assert fs["abilities"][0]["secondsLeft"] == 4.5 and fs["abilities"][0]["lastEndReason"] == "0xdceca4a2"
+        original = cmd.test_ability_bytes()
+        for bad in [1, "yes", None]:
+            rejects(lambda: cmd.infinite_focus(bad))
+        assert cmd.test_ability_bytes() == original
+        cmd.test_combat_calls()
+        on = cmd.infinite_focus(True)
+        assert on["enabled"] is True and [a["infinite"] for a in on["abilities"]] == [True, True]
+        assert on["abilities"][0]["meter"]["current"] == 112 and cmd.status()["infiniteFocusLock"] is True
+        assert [c[:3] for c in cmd.test_combat_calls()] == [
+            ["gameAbilityInfinite", 0, 1], ["gameAbilityInfinite", 1, 1], ["gameAbilityRefill", 0, 0]]
+        assert [b[1] for b in cmd.test_ability_bytes()] == [b[1] for b in original]
+        # A steady lock makes no further native calls.
+        cmd.test_tick_wait(40)
+        assert cmd.test_combat_calls() == []
+        # Scripts clearing the flag and replaced objects are both picked up on the next frame.
+        cmd.test_ability_set(0, False)
+        change("ability-replace")
+        cmd.test_tick_wait(40)
+        assert infinite() == [True, True]
+        off = cmd.infinite_focus(False)
+        assert off["enabled"] is False and [a["infinite"] for a in off["abilities"]] == [False, False]
+        assert cmd.test_ability_bytes()[0] == original[0]
+        cmd.test_tick_wait(40)
+        assert infinite() == [False, False]
+        # stop() restores without a native call.
+        cmd.infinite_focus(True)
+        cmd.test_combat_calls()
+        cmd.stop()
+        assert cmd.test_combat_calls() == [] and cmd.status()["infiniteFocusLock"] is False
+        assert infinite() == [False, False] and cmd.test_ability_bytes()[0] == original[0]
+        cmd.test_ability_set(0, False, 5)
+        assert cmd.refill_focus()["abilities"][0]["meter"]["current"] == 112 and infinite() == [False, False]
+        # A flag the game had already set survives both ways of turning the toggle off.
+        change("ability-native")
+        native = cmd.test_ability_bytes()
+        assert infinite() == [True, True]
+        cmd.infinite_focus(True)
+        assert cmd.test_ability_bytes()[1] != native[1]
+        cmd.infinite_focus(False)
+        assert cmd.test_ability_bytes() == native
+        cmd.infinite_focus(True)
+        cmd.stop()
+        assert cmd.test_ability_bytes() == native
+        # A flag cleared by the game while the toggle is on is not brought back.
+        cmd.infinite_focus(True)
+        cmd.test_ability_set(0, False)
+        cleared = cmd.test_ability_bytes()[0]
+        cmd.test_tick_wait(40)
+        assert cmd.test_ability_bytes()[0] == native[0]
+        cmd.stop()
+        assert cmd.test_ability_bytes() == [cleared, native[1]]
+        cmd.test_ability_set(0, True)
+        # Without a tracked value an explicit off clears a leftover flag.
+        cmd.infinite_focus(False)
+        assert cmd.test_ability_bytes()[0] != native[0]
+        # Switching character moves the toggle and restores the ped left behind.
+        first = cmd.test_ability_bytes()
+        cmd.infinite_focus(True)
+        assert cmd.test_ability_bytes() != first
+        change("ability-switch")
+        other = cmd.test_ability_bytes()
+        cmd.test_tick_wait(40)
+        assert cmd.focus_status()["handle"] == OTHER_PED and infinite() == [True, True]
+        assert cmd.test_ability_bytes(cur_ped) == first
+        change("ability-switch-back")
+        cmd.test_tick_wait(40)
+        assert infinite() == [True, True] and cmd.test_ability_bytes(OTHER_PED) == other
+        cmd.stop()
+        assert cmd.test_ability_bytes() == first and cmd.test_ability_bytes(OTHER_PED) == other
+        change("ability-remove-other")
+        # Objects owned by another entity, and empty slots, are ignored.
+        change("ability-foreign")
+        foreign = cmd.test_ability_bytes()
+        assert cmd.focus_status()["abilities"] == []
+        rejects(cmd.refill_focus)
+        cmd.test_combat_calls()
+        assert cmd.infinite_focus(True)["abilities"] == [] and cmd.test_ability_bytes() == foreign
+        assert [c[0] for c in cmd.test_combat_calls()] == ["gameAbilityRefill"]
+        cmd.stop()
+        change("pause")
+        rejects(lambda: cmd.infinite_focus(True))
+        change("resume")
+        assert cmd.status()["infiniteFocusLock"] is False
         cmd.stop()
 
         # Exercise autopilot vehicle driving system across controller & native modes.

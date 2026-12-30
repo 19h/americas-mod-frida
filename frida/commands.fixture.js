@@ -130,6 +130,30 @@ rpc.exports.testResetFlags = () => {
         inv.add(1100).writeU8(k ^ 0xff);
     }
 };
+// Independent stand-in for sub_144515150 and sub_1428302C0, written from the instructions.
+const ror8 = (v, n) => ((v >>> (n & 7)) | (v << (8 - (n & 7)))) & 0xff;
+const fixtureAbility = (ped, slot) => {
+    const c = ped.component("ped", 65);
+    const p = c && ptr(c.address).add(0x70 + slot * 8).readPointer();
+    return p && !p.isNull() ? p : null;
+};
+const fixtureSetInfinite = (ability, enabled) => {
+    const k = ror8(ability.add(0xab).readU8(), 5);
+    ability.add(0xaa).writeU8(k ^ ror8(((~enabled << 4) | 0xf) & 0xff, k | 4));
+};
+rpc.exports.testAbilityBytes = handle => {
+    const {entities} = globalThis.scarlett;
+    const ped = handle ? entities.resolve(handle) : entities.player();
+    return [0, 1].map(slot => {
+        const p = fixtureAbility(ped, slot);
+        return p && [p.add(0xaa).readU8(), p.add(0xab).readU8()];
+    });
+};
+rpc.exports.testAbilitySet = (slot, enabled, meter) => {
+    const p = fixtureAbility(globalThis.scarlett.entities.player(), slot);
+    fixtureSetInfinite(p, enabled ? 1 : 0);
+    if (meter != null) p.add(0x48).writeFloat(meter);
+};
 let lazySlots = {proof:null, scriptData:null};
 rpc.exports.testSetLazyCombat = (pedHandle) => {
     const api = globalThis.scarlett, ped = api.entities.resolve(pedHandle);
@@ -1158,6 +1182,7 @@ function NativeFunction(adapter, result, types) {
         }
         for (const cname of ["gameEntityProof", "gamePedRefillHealth", "gameAttrPoolRefill", "gameVehResetDamage",
             "gamePedConfigFlag", "gamePedScriptData", "gameSuppressCrimes", "gameWantedClear",
+            "gameAbilityInfinite", "gameAbilityRefill",
             "gameWeaponSetClip", "gameWeaponSetTotal", "gameWeaponReload", "gameWeaponGetTotal", "gameWeaponGetReserve"]) {
             if (!p.equals(api.game.at(cname))) continue;
             invoke(library.getExportByName("simulated_words4"), entity, ...args);
@@ -1190,6 +1215,20 @@ function NativeFunction(adapter, result, types) {
                 return 0;
             }
             if (cname === "gameVehResetDamage") return 0;
+            if (cname === "gameAbilityInfinite") {
+                if (a1 > 1) throw new Error("Ability slot out of range");
+                const ability = fixtureAbility(api.entities.fromPointer(entity, 3), a1);
+                if (ability) fixtureSetInfinite(ability, a2);
+                return 0;
+            }
+            if (cname === "gameAbilityRefill") {
+                const ped = api.entities.fromPointer(entity, 3);
+                for (const slot of [0, 1]) {
+                    const ability = fixtureAbility(ped, slot);
+                    if (ability) ability.add(0x48).writeFloat(ability.add(0x40).readFloat());
+                }
+                return 0;
+            }
             if (cname === "gamePedConfigFlag") {
                 const ped = api.entities.fromPointer(entity, 3);
                 if (lazySlots.scriptData && !ped.component("ped", 64))

@@ -34,6 +34,7 @@ done
 [[ -S "$K/rt/$socket" ]]
 sleep 1
 export WAYLAND_DISPLAY="$socket"
+cd "$K"
 for mode in on inverse off; do
     case "$mode" in
         on) export WINE_GAMEINPUT_KBM=1 ;;

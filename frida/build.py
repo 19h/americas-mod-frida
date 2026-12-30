@@ -95,7 +95,7 @@ def wine_calls():
         return result
 
 
-def command_profile(pe, symbols, classes, constants):
+def command_profile(pe, symbols, classes, constants, layouts):
     """Validate the documented call site and dispatch slots against the hashed PE."""
     notes = (HERE / "command-evidence.md").read_text()
     site, target = [int(x, 16) for x in re.search(
@@ -265,7 +265,7 @@ def command_profile(pe, symbols, classes, constants):
         if op not in (0xe8, 0xe9) or site + 5 + rel != target or symbols.get(name) != target:
             raise ValueError("Unexpected gameplay call for " + name)
         checked_game_sites.add(name)
-    if len(checked_game_sites) != 72:
+    if len(checked_game_sites) != 74:
         raise ValueError(f"Incomplete game call evidence ({len(checked_game_sites)})")
     reg_globals = set()
     for site_s, ilen_s, gname, gaddr_s in re.findall(
@@ -349,7 +349,24 @@ def command_profile(pe, symbols, classes, constants):
                   stealth=offsets("detected byte and alert byte are"),
                   crime=offsets("perpetrator handle offsets are"),
                   weapon=offsets("weapon object slot and weapon pointer are"),
+                  ability=offsets("salt rotation and decode rotation are"),
                   inventoryAmmo=offsets("salt and clip offsets are"))
+    ability_slot, _, _, _, _, salt_rotation, decode_rotation = combat["ability"]
+    if not any(r["map"].lower() == "ped" and int(r["slot"]) == ability_slot and
+               r["pool_name"] == "CPedSpecialAbilityComponent" for r in rows("deep/comp_registry_typed.tsv")):
+        raise ValueError("Unexpected special ability component slot")
+    ability = {k: v[0] for k, v in layouts["CSpecialAbility"]["fields"].items()}
+    setter = (b"\x48\x8b\x44\xc8" +                              # mov rax, [rax+rcx*8+abilities]
+              bytes([layouts["CPedSpecialAbilityComponent"]["fields"]["abilities"][0]]) +
+              b"\x48\x85\xc0\x74\x20" +                          # return if null
+              b"\x8a\x90" + struct.pack("<I", ability["infinite_salt"]) +
+              b"\xf6\xd3\xc0\xe3\x04\x80\xcb\x0f" +              # bl = (~enabled << 4) | 0xf
+              b"\xc0\xc2" + bytes([salt_rotation]) +             # rol dl, salt rotation
+              b"\x89\xd1\x80\xc9" + bytes([decode_rotation]) +   # cl = dl | decode rotation
+              b"\xd2\xcb\x30\xd3" +                              # ror bl, cl; xor bl, dl
+              b"\x88\x98" + struct.pack("<I", ability["infinite_enc"]))
+    if read(symbols["gameAbilityInfinite"] + 0x18, len(setter)) != setter:
+        raise ValueError("Unexpected special ability infinite flag encoder")
     unlock_mov, unlock_key, unlock_init_call, unlock_init_dst, unlock_test_call, unlock_test_dst = keys(
         "initTarget, testCall and testTarget are")
     if read(unlock_mov, 5) != b"\xba" + struct.pack("<I", unlock_key):
@@ -641,7 +658,7 @@ def profile():
     for record in layouts.values():
         for offset, ty, *dims in record["fields"].values():
             assert ty in layouts or ty in ("ptr", "float", "double") or re.fullmatch(r"u?int(8|16|32|64)_t", ty), ty
-    commands = command_profile(pe, symbols, classes, constants)
+    commands = command_profile(pe, symbols, classes, constants, layouts)
     return dict(image=pe, layouts=layouts, symbols=symbols, constants=constants, enums=enums, commands=commands,
                 offsets=meta, components=components, actions=actions, names=names, classes=classes)
 

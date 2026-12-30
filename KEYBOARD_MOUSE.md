@@ -6,9 +6,53 @@ first. The launcher leaves the controller profile and the title files alone.
 It uses a private, persistent save under `runtime/kbm-play/prefix`, private
 copies of the warm caches, the desktop's default audio output and a 44 GiB memory /
 4 GiB swap scope. The first launch copies several GiB. Logs go to
-`runtime/kbm-play/title-*.log`. Set `XS_DLSSG=1` for frame generation.
+`runtime/kbm-play/title-*.log`. DLSS frame generation defaults to on and
+present sync defaults to off. Override with `XS_DLSSG=0` or `XS_PRESENT_SYNC=1`.
+The launcher enables `XS_TESS_MESH_1D=1` for nearby terrain. Setting it to
+`0` reproduces the black sand issue in the Key Lento shoreline test.
+The default `XS_AMBIENT=screen` estimates indirect light and compresses
+bright highlights in enclosed views before bloom. It leaves particles
+enabled. Use `XS_AMBIENT=0` to compare with the original lighting.
+
+Run `mod/stop-kbm.sh` to terminate the game. Save first. The script sends
+TERM and forces exit after ten seconds if needed. The launcher finishes
+capture indexing and reports. If you set `KBM_PROFILE` when launching,
+use that same profile when stopping.
 
 Set `KBM_AUDIO=silent` for the private null sink during unattended tests.
+
+## Capture a rendering issue
+
+Start with `mod/play-kbm.sh --replay` before driving to the location. With
+controls active, face the problem and tap **F7** once. Hold the view until
+the HUD reports **REPLAY SAVED**. The first captured frame starts at the next
+present boundary. Keep the game open through the pause, which can last
+several minutes. Press F7 again for another issue. There is no recording to stop.
+
+Each launch gets a private folder in `runtime/kbm-play/captures/`. A shot
+includes two consecutive source frames, a pipeline log, shader candidates and
+one RenderDoc GPU frame in replay mode. The images include the game's own
+HUD and exclude the Wine overlay and generated frames. Look for `frame-N.json`
+and `frame-N.png`. A 4K porch capture took three minutes and wrote a 7.2 GiB RDC.
+The session also holds shader inputs, root signatures and pipeline state in
+`corpus/`. Keep the whole session together and local. No upload is needed.
+
+* **Replay** is enabled by `--replay`. The launcher loads
+  RenderDoc from startup. Allow tens of GiB free for capture and scratch
+  space. Below 32 GiB free the replay request fails and frame dumps can
+  still work. A saved replay still needs an offline playback check.
+  RenderDoc can alter lighting and add several minutes of startup compilation.
+  Treat this mode as experimental. A test run crashed in Vulkan before
+  F7 was pressed. Save progress before taking a long trip.
+* **Frames** is the default, including with `XS_DLSSG=1`. F7 saves frames and
+  shader evidence. It cannot retroactively add a Vulkan recording. Use
+  `--replay` for GPU debugging, which disables frame generation for the run.
+* Set `XS_DLSSG=0 KBM_CAPTURE=frames` for the lighter mode without frame generation or
+  `KBM_CAPTURE=off` to skip automatic collection entirely.
+
+After exiting the game, `mod/replay-kbm.sh` replays the newest full capture.
+Pass a specific `.rdc` path to select another shot. See
+`work/wine/tools/xs-replay/README.md` for offline replay and limitations.
 
 **F8** releases the pointer and pauses keyboard and mouse controls. Press it
 again with the game focused to resume. **F6** switches between on-foot and
@@ -48,7 +92,8 @@ WINE_GAMEINPUT_MOUSE_SPEED=70 bash mod/play-kbm.sh
 
 ## Crash reports
 
-The launcher defaults to `KBM_DIAGNOSTICS=2`. Wine keeps a bounded CPU
+The default `KBM_DIAGNOSTICS=1` marks command-list boundaries.
+With `KBM_DIAGNOSTICS=2`, Wine keeps a bounded CPU
 history of individual commands and marks GPU progress at list boundaries
 and after every 16 commands. On device loss the report includes the next
 group of possible commands and flags any missing history. Use
@@ -57,10 +102,10 @@ substantially increase frame times. Use `KBM_DIAGNOSTICS=1` for command-list
 boundaries or `KBM_DIAGNOSTICS=0` for a normal timing run without launcher
 diagnostics. Leave `XS_CHECKPOINTS` unset to use the queue markers.
 
-Both diagnostic levels also record the driver's live and recently unmapped
+Set `VKD3D_REPORT_BINDINGS=1` at either level to record the driver's live and recently unmapped
 address ranges when supported. This reserves about 29 MiB per Vulkan
-instance and helps identify stale GPU addresses after a crash. Set
-`VKD3D_REPORT_BINDINGS=0` to skip this history.
+instance and helps identify stale GPU addresses after a crash. This history
+is off by default.
 
 Both diagnostic levels sample the game scope into `title-*.memory.jsonl`
 every two seconds and log live Vulkan allocations. The report compares

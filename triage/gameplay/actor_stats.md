@@ -26,7 +26,7 @@ u32   handle = *(u32*)(ped + 0x9C);               // idx:17|type:5|gen:10 E-008 
 | Stamina (ped slot 68) | `Ped_GetStaminaComponent` `0x1450DBE50` | pool inline at `+0x18`; current `+0x58`, max `+0x50` | A-003 |
 | Script-data flags (ped slot 64) | `Ped_GetScriptDataComponent` `0x144EF6280` | bytes `+0x53/+0xDF` bit 0x10 (infinite stamina, guess) | A-003 |
 | Attribute ranks (ped slot 8) | `Ped_GetAttributeComponent` `0x14525F330` | `+0x528` health, `+0x540/+0x548` stamina (meaning open) | A-004 |
-| Special ability / deadeye (slot 65) | `Ped_GetSpecialAbilityComponent` `0x14504FD60` | ability objects at `+0x70`, `+0x78` | A-004 |
+| Special ability: focus / deadeye (slot 65) | `Ped_GetSpecialAbilityComponent` `0x14504FD60` | ability objects at `+0x70`, `+0x78`; meter pool inline at object `+0x08` (§4.1) | A-052, A-053 |
 | Breath / oxygen (slot 13) | `Ped_GetBreatheComponent` `0x14124C930`, also `0x1450EA6D0` | not decoded | A-004 |
 | Player record (slot 51) | `Ped_GetPlayerComponent` `0x144DA6540` | 13,248-byte record | D-012 |
 | Stats | `g_StatsMgr` `*(u64*)0x14A922F98`, map at `+8` | XOR-encoded `CStat+0x18` | A-020..A-025 |
@@ -105,6 +105,40 @@ From A-003, **H** unless marked:
   `0x8B8474C3`, closure `sub_1440121B0` → bucket loops `sub_144012440`/`sub_1440127D0`
   over pool `qword_1499AB208`). It runs in the task-graph world update (L-014),
   but its exact node position is not resolved.
+
+### 4.1 Special abilities: focus vision and deadeye
+
+The slow-motion modes that let the player pick out NPCs are "special abilities"
+(A-052..A-059, IDB `7e991f5f66f3`, **H** unless marked). The component keeps two
+ability objects and replaces an object when its id changes, so never cache the pointers.
+
+| Id | What it is | Evidence |
+|---|---|---|
+| 9 | Focus vision, `CPlayerFocusSpecialAbility`; posts `player_focus` | reflected name |
+| 2 | Slow-motion target marking with a per-shot meter cost; posts `combat_focus` | event name; that this is "deadeye" is **M** |
+
+`0x142803550` can end focus and hand over to id 2.
+
+| Object offset | Meaning |
+|---|---|
+| `+0x08` | inline `AttrPool` meter; with `+0xAC & 0x10` slot 0's pool is used instead |
+| `+0x60` / `+0x68` | `CSpecialAbilityData*` / i32 id |
+| `+0xA8` / `+0xA9` | slot / flags, bit `0x02` = active |
+| `+0xAA` / `+0xAB` | encoded infinite flag / its salt |
+| `+0xC0` / `+0xC4` | last end reason / seconds left |
+| `+0x108` | owner ped |
+
+- **What ends it.** An ability with a duration (`data+0x98 > 0`) runs on the timer.
+  One without a duration drains the meter (A-059). Both use end reasons:
+  timer expired `0xFB8C0EF9`, meter empty `0xDCECA4A2`.
+- **Infinite switch.** `Ped_SetAbilityInfinite(ped, slot, on)` `0x144515150` is the
+  function behind a script native (A-054). It stops the drain, the timer, the activation and
+  per-shot costs, and the recharge check (A-055). `IsInfinite` `0x14129D310` reads it.
+- **Refill.** `Ped_RefillAbilities(ped)` `0x1428302C0` fills both meters (A-056).
+- **Not covered.** Releasing the input, death, ragdoll, vehicle and weapon conditions and
+  the script disable bits still end the mode. The focus *trail* has its own countdown at
+  `+296`. It recovers while focus is active and runs down while it is off (A-057).
+- **Slow motion.** The active object's vtable `+0xB8` supplies time-scale slot 3 (Y-009).
 
 ## 5. Damage pipeline, armour, proofs, multipliers
 
@@ -293,6 +327,10 @@ Ped_SetHealth(p, max, 0);                             // 0x14191D9B0: clamps to 
 // stamina
 CPedStaminaComponent *st = Ped_GetStaminaComponent(h); // 0x1450DBE50
 Stamina_Change(st, +100.0f, 0);                         // 0x141971180
+// endless focus/deadeye: both slots, again whenever the game replaces an ability object (A-054)
+Ped_SetAbilityInfinite(p, 0, 1);                        // 0x144515150
+Ped_SetAbilityInfinite(p, 1, 1);
+Ped_RefillAbilities(p);                                 // 0x1428302C0
 // stat
 StatKey k = { joaat("Kills"), 0, 0 }, kc = k;
 int kills = StatMap_GetInt((char *)g_StatsMgr + 8, &kc);  // 0x140CA3740
@@ -315,7 +353,8 @@ access from other threads is synchronised.
   the frame loop was not found.
 - The segment key → tier table (`0x14929BB68`) contents, and what each tier means.
 - The meaning of CPedAttributeComponent `+0x528/+0x540/+0x548` (attribute rank objects?).
-- The deadeye and oxygen value storage (slot 65 / slot 13 components).
+- The oxygen value storage (slot 13 component). Deadeye storage is answered in §4.1.
+- The class name of ability id 2 (type `0x54FCB5AD`), and the names of ids 0, 1 and 3..8.
 - The bit names in CPedScriptDataComponent (`+0x50..`, `+0xDC..` flag blocks).
 - Hash `0x64C35A35` (cash item) and the inventory balance read.
 - The task-graph positions of node `0x8B8474C3` (stamina) and `0xADE1233C` (HUD).

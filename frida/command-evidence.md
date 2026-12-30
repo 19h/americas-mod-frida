@@ -136,6 +136,8 @@ The inventory capacity getter is `0x142EB6BB0`. It receives the item in R8D and 
 | gameAttrPoolRefill | 0x14186A7B0 | AttrPool_RefillAll(pool) refills every segment in a health or stamina AttrPool |
 | gameVehResetDamage | 0x141B5D690 | sub_141B5D690(vehicle, 0, 0, 0) clears vehicle engine and wheel damage states when disabling damage |
 | gamePedConfigFlag | 0x141267370 | Ped_SetConfigFlag(ped, flagId, value) edits CPedScriptDataComponent permanent bitset; verified allowed for stamina flag 540 |
+| gameAbilityInfinite | 0x144515150 | sub_144515150(ped, slot, enabled) encodes the infinite flag of the special ability in component slot 0 or 1; no-op when the component or object is missing |
+| gameAbilityRefill | 0x1428302C0 | sub_1428302C0(ped) calls AttrPool_RefillAll on the meter of both special abilities; accepts missing component and objects |
 | gamePedScriptData | 0x141267430 | Ped_EnsureScriptDataComponent(ped) lazily creates CPedScriptDataComponent (ped slot 64) and sets dirty byte 536 bit 0 |
 | gameSuppressCrimes | 0x143E95710 | sub_143E95710(ped, enabled) sets bit 5 (0x20) at CPedWantedComponent+20 to suppress Law crime reporting |
 | gameWantedClear | 0x1423679F0 | Wanted_ClearForPed(wantedComp, full) clears wanted level, points, active crimes, incidents and witness lists |
@@ -266,6 +268,8 @@ Static verification in IDA for `game_scarlett_master.exe` (`5e7ac9810622`) estab
 | 0x140DFA2AA | 0x140DFB290 | gameWeaponSetTotal |
 | 0x14053B64F | 0x1412E1F80 | gameWeaponReload |
 | 0x1452DA2DB | 0x1452DA330 | gameWeaponGetReserve |
+| 0x144503F93 | 0x144515150 | gameAbilityInfinite |
+| 0x1421C48F8 | 0x1428302C0 | gameAbilityRefill |
 
 ### Invincibility, health and stamina
 
@@ -274,6 +278,16 @@ Static verification in IDA for `game_scarlett_master.exe` (`5e7ac9810622`) estab
 `Ped_SetHealth` (`0x14191D9B0`) and `AttrPool_SetValue` (`0x14186A850`) both take `(pointer in RCX, float in XMM1, uint32 flags in R8D)` and use the `float_word` Wine adapter. `Ped_RefillHealth` (`0x142B83C90`) resolves the ped health `AttrPool` via `sub_141A596C0(ped, 0)` and jumps to `AttrPool_RefillAll` (`0x14186A7B0`). For objects, `CHealthComponent` (shared component 31) stores an `AttrPool*` at `+16`. For vehicles, `CDamageComponentVeh` (shared component 21) stores `damageFraction` (`0.0` full health = `1000`, `1.0` wrecked = `0`) at `+112`.
 
 `Ped_SetConfigFlag` (`0x141267370`) writes permanent ped config flags into `CPedScriptDataComponent` (ped slot 64, 696 B pool elements) at `+16 + 4*(flag >> 5)` while per-frame flags reside at `+156`. Its guard `sub_141267470` permits infinite stamina flag `540` (checked by `Ped_HasInfiniteStaminaFlag_guess` `0x141971320`) on player peds, while `CPedStaminaComponent` (ped slot 68) embeds its `AttrPool` at `+24`. Script data ped slot, permanent bitset, frame bitset, dirty byte, stamina flag and awareness flag are `64,16,156,536,540,796`.
+
+### Focus vision and deadeye
+
+Findings A-052 to A-059 (IDB `7e991f5f66f3`) describe the slow-motion targeting modes. `CPedSpecialAbilityComponent` holds two ability objects at `+112`. Id 9 is `CPlayerFocusSpecialAbility` (focus vision). Id 2 posts `Combat_Focus`, marks targets and charges its meter per shot; "deadeye" is an inferred label for it. `sub_142803550` can hand over from focus to id 2, so the toggle covers both slots.
+
+Each ability has an encoded infinite flag at `+170` with its salt at `+171`. The script handler `sub_144503F40` passes ped, slot and a boolean to `sub_144515150`, which stores `k ^ ror8(enabled ? 0xEF : 0xFF, (k & 3) + 4)` with `k = rol8(salt, 3)`. `sub_14129D310` (vtable `+32`) returns true when `rol8(rol8(encoded ^ k, 4), (k & 3) + 4)` has bit 0 clear, when the ability data flags contain `0x20000`, or when slot 0's flag is set for an ability in slot 1. These rotations differ from the inventory boolean below. The setter does not range-check the slot, so the command passes only 0 and 1.
+
+An infinite ability skips the meter drain (`sub_14129D230`), the activation cost (`sub_142803C30`), the duration timer (`sub_1428082A0`), the per-shot cost (`sub_142815350`) and the four resource-related end reasons in `sub_1427FD870`. Player input, death, vehicle, weapon and script conditions still end the mode. With state bit `0x10` an ability uses slot 0's meter (`sub_140388C40`).
+
+The builder compares the setter's instructions from `0x144515168` with the header offsets and these rotations. Special ability ped slot, object count, active bit, shared meter bit, data infinite bit, salt rotation and decode rotation are `65,2,2,16,131072,3,4`.
 
 ### Detection, stealth and crime suppression
 

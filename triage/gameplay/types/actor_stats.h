@@ -137,6 +137,46 @@ typedef struct CPedStaminaComponent {
 } CPedStaminaComponent;
 
 /* ------------------------------------------------------------------ */
+/* Special abilities: focus vision (id 9), deadeye (id 2) -- A-052..59 */
+/* ------------------------------------------------------------------ */
+typedef struct CSpecialAbilityData {  /* partial; 240 bytes, one per id */
+    uint8_t  _unk00[0x98];
+    float    duration;                /* +0x98 seconds; <= 0 = untimed */
+    float    duration_vehicle;        /* +0x9C blended in by speed     */
+    uint8_t  _unkA0[0xCC - 0xA0];
+    float    drain_grace;             /* +0xCC seconds before drain    */
+    uint8_t  _unkD0[0xD8 - 0xD0];
+    uint32_t flags;                   /* +0xD8 0x20000 = infinite (A-054) */
+    uint8_t  _unkDC[0xF0 - 0xDC];
+} CSpecialAbilityData;
+
+typedef struct CSpecialAbility {      /* partial base; subclasses are larger */
+    void    *vtbl;                    /* +0x00 +0x20 = IsInfinite      */
+    AttrPool pool;                    /* +0x08 own meter, see state_flags 0x10 */
+    uint8_t  _unk50[0x60 - 0x50];
+    CSpecialAbilityData *data;        /* +0x60                         */
+    int32_t  id;                      /* +0x68 0..9                    */
+    uint8_t  _unk6C[0xA8 - 0x6C];
+    uint8_t  slot;                    /* +0xA8 index in the component  */
+    uint8_t  active_flags;            /* +0xA9 0x02 = active           */
+    uint8_t  infinite_enc;            /* +0xAA encoded bool (A-054)    */
+    uint8_t  infinite_salt;           /* +0xAB                         */
+    uint8_t  state_flags;             /* +0xAC 0x10 = use slot 0's meter, 0x20 = no drain */
+    uint8_t  _unkAD[0xC0 - 0xAD];
+    uint32_t end_reason;              /* +0xC0 last deactivation reason */
+    float    seconds_left;            /* +0xC4 duration timer          */
+    uint8_t  _unkC8[0x108 - 0xC8];
+    void    *owner;                   /* +0x108 CPed*                  */
+} CSpecialAbility;
+
+typedef struct CPedSpecialAbilityComponent { /* partial, ped slot 65    */
+    void            *vtbl;            /* +0x00                         */
+    uint64_t         owner;           /* +0x08 CPed* | low 4 tag bits   */
+    uint8_t          _unk10[0x70 - 0x10];
+    CSpecialAbility *abilities[2];    /* +0x70 replaced when the id changes */
+} CPedSpecialAbilityComponent;
+
+/* ------------------------------------------------------------------ */
 /* Stats (CStatsMgr) -- A-020..A-026                                   */
 /* ------------------------------------------------------------------ */
 typedef struct StatKey {              /* 12 bytes, A-021               */
@@ -227,6 +267,20 @@ _Static_assert(offsetof(CPedStaminaComponent, max_scale) == 0x8C, "ms");
 _Static_assert(offsetof(CPedStaminaComponent, spent_total) == 0x98, "sp");
 _Static_assert(offsetof(CPedStaminaComponent, timed_until_ms) == 0xAC, "tu");
 _Static_assert(offsetof(CPedStaminaComponent, half_max_recover) == 0xB9, "hm");
+_Static_assert(sizeof(CSpecialAbilityData) == 240, "ability data stride");
+_Static_assert(offsetof(CSpecialAbilityData, drain_grace) == 0xCC, "grace");
+_Static_assert(offsetof(CSpecialAbilityData, flags) == 0xD8, "data flags");
+_Static_assert(offsetof(CSpecialAbility, pool) + offsetof(AttrPool, cur)
+               == 0x48, "ability meter");
+_Static_assert(offsetof(CSpecialAbility, data) == 0x60, "ability data");
+_Static_assert(offsetof(CSpecialAbility, id) == 0x68, "ability id");
+_Static_assert(offsetof(CSpecialAbility, slot) == 0xA8, "ability slot");
+_Static_assert(offsetof(CSpecialAbility, infinite_enc) == 0xAA, "inf enc");
+_Static_assert(offsetof(CSpecialAbility, infinite_salt) == 0xAB, "inf salt");
+_Static_assert(offsetof(CSpecialAbility, end_reason) == 0xC0, "end reason");
+_Static_assert(offsetof(CSpecialAbility, seconds_left) == 0xC4, "timer");
+_Static_assert(offsetof(CSpecialAbility, owner) == 0x108, "ability owner");
+_Static_assert(offsetof(CPedSpecialAbilityComponent, abilities) == 0x70, "abs");
 _Static_assert(sizeof(StatKey) == 12, "stat key");
 _Static_assert(sizeof(CStat) == 0x20, "cstat");
 _Static_assert(offsetof(CStat, value_enc) == 0x18, "cstat value");
@@ -301,6 +355,10 @@ static inline uint8_t attr_seg_decode_flags(const AttrSegment *s)
 #define AS_VA_Ped_GetScriptDataComponent  0x144EF6280ull /* slot 64 */
 #define AS_VA_Ped_GetAttributeComponent   0x14525F330ull /* slot 8 */
 #define AS_VA_Ped_GetSpecialAbilityComp   0x14504FD60ull /* slot 65 */
+#define AS_VA_Ped_SetAbilityInfinite      0x144515150ull /* (ped, slot, bool) A-054 */
+#define AS_VA_Ped_RefillAbilities         0x1428302C0ull /* (ped) A-056 */
+#define AS_VA_Ability_IsInfinite          0x14129D310ull /* (ability) vtable +0x20 */
+#define AS_VA_Ability_ShouldDrain         0x14129D230ull /* (ability) A-055 */
 
 /* Damage pipeline (A-040..A-050) */
 #define AS_VA_Ped_SetHealth               0x14191D9B0ull /* (ped, float, flags) A-041 */

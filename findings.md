@@ -6724,6 +6724,95 @@ Common provenance for this section: DB `db5572009a4f` (input sha256 `e95020b2…
 - Interpretation (n/a): names reflect the evidence of A-040..A-050.
 - Falsify by: `mcp__ida__get_function_info` on any address returning the old `sub_` name.
 
+> Provenance for A-052..A-058 and Y-009 (2026-12-23): IDB `game_scarlett_master.exe` hash `7e991f5f66f3` (the baseline table names `db5572009a4f`; same input SHA-256 `e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993`, re-hashed from `game/`), image base `0x140000000`. Offline decompiles come from `triage/deep/dumpfn.py --code-only`. All static: nothing here was observed in a running title, and no IDB item was renamed or patched.
+
+### A-052  The slow-motion targeting mode is a "special ability": component layout, ability ids 2 (`Combat_Focus`) and 9 (`CPlayerFocusSpecialAbility`)
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation:
+  - `CPedSpecialAbilityComponent` (ped slot 65, accessor `0x14504FD60(handle)`; `0x14504FD40(ped)` and `0x141248370(ped)` wrap it) holds two ability objects at `+0x70` and `+0x78`. This confirms the slots in A-004. `0x142D9F190(comp, id, slot)` destroys the old object and stores a new one when the id changes, so the pointers are not stable.
+  - The factory `0x14282FA60(ped, id, slot)` handles ids 0..9 through the table at `0x1478AFC38` (stride 104). Static data comes from `0x145EBD1B0(id)` = `*0x1478B0048 + 240*id` (`CSpecialAbilityData`).
+  - Id 9: ctor `0x1427FB160`, vtable `0x1462F94E0`, reflected type `0x6D6C3D41` = joaat(`CPlayerFocusSpecialAbility`). It posts event `0xCC488C6B` = joaat(`player_focus`) through `0x142637FD0` / `0x142638000`.
+  - Id 2: ctor `0x1428114A0`, vtable `0x1462F8CA0`, reflected type `0x54FCB5AD` (uncracked). It posts event `0x61F25938` = joaat(`combat_focus`) with the current and maximum meter through `0x142637F30` / `0x142637F80`. It keeps a list of marked targets (64-byte records at `+288`, count `+1312`).
+  - `0x142803550` ends focus and hands over to the id-2 object if the ped has one.
+- Evidence anchor: the addresses above; `0x142D9F190` compares `[obj+104]` with the id and writes `comp+8*slot+112`.
+- Provenance: `dumpfn.py` and IDA `decompile` of each address; joaat computed locally on the lower-cased names; reflected types from `refl_types.tsv`.
+- Interpretation: high for the component, ids and events. Medium that id 2 is the mode players call "deadeye" (the HUD `deadeyeCore` of A-004, per-shot marking). Its class name is not proven: joaat(`CDeadeyeSpecialAbility`) = `0x49671A95`, not `0x54FCB5AD`.
+- Falsify by: an active slow-motion targeting mode while neither object has `+169 & 2`, or a cracked name for `0x54FCB5AD` that is unrelated.
+
+### A-053  Ability object: active flag, meter pool, timer and data pointer
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation (offsets from the ability pointer):
+  - `+0x08` inline `AttrPool` (A-002 layout), used unless `+0xAC & 0x10` selects a shared pool. `0x140388C40` resolves it for reads and `0x1402837D0` for writes.
+  - `+0x60` `CSpecialAbilityData*`; `+0x68` i32 id; `+0xA8` u8 slot; `+0xA9` bit `0x02` = active; `+0xAA`/`+0xAB` encoded infinite flag and its salt (A-054); `+0xAC` bit `0x20` = no drain.
+  - `+0xC0` last deactivation reason; `+0xC4` f32 seconds left; `+0x108` owner ped.
+  - Activation is `0x142803C30`, deactivation `0x1428035E0`, the per-frame update `0x1428049D0`, and the timer tick `0x1428082A0` (subtracts real dt from `+0xC4`).
+- Evidence anchor: `0x142803C30` sets `[+169] |= 2`; `0x1428082A0` writes `a1[49]`; `0x14129D230` tests `(BYTE)a1[43] & 0x20`.
+- Provenance: `dumpfn.py` decompiles.
+- Interpretation (high): there are two separate limits, the meter drain and the duration timer.
+- Falsify by: a watch on `+0xC4` or `+0xA9` that does not follow activation.
+
+### A-054  A native per-ability "infinite" flag exists: getter `0x14129D310` (vtable +0x20), setter `0x144515150(ped, slot, enabled)`
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation:
+  - Getter, from disassembly: `k = rol8([+0xAB], 3); x = rol8([+0xAA] ^ k, 4); x = rol8(x, k|4)`. Bit 0 clear returns true. It also returns true when `data+0xDA & 2`, or when the object is in slot 1 and the slot-0 object's flag decodes as true.
+  - Setter, from disassembly `0x144515150..0x144515198`: resolves the component with `0x141248370(ped)`, loads `[comp + slot*8 + 0x70]`, returns if either is null, then stores `[+0xAA] = k ^ ror8((~enabled << 4) | 0x0F, k|4)`. The value rotated is `0xEF` for true and `0xFF` for false. The salt is only read. It does not range-check `slot`.
+  - The setter's only caller is the script handler `0x144503F40` (call at `0x144503F93`), which passes ped, `args[+16]` as slot and `args[+24] != 0`. The handler's registration hash is `0x4FA3C27CD75EC409`.
+  - The constructors agree with the encoding: base ctor `0x145A7F7D0` stores `~k` (false) and the id-6 ctor `0x14281F590` stores the `0xEF` form (true).
+  - All five ability vtables use this getter: base, 6, 8 and 9 directly, 2 through the thunk `0x14129D300`; `0x14280FB50` (id 7) tail-jumps to it.
+- Evidence anchor: bytes `8a 90 ab 00 00 00 / f6 d3 / c0 e3 04 / 80 cb 0f / c0 c2 03 / 89 d1 / 80 c9 04 / d2 cb / 30 d3 / 88 98 aa 00 00 00` at `0x144515172`; vtable references `0x1462F76E0`, `0x1462F8CC0`, `0x1462F9230`, `0x1462F9500`, `0x1462F9810`.
+- Provenance: IDA `disassemble` and `get_xrefs` (to) on `0x144515150`, `0x144503F40`, `0x14129D310`, `0x14129D300`; `rg` over the offline dump for writers of `+170`/`+171`.
+- Interpretation (high): this is the script native behind "infinite special ability". The rotate constants (3 and `(k&3)+4`) differ from the inventory booleans (1 and `(k&3)+5`), so the two encoders are not interchangeable.
+- Falsify by: a salt value for which setter output does not decode to the requested value, or a sixth ability vtable with another `+0x20` entry.
+
+### A-055  What the infinite flag suppresses
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation: each site below calls vtable `+0x20` and takes the no-cost path when it returns true.
+  - `0x14129D230` (should the meter drain) returns false. `0x142803C30` therefore skips the activation cost.
+  - `0x1428082A0` returns before touching the timer `+0xC4`.
+  - `0x1427FD870` (base end/deny reason) skips timer expired `0xFB8C0EF9`, meter empty `0xDCECA4A2`, not enough meter to start `0x2B714069` and still recharging `0xB68C3A4B`.
+  - `0x142815350` (id 2, per-shot meter cost) returns before `0x142808270`.
+  - `0x1428123A0` (id 2 time scale) returns the full slow-motion value instead of easing back towards 1.0 as the meter falls.
+- Not suppressed: death or ragdoll, vehicle and weapon conditions, the input release, and the script disable bits (`CPedScriptDataComponent` `+122`/`+262`: mask `0x1` blocks id 9 in `0x1427FCE90`, mask `0x2` blocks id 2 in `0x142812CC0`).
+- Evidence anchor: the `(*vt + 32LL)` calls in each listed function.
+- Provenance: `dumpfn.py` decompiles of each function.
+- Interpretation (high for the listed sites): setting the flag on both slots removes every resource limit found, while the mode still ends when the player ends it.
+- Falsify by: a deactivation with one of the four reasons above while the flag decodes true.
+
+### A-056  Native refill of both ability meters: `0x1428302C0(ped)`
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation: resolves the component from `ped+156` and calls `AttrPool_RefillAll` (`0x14186A7B0`) on the write-side pool of `+0x70`, then of `+0x78`. Null ped, component and objects are accepted. Callers: `0x1421C48F8` and the tail-jump `0x142956B07` in `0x142956A70`, which also refills stamina.
+- Evidence anchor: `e8 e5 34 a5 fd` at `0x1428302E6`, `e9 a2 a4 03 ff` at `0x142830309`.
+- Provenance: IDA `disassemble 0x1428302C0`; `get_xrefs` (to).
+- Interpretation (high): safe one-shot refill.
+- Falsify by: a meter still below max after the call.
+
+### A-057  Focus trail tracking is a separate countdown that recovers while focus is active
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation: `0x142804E90` ends the tracked trail when `ability+296 <= 0`. `0x1428059F0` updates that value: with `+169 & 2` set it *adds* `0x1478B1FE4 * dt`, capped by `0x142805EB0`; otherwise it subtracts a gait-dependent amount. Shipped tunables (`triage/archives/extract/common/common_00043e000.raw_3c3f786d:209-215`): initial 15.0 s, recovery 5.0, depletion still 0.5, walk 1.0, run 2.0, sprint 5.0, crouch multiplier 0.5. Neither function calls the infinite getter.
+- Evidence anchor: `0x1428059F0`, the `fminf(... + *(a1+296), 0x142805EB0())` branch.
+- Provenance: `dumpfn.py`; `grep` of the extracted tunables file.
+- Interpretation: high for the branch directions; medium that `0x1478B1FE4` is `fTrackingTimeRecoveryRate`. The budget cannot end focus itself, and it does not shrink during infinite focus. A trail followed with focus *off* still expires.
+- Falsify by: `+296` decreasing while `+169 & 2` is set.
+
+### A-058  A script flag also stops the drain, but not the timer
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation: `0x14129D230` returns false when `CPedScriptDataComponent+95 & 0x20` or `+235 & 0x20`. With the bitsets at `+16` and `+156` that is config flag `(95-16)*8 + 5 = 637`. `0x1428082A0` does not test it.
+- Evidence anchor: `0x14129D230`, `(v4 + 95) & 0x20` / `(v4 + 235) & 0x20`.
+- Provenance: `dumpfn.py`; layout from `0x141267370`. A grep for writers of the byte found no confirmed one.
+- Interpretation (high for the test, medium for the flag number): not sufficient for an infinite toggle, because timed abilities would still expire. A-054 is the right control.
+- Falsify by: flag 637 stopping `+0xC4` as well.
+
+### A-059  An ability is limited by its timer or its meter, not both; the shared meter belongs to slot 0
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation:
+  - `0x1407649C0(ability)` returns the duration from `CSpecialAbilityData`: `+0x98` normally. When the owner drives a vehicle and `+0x9C` differs, it blends towards `+0x9C` using speed and the bounds at `+0xA0`/`+0xA4`.
+  - `0x14129D230` (drain test, A-055) requires that duration to be `<= 0`. It also waits `+0xCC` seconds after the time stored at `ability+224` when `+0xCC > 0`.
+  - With `ability+0xAC & 0x10`, `0x140388C40` calls `0x1456FAF80(owner)` and `0x1402837D0` calls `0x1428039B0(owner)`. Both load `[comp+112]` (slot 0) and return that ability's pool. The ability's own pool at `+8` is the fallback if slot 0 is empty.
+- Evidence anchor: `v4[38]`, `v4[39]`, `v4[40]`, `v4[41]` in `0x1407649C0`; `sub_1407649C0(a1) <= 0.0` and `+ 204LL` in `0x14129D230`; `*(v1 + 112)` in `0x1456FAF80` and `0x1428039B0`.
+- Provenance: `dumpfn.py --code-only` of the listed functions, IDB hash `7e991f5f66f3`.
+- Interpretation (high for the branches): this refines A-053. A timed ability (duration > 0) never drains its meter, and an untimed one does not depend on `+0xC4`. Refilling the meter alone therefore cannot make every ability endless. Which kind the shipped data for ids 2 and 9 selects was not read.
+- Falsify by: a falling meter while `0x1407649C0` returns more than 0, or a shared ability whose drain changes its own `+0x48`.
+
 <!-- A-entries append above this line -->
 
 ## C — Vehicles: damage, velocity, handling and multipliers (gameplay pass)
@@ -7865,6 +7954,16 @@ Common provenance for this section: DB `db5572009a4f` (input sha256 `e95020b2…
 - Provenance: `rg` in tree.md; IDA `rename`, `add_comment`.
 - Interpretation (names carry `_cand` where the role is medium-low): see Y-001..Y-007 for confidence per item.
 - Falsify by: re-reading the names table (`idb_query SELECT … FROM names WHERE user=1`).
+
+### Y-009  Owners of time-scale slots 3 and 5 (supersedes those two rows of Y-004)
+- Date / author: 2026-12-23, claude-opus-5-6
+- Observation:
+  - Slot 3 `0x146DD88FC`: the writer `0x140C4A7F0` picks an object with `0x140C4AA60(ped)`, which returns one of the two special-ability objects at component `+0x70`/`+0x78` (A-052), preferring the active one. The target scale is that object's vtable `+0xB8` (base `0x140C4AB10`, id 2 `0x1428123A0`).
+  - Slot 5 `0x146DD8904`: `0x140F88DE0` reads the action handle at `0x14AB7AB28`. With the handles at `g_Control 0x14AB778D0 + 0x2A50 + 4*i` this is index 514, `INPUT_VEH_SLOWMO_UD`. It scales the curve from `0x140F88FC0` and suppresses the handles at `0x14AB7A338` and `0x14AB7A33C` (indices 6 and 7) while below 1.0.
+- Evidence anchor: `0x140C4AA60` reads `[comp+112]`, `[comp+120]` and tests `+169 & 2`; `0x140F88DE0` reads `word_14AB7AB28` and writes `HIDWORD(qword_146DD8900)`.
+- Provenance: `dumpfn.py` decompiles, IDB hash `7e991f5f66f3`; action names from the I-series input table.
+- Interpretation: high that slot 3 is special-ability slow motion. High that slot 5 is a vehicle slow-motion control, not the on-foot ability; which vehicle feature owns it is still open.
+- Falsify by: slot 3 dropping below 1.0 with no ability active or blending out, or slot 5 changing on foot.
 
 <!-- Y-entries append above this line -->
 

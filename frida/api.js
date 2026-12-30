@@ -216,6 +216,7 @@ const commands = {teleport, teleportToEntity, blowUpVehicle, blowUpBoat, blowUpV
                   temperamentStatus, setTemperament,
                   openDoor, closeDoor, openAllDoors, doorsAlwaysOpen, openVehicleDoors, closeVehicleDoors,
                   setHealth, heal, invincible, vehicleInvincible, infiniteStamina, refillStamina,
+                  infiniteFocus, refillFocus,
                   disableDetection, reloadAmmo, setAmmo, setClipAmmo, setReserveAmmo,
                   ammoFreeze, infiniteClip, infiniteAmmo,
                   autopilotStart, autopilotConfig, autopilotSense, setWaypoint, clearWaypoint,
@@ -245,7 +246,7 @@ const now = Object.freeze({
 const rpcApi = {
     ...commands,
     autopilotStop, autopilotStatus, gpsRoute, vehicleControls,
-    wanted:() => wanted(entities.player()), detectionStatus, getHealth, ammo:getAmmo, getAmmo,
+    wanted:() => wanted(entities.player()), detectionStatus, focusStatus, getHealth, ammo:getAmmo, getAmmo,
     listDoors, listVehicleModels, saveStatus, listSaves,
     help:() => ({methods:Object.keys(rpcApi), commands:Object.keys(commands), snapshots:Object.keys(snapshots), catalogues:columns}),
     bind:base => { stop(); return game.bind(base); },

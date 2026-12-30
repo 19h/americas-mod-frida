@@ -80,15 +80,15 @@ _Static_assert(sizeof(fwTimerCache) == 16, "fwTimerCache size");
                                                       param is present      */
 
 /* ------------------------------------------------------------------ */
-/* Time scale (Y-004, Y-005)                                           */
+/* Time scale (Y-004, Y-005, Y-009)                                    */
 /* ------------------------------------------------------------------ */
 enum TimeScaleSlot {
     TIMESCALE_SLOT_CAMERA_FRAME = 0, /* camManager_PublishRenderedFrame      */
     TIMESCALE_SLOT_SCRIPT       = 1, /* TimeScale_SetScriptSlot 0x143E957B0   */
     TIMESCALE_SLOT_HUD_EXPAND   = 2, /* 0.1 while expand UI open (medium)    */
-    TIMESCALE_SLOT_ENTITY_ANIM  = 3, /* sub_140C4A7F0 (low-medium)           */
+    TIMESCALE_SLOT_SPECIAL_ABILITY = 3, /* sub_140C4A7F0, focus/deadeye Y-009 (high) */
     TIMESCALE_SLOT_MELEE_DODGE  = 4, /* Melee_UpdateDodgeTimeScale (high)    */
-    TIMESCALE_SLOT_ABILITY      = 5, /* sub_140F88DE0 curve (low)            */
+    TIMESCALE_SLOT_VEHICLE_SLOWMO = 5, /* sub_140F88DE0, INPUT_VEH_SLOWMO_UD Y-009 */
     TIMESCALE_SLOT_EVENT_CLIP   = 6, /* sub_144C3F050/160, [0.2,1] (low)     */
     TIMESCALE_SLOT_COUNT        = 7
 };

@@ -1,4 +1,4 @@
-// Health, invincibility, stamina, detection/stealth, and weapon ammo controls.
+// Health, invincibility, stamina, focus/deadeye, detection/stealth, and weapon ammo controls.
 // See command-evidence.md for the verified native routines and component offsets.
 const combat = PROFILE.commands.combat;
 
@@ -8,6 +8,8 @@ let vehicleInvincibleLock = false;
 let trackedVehicle = null;        // {handle, hadBit}
 let staminaLock = false;
 let staminaTrack = null;          // {handle, hadBit}
+let focusLock = false;
+let focusTrack = null;            // {handle, slots:[{address, hadFlag}]}
 let detectionLock = false;
 let detectionTrack = null;        // {handle, hadFlag, ignoreBits, suppressed}
 let crimeListener = null;
@@ -19,7 +21,7 @@ let ammoTrack = null;             // {handle, hadFlag}
 let combatError = null;
 
 function combatActive() {
-    return invincibleLock || vehicleInvincibleLock || staminaLock ||
+    return invincibleLock || vehicleInvincibleLock || staminaLock || focusLock ||
         detectionLock || clipFreezeLock || ammoFreezeLock;
 }
 
@@ -28,6 +30,7 @@ function combatStatus() {
         invincibleLock,
         vehicleInvincibleLock,
         infiniteStaminaLock: staminaLock,
+        infiniteFocusLock: focusLock,
         detectionDisabled: detectionLock,
         crimeHookActive: !!crimeListener,
         suppressedCrimes,
@@ -39,18 +42,19 @@ function combatStatus() {
 }
 
 // Anti-tamper boolean encoding matching sub_140CDFBB0 / sub_144BE0ED0 / sub_1414F2070.
-function decodeAntiTamperBool(encoded, salt) {
-    const k = ((salt << 1) | (salt >>> 7)) & 0xff;
+// Special abilities use the same scheme with other rotations (sub_144515150).
+function decodeAntiTamperBool(encoded, salt, saltRotation = 1, rotation = 5) {
+    const k = ((salt << saltRotation) | (salt >>> (8 - saltRotation))) & 0xff;
     let x = (encoded ^ k) & 0xff;
     x = ((x << 4) | (x >>> 4)) & 0xff;
-    const s = (k & 3) + 5;
+    const s = (k & 3) + rotation;
     x = ((x << s) | (x >>> (8 - s))) & 0xff;
     return (x & 1) === 0;
 }
-function encodeAntiTamperBool(flag, salt) {
-    const k = ((salt << 1) | (salt >>> 7)) & 0xff;
+function encodeAntiTamperBool(flag, salt, saltRotation = 1, rotation = 5) {
+    const k = ((salt << saltRotation) | (salt >>> (8 - saltRotation))) & 0xff;
     const raw = flag ? 0xef : 0xff;
-    const s = (k & 3) + 5;
+    const s = (k & 3) + rotation;
     const r = ((raw >>> s) | (raw << (8 - s))) & 0xff;
     return (k ^ r) & 0xff;
 }
@@ -284,6 +288,102 @@ function infiniteStamina(player, enabled = true) {
         flagSet:readConfigFlagBits(player, staminaFlag).active,
         stamina:player.stamina()
     };
+}
+
+// ---- Special abilities: focus vision (id 9) and deadeye (id 2) ----
+const abilityNames = {2:"deadeye", 9:"focus"};
+function abilitySlots(ped) {
+    const [id, count] = combat.ability;
+    const c = ped.componentView("ped", id, "CPedSpecialAbilityComponent");
+    return sequence(count, slot => {
+        const p = c?.get("abilities", slot);
+        if (!p || p.isNull()) return null;
+        // The game replaces these objects when a character's ability changes.
+        const ability = view("CSpecialAbility", p);
+        return ability.get("slot") === slot && ability.get("owner").equals(ped.ptr) ? ability : null;
+    });
+}
+function abilityFlag(ability) {
+    const [, , , , , saltRotation, rotation] = combat.ability;
+    return decodeAntiTamperBool(ability.get("infinite_enc"), ability.get("infinite_salt"), saltRotation, rotation);
+}
+function readFocus(ped) {
+    const [, , activeBit, sharedBit, dataInfiniteBit] = combat.ability;
+    const slots = ped?.alive() ? abilitySlots(ped) : [];
+    return {
+        handle:ped?.handle ?? null,
+        enabled:focusLock,
+        abilities:slots.flatMap((ability, slot) => {
+            if (!ability) return [];
+            const id = ability.get("id"), data = ability.follow("data", "CSpecialAbilityData");
+            const meter = ability.get("state_flags") & sharedBit && slots[0] ? slots[0] : ability;
+            const {current, max} = attribute(meter.get("pool"));
+            return [{
+                slot, id, name:abilityNames[id] ?? null,
+                active:(ability.get("active_flags") & activeBit) !== 0,
+                infinite:abilityFlag(ability) || !!data && (data.get("flags") & dataInfiniteBit) !== 0 ||
+                    slot > 0 && !!slots[0] && abilityFlag(slots[0]),
+                meter:{current, max},
+                secondsLeft:ability.get("seconds_left"),
+                lastEndReason:hex(ability.get("end_reason"))
+            }];
+        })
+    };
+}
+function focusStatus() {
+    const player = entities.player();
+    return player ? entities.read(player, readFocus) ?? readFocus(null) : readFocus(null);
+}
+function holdInfiniteFocus(player) {
+    if (focusTrack?.handle !== player.handle) {
+        // A character switch leaves the previous ped and its abilities alive.
+        attempt(restoreFocusDirect);
+        focusTrack = {handle:player.handle, slots:[]};
+    }
+    const {slots} = focusTrack;
+    abilitySlots(player).forEach((ability, slot) => {
+        if (!ability) return;
+        const at = address(ability.ptr), infinite = abilityFlag(ability);
+        // A flag the game cleared in the meantime stays cleared on restore.
+        if (!infinite || slots[slot]?.address !== at) slots[slot] = {address:at, hadFlag:infinite};
+        if (!infinite) gameCall("gameAbilityInfinite", player.ptr, slot, 1);
+    });
+}
+// Runs outside an app frame too, so it writes the encoded byte without a native call.
+function restoreFocusDirect() {
+    const [, , , , , saltRotation, rotation] = combat.ability;
+    const ped = focusTrack && entities.resolve(focusTrack.handle);
+    if (!ped?.alive()) return;
+    abilitySlots(ped).forEach((ability, slot) => {
+        const saved = focusTrack.slots[slot];
+        if (!ability || !saved || saved.address !== address(ability.ptr)) return;
+        ability.at("infinite_enc").writeU8(encodeAntiTamperBool(
+            saved.hadFlag, ability.get("infinite_salt"), saltRotation, rotation));
+    });
+}
+function infiniteFocus(player, enabled = true) {
+    if (typeof enabled !== "boolean") throw new TypeError("Expected boolean");
+    if (enabled) {
+        holdInfiniteFocus(player);
+        gameCall("gameAbilityRefill", player.ptr);
+        focusLock = true;
+    } else {
+        const current = focusTrack?.handle === player.handle, saved = current ? focusTrack.slots : [];
+        if (!current) attempt(restoreFocusDirect);
+        focusLock = false;
+        focusTrack = null;
+        abilitySlots(player).forEach((ability, slot) => {
+            if (!ability) return;
+            const keep = saved[slot]?.address === address(ability.ptr) && saved[slot].hadFlag;
+            gameCall("gameAbilityInfinite", player.ptr, slot, keep ? 1 : 0);
+        });
+    }
+    return readFocus(player);
+}
+function refillFocus(player) {
+    if (!abilitySlots(player).some(Boolean)) throw new Error("Special ability unavailable");
+    gameCall("gameAbilityRefill", player.ptr);
+    return readFocus(player);
 }
 
 // ---- Detection, stealth, ignore player and crime/witness suppression ----
@@ -740,6 +840,7 @@ function combatTick(player) {
                 if (pool) gameCall("gameAttrPoolRefill", pool);
             }
         }
+        if (focusLock) holdInfiniteFocus(player);
         if (detectionLock) applyDetectionState(player, false);
         if (clipFreezeLock || ammoFreezeLock) {
             const inv = attempt(() => moneyInventory(player));
@@ -763,14 +864,16 @@ function combatTick(player) {
 function resetCombat() {
     detachCrimeVeto();
     const wasInv = invincibleLock, wasVehInv = vehicleInvincibleLock, wasStam = staminaLock;
-    const wasDet = detectionLock, wasClip = clipFreezeLock, wasAmmo = ammoFreezeLock;
+    const wasDet = detectionLock, wasClip = clipFreezeLock, wasAmmo = ammoFreezeLock, wasFocus = focusLock;
     invincibleLock = vehicleInvincibleLock = staminaLock = detectionLock = clipFreezeLock = ammoFreezeLock = false;
+    focusLock = false;
     suppressedCrimes = 0;
     combatError = null;
-    if ((wasInv || wasVehInv || wasStam || wasDet || wasClip || wasAmmo) && game.status().verified) {
+    if ((wasInv || wasVehInv || wasStam || wasFocus || wasDet || wasClip || wasAmmo) && game.status().verified) {
         attempt(() => {
             const player = entities.player();
             if (wasVehInv) releaseTrackedVehicle(false);
+            if (wasFocus) attempt(restoreFocusDirect);
             if (player?.alive()) {
                 if (wasInv && invincibleTrack?.handle === player.handle)
                     restoreProofDirect(player, invincibleTrack.hadBit);
@@ -788,4 +891,5 @@ function resetCombat() {
         });
     }
     invincibleTrack = trackedVehicle = staminaTrack = detectionTrack = clipTrack = ammoTrack = null;
+    focusTrack = null;
 }
