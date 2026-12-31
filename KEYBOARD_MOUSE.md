@@ -10,7 +10,12 @@ copies of the warm caches, the desktop's default audio output and a 44 GiB memor
 present sync defaults to off. Override with `XS_DLSSG=0` or `XS_PRESENT_SYNC=1`.
 The launcher enables `XS_TESS_MESH_1D=1` for nearby terrain. Setting it to
 `0` reproduces the black sand issue in the Key Lento shoreline test.
-The default `XS_AMBIENT=screen` estimates indirect light and compresses
+With hardware RT, the launcher enables bounded command allocator reuse
+(`XS_COMMAND_CHUNKS=1`) and caps local title placements at 12,800 MiB
+to leave room for ray tracing and the desktop. This is separate from total
+GPU memory use. Set `XS_COMMAND_CHUNKS=0` for a comparison run.
+Hardware RT sets `XS_AMBIENT=off`. Without it, the default `XS_AMBIENT=screen`
+estimates indirect light and compresses
 bright highlights in enclosed views before bloom. It leaves particles
 enabled. Use `XS_AMBIENT=0` to compare with the original lighting.
 
@@ -21,13 +26,22 @@ use that same profile when stopping.
 
 Set `KBM_AUDIO=silent` for the private null sink during unattended tests.
 
+For hardware RT the launcher reads the NVIDIA cache directory name from
+`runtime/kbm-play/config/rt-cache` in the default profile. Without that file
+it uses `rt-nv` if present, otherwise `nv`. To override the selection for
+one launch, use `KBM_RT_CACHE=rt-nv ./mod/play-kbm.sh`. The chosen directory
+must already exist in the profile. Use `--check` while the game is stopped
+to see which path will be used. The driver can still compile pipelines when
+the translated shaders change. The PSO index only records which pipelines
+Wine should prepare.
+
 ## Capture a rendering issue
 
-Start with `mod/play-kbm.sh --replay` before driving to the location. With
-controls active, face the problem and tap **F7** once. Hold the view until
-the HUD reports **REPLAY SAVED**. The first captured frame starts at the next
-present boundary. Keep the game open through the pause, which can last
-several minutes. Press F7 again for another issue. There is no recording to stop.
+Start normally for screenshots and shader evidence. For water diagnostics
+start with `mod/play-kbm.sh --water`. With controls active, face the problem
+and tap **F7** once. Hold the view until the HUD reports **FRAME SAVED**.
+The first captured frame starts at the next present boundary. Wait for the
+launcher to print the JSON path before taking another shot.
 
 Each launch gets a private folder in `runtime/kbm-play/captures/`. A shot
 includes two consecutive source frames, a pipeline log, shader candidates and
@@ -37,20 +51,33 @@ and `frame-N.png`. A 4K porch capture took three minutes and wrote a 7.2 GiB RDC
 The session also holds shader inputs, root signatures and pipeline state in
 `corpus/`. Keep the whole session together and local. No upload is needed.
 
-* **Replay** is enabled by `--replay`. The launcher loads
+* **Frames** is the default, including with `XS_DLSSG=1`. The launcher
+  gathers shader modules from the active cache, including `rt-sc`.
+* **Water** adds simulation grids, patch and draw arguments, vertex positions
+  and depth where the selected passes ran. It keeps normal ray tracing and
+  frame generation settings and needs no RenderDoc layer. Expect a brief
+  hitch on F7 and several hundred MiB per shot. Capture moving water and
+  a nearby calm view. See the offline test below.
+* **Replay** is enabled by `--replay` and disables frame generation. The launcher loads
   RenderDoc from startup. Allow tens of GiB free for capture and scratch
   space. Below 32 GiB free the replay request fails and frame dumps can
   still work. A saved replay still needs an offline playback check.
   RenderDoc can alter lighting and add several minutes of startup compilation.
   Treat this mode as experimental. A test run crashed in Vulkan before
   F7 was pressed. Save progress before taking a long trip.
-* **Frames** is the default, including with `XS_DLSSG=1`. F7 saves frames and
-  shader evidence. It cannot retroactively add a Vulkan recording. Use
-  `--replay` for GPU debugging, which disables frame generation for the run.
 * Set `XS_DLSSG=0 KBM_CAPTURE=frames` for the lighter mode without frame generation or
   `KBM_CAPTURE=off` to skip automatic collection entirely.
 
-After exiting the game, `mod/replay-kbm.sh` replays the newest full capture.
+Run the water test from the workspace root with the printed JSON path.
+It checks the exported mesh against the captured water depth. Add
+`--check-grid` to check the simulation transfer when that pass ran.
+
+```sh
+python3 -B work/wine/tools/xs-replay/water-draw.py /path/to/frame-N.json
+```
+
+For an experimental RenderDoc capture only, after exiting the game,
+`mod/replay-kbm.sh` replays the newest full capture.
 Pass a specific `.rdc` path to select another shot. See
 `work/wine/tools/xs-replay/README.md` for offline replay and limitations.
 

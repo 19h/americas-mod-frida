@@ -9,7 +9,7 @@ profile=${KBM_PROFILE:-play}
 [[ $profile =~ ^[a-zA-Z0-9]+$ && $profile != test ]] || { echo "Invalid KBM_PROFILE" >&2; exit 1; }
 run=$root/runtime/kbm-$profile
 build=$root/work/wine-build
-diagnostics=${KBM_DIAGNOSTICS:-1}
+diagnostics=${KBM_DIAGNOSTICS:-2}
 reporter=$root/work/wine/tools/xs-replay/xs-fault-report.py
 backend=dlls/wined3d/x86_64-windows/wined3d.dll
 win32u=dlls/win32u/win32u.so
@@ -24,20 +24,22 @@ unset DISPLAY WAYLAND_SOCKET
 mode=play
 case ${1:-} in
     --help|-h)
-        echo "Usage: $0 [--check | --test | --replay | --] [title arguments]"
+        echo "Usage: $0 [--check | --test | --water | --replay | --] [title arguments]"
         echo "F7 saves two frames and shader evidence. --replay adds a Vulkan capture (no DLSS-G)."
-        echo "KBM_CAPTURE=frames|replay|off. Default frames. Full replay needs --replay before launch."
+        echo "KBM_CAPTURE=frames|water|replay|off. Default frames. --water adds native water pass readbacks and vertex exports."
         echo "F6 toggles driving. F8 releases or restores keyboard and mouse controls."
-        echo "Defaults: XS_DLSSG=1 XS_PRESENT_SYNC=0 XS_TESS_MESH_1D=1 KBM_DIAGNOSTICS=1 VKD3D_REPORT_BINDINGS=0"
+        echo "Defaults: XS_DLSSG=1 XS_PRESENT_SYNC=0 XS_TESS_MESH_1D=1 KBM_DIAGNOSTICS=2 VKD3D_REPORT_BINDINGS=0"
         echo "Experimental hardware ray tracing defaults on for the RTX 4090 in normal play. XS_HW_RT=0 restores screen lighting."
+        echo "KBM_RT_CACHE selects an existing NVIDIA cache directory inside the profile, overriding config/rt-cache."
         echo "The first run compiles hundreds of material pipelines. XS_RT_STATS=1 logs GPU counters."
-        echo "Diagnostics 2 records commands in groups of 16, 1 tracks lists, 0 disables launcher diagnostics."
+        echo "Diagnostics 2 keeps command history with GPU markers every 32 commands, 1 tracks lists, 0 disables launcher diagnostics."
         echo "Run mod/stop-kbm.sh with the same KBM_PROFILE to stop the game."
         echo "VKD3D_CHECKPOINT_STRIDE=1 requests individual GPU command markers at level 2 (higher overhead)."
         echo "WINE_GAMEINPUT_MOUSE_SPEED=100 (1..1000 percent), WINE_GAMEINPUT_INVERT_Y=1"
         exit 0 ;;
     --check) mode=check; shift ;;
     --test) mode=test; shift ;;
+    --water) KBM_CAPTURE=water; shift ;;
     --replay) KBM_CAPTURE=replay; XS_DLSSG=0; shift ;;
     --) shift ;;
 esac
@@ -45,18 +47,25 @@ fail() { echo "$*" >&2; exit 1; }
 capture=${KBM_CAPTURE:-frames}
 case $capture in
     off|frames) XS_DLSSG=${XS_DLSSG:-1} ;;
+    water)
+        XS_DLSSG=${XS_DLSSG:-1}
+        # Diagnostic selectors from the captured water pipeline manifest.
+        # These only choose the evidence recorded on F7.
+        export XS_CAPTURE_PASSES="${XS_CAPTURE_PASSES:-88ea5675,2c72d2aa,d7249459,08bdfb94,1e3c4cf1,b19b0c1c,4cd07e43,df7e0b51,d3887cd3}"
+        export XS_CAPTURE_VERTICES="${XS_CAPTURE_VERTICES:-d3887cd3}"
+        ;;
     replay)
         [[ ${XS_DLSSG:-0} != 1 ]] || fail "Use --replay to launch without frame generation."
         XS_DLSSG=0
         layer=$root/runtime/window-replay/native-work/layer
         rd=$root/runtime/victory_title_oracle/renderdoc/build-wayland/lib/librenderdoc.so
         ;;
-    *) fail "Use KBM_CAPTURE=frames, replay or off." ;;
+    *) fail "Use KBM_CAPTURE=frames, water, replay or off." ;;
 esac
 [[ $diagnostics =~ ^[012]$ ]] || fail "KBM_DIAGNOSTICS must be 0, 1 or 2."
 stride=0
 if [[ $diagnostics == 2 ]]; then
-    stride=${VKD3D_CHECKPOINT_STRIDE:-16}
+    stride=${VKD3D_CHECKPOINT_STRIDE:-32}
     [[ $stride =~ ^([1-9]|[12][0-9]|3[0-2])$ ]] || fail "VKD3D_CHECKPOINT_STRIDE must be 1 through 32."
 fi
 if [[ $mode == play ]]; then
@@ -104,6 +113,10 @@ if [[ $capture != off || $XS_HW_RT == 1 ]]; then
     bridge=dlls/d3d12_xs/d3d12_xs.so
     grep -aq XS_CAPTURE_PRESENT_ONLY "$build/$xs" && grep -aq 'F7 capture requested' "$build/$dll" ||
         fail "Build dlls/d3d12_xs/all and dlls/gameinput/all first."
+    if [[ $capture == water ]]; then
+        grep -aq XS_CAPTURE_VERTICES "$build/$xs" && grep -aq XS_CAPTURE_PASSES "$build/$xs" ||
+            fail "Rebuild dlls/d3d12_xs/all for native water captures."
+    fi
     modules=("$xs")
     if [[ $XS_HW_RT == 1 ]]; then
         grep -aq RT_BUILDER "$build/$xs" && grep -aq vkCmdBuildAccelerationStructuresKHR "$build/$backend" ||
@@ -164,13 +177,31 @@ export WINEDLLOVERRIDES="gameinput=b" WINEESYNC=1 WINE_GAMEOS_CONSOLE_MODE=0x64 
 export WINEDEBUG="${WINEDEBUG:-+timestamp,err+all,warn+d3d12_xs,warn+ginput}"
 if [[ $diagnostics != 0 ]]; then export WINEDEBUG="$WINEDEBUG,trace+vkmemory"; fi
 export XS_SHADER_CACHE_DIR="$run/sc" __GL_SHADER_DISK_CACHE_PATH="$run/nv"
-export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1 __GL_SHADER_DISK_CACHE_SIZE="${__GL_SHADER_DISK_CACHE_SIZE:-8589934592}"
+export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
 export XS_DYNAMIC_QUAD_MASK=1 XS_LINEAR_READBACK=1 XS_LOCAL_RAW_SRV_MB=0 XS_VRAM_BUDGET_MB=16200
 if [[ $XS_HW_RT == 1 ]]; then
-    export XS_VRAM_BUDGET_MB=14000 XS_RT_COMPILE_WORKERS="${XS_RT_COMPILE_WORKERS:-12}"
-    if [[ -d $run/rt-nv ]]; then export __GL_SHADER_DISK_CACHE_PATH="$run/rt-nv"; fi
+    # Leave space for acceleration structures, command pools and the desktop.
+    # Bound retained command buffers after bursts of short guest lists.
+    export XS_VRAM_BUDGET_MB=12800 XS_RT_COMPILE_WORKERS="${XS_RT_COMPILE_WORKERS:-12}"
+    export XS_COMMAND_CHUNKS="${XS_COMMAND_CHUNKS:-1}"
+    if [[ -z ${KBM_RT_CACHE:-} && -f $run/config/rt-cache ]]; then
+        KBM_RT_CACHE=$(<"$run/config/rt-cache")
+        [[ -n $KBM_RT_CACHE ]] || fail "Empty cache selection in $run/config/rt-cache."
+    fi
+    if [[ -n ${KBM_RT_CACHE:-} ]]; then
+        [[ $KBM_RT_CACHE =~ ^rt-nv(-[a-zA-Z0-9]+)*$ && -d $run/$KBM_RT_CACHE && ! -L $run/$KBM_RT_CACHE ]] ||
+            fail "KBM_RT_CACHE must name an existing rt-nv or rt-nv-NAME directory in this profile."
+        export __GL_SHADER_DISK_CACHE_PATH="$run/$KBM_RT_CACHE"
+    elif [[ -d $run/rt-nv ]]; then
+        export __GL_SHADER_DISK_CACHE_PATH="$run/rt-nv"
+    fi
+    export __GL_SHADER_DISK_CACHE_SIZE="${__GL_SHADER_DISK_CACHE_SIZE:-17179869184}"
     if [[ -d $run/rt-sc ]]; then export XS_SHADER_CACHE_DIR="$run/rt-sc"; fi
     echo "Hardware ray tracing enabled. Initial material pipeline compilation can take several minutes."
+fi
+export __GL_SHADER_DISK_CACHE_SIZE="${__GL_SHADER_DISK_CACHE_SIZE:-8589934592}"
+if [[ $capture != replay ]]; then
+    echo "NVIDIA cache $__GL_SHADER_DISK_CACHE_PATH (limit $__GL_SHADER_DISK_CACHE_SIZE bytes)"
 fi
 export XS_HUD=1 XS_PSO_WAIT_MS=0 XS_DLSSG XS_PRESENT_SYNC="${XS_PRESENT_SYNC:-0}"
 # Expand compact tessellation dispatches so nearby terrain writes its material.
@@ -229,6 +260,7 @@ silent)
 esac
 if [[ $mode == check ]]; then
     echo "Hardware RT=$XS_HW_RT"
+    echo "Command chunks=${XS_COMMAND_CHUNKS:-0} placement budget=$XS_VRAM_BUDGET_MB MiB"
     echo "DLSS-G=$XS_DLSSG present_sync=$XS_PRESENT_SYNC tess_mesh_1d=$XS_TESS_MESH_1D ambient=$XS_AMBIENT diagnostics=$diagnostics bindings=${VKD3D_REPORT_BINDINGS:-0} capture=$capture"
     "$run/build/wine" --version
     echo "Private build, prefix and audio ready. No title started."
@@ -305,7 +337,8 @@ else
 fi
 status=0
 if [[ $capture != off ]]; then
-    nice -n 15 python3 -B "$root/work/wine/tools/xs-replay/capture-index.py" "$shot" --follow "$$" 9>&- &
+    nice -n 15 python3 -B "$root/work/wine/tools/xs-replay/capture-index.py" "$shot" \
+        --shader-dir "$XS_SHADER_CACHE_DIR" --follow "$$" 9>&- &
     index_pid=$!
 fi
 systemd-run --user --scope --expand-environment=no --unit="$unit" -p MemoryMax=44G -p MemorySwapMax=4G \
@@ -316,9 +349,13 @@ if [[ $capture != off ]]; then
 fi
 if [[ $diagnostics != 0 ]]; then
     wait "$monitor_pid" || echo "Memory sampling ended early." >&2
+    corpus_args=()
+    if [[ $capture != off ]]; then
+        corpus_args=(--manifest "$shot/corpus/manifest.jsonl")
+    fi
     # A missing journal or partial log must never mask the game's exit code.
     nice -n 15 python3 -B "$reporter" "$log" --exit-code "$status" --journal \
-        --shader-dir "$XS_SHADER_CACHE_DIR" --output "${log%.log}.fault.json" ||
+        --shader-dir "$XS_SHADER_CACHE_DIR" "${corpus_args[@]}" --output "${log%.log}.fault.json" ||
         echo "Diagnostics incomplete. Original log at $log" >&2
 fi
 exit "$status"
